@@ -1,0 +1,40 @@
+{
+  "title": "Torneo 5 dicembre",
+  "description": "Sei catene di parole e due finali con 5 indizi.",
+  "catene": [
+    {
+      "words": ["CLASSE", "OPERAIA", "APE", "REGINA", "MADRE", "LINGUA", "LUNGA", "VITA"],
+      "links": ["classe operaia", "ape operaia", "ape regina", "regina madre", "madrelingua", "avere la lingua lunga", "lunga vita"]
+    },
+    {
+      "words": ["RAGGIO", "SOLE", "OCCHIALI", "VISTA", "PUNTO", "CROCE", "ROSSA", "BANDIERA"],
+      "links": ["raggio di sole", "occhiali da sole", "occhiali da vista", "punto di vista", "punto croce", "Croce Rossa", "bandiera rossa"]
+    },
+    {
+      "words": ["TAVOLA", "CALDA", "ACQUA", "PASSATA", "POMODORO", "SUCCO", "FRUTTA", "SECCA"],
+      "links": ["tavola calda", "acqua calda", "acqua passata", "passata di pomodoro", "succo di pomodoro", "succo di frutta", "frutta secca"]
+    },
+    {
+      "words": ["CANE", "GUARDIA", "TURNO", "NOTTE", "CAMICIA", "FORZA", "MAGGIORE", "STATO"],
+      "links": ["cane da guardia", "turno di guardia", "turno di notte", "camicia da notte", "camicia di forza", "forza maggiore", "stato maggiore"]
+    },
+    {
+      "words": ["GIRO", "MONDO", "TERZO", "GRADO", "ZERO", "ASSOLUTO", "PRIMA", "PAGINA"],
+      "links": ["giro del mondo", "terzo mondo", "terzo grado", "zero gradi", "zero assoluto", "prima assoluta", "prima pagina"]
+    },
+    {
+      "words": ["PALLONE", "ORO", "FEBBRE", "CAVALLO", "BATTAGLIA", "CAMPO", "CALCIO", "RIGORE"],
+      "links": ["Pallone d'oro", "febbre dell'oro", "febbre da cavallo", "cavallo di battaglia", "campo di battaglia", "campo da calcio", "calcio di rigore"]
+    }
+  ],
+  "finali": [
+    {
+      "answer": "TEMPO",
+      "clues": ["PIENO", "PERDERE", "MACCHINA", "LIBERO", "PREVISIONI"]
+    },
+    {
+      "answer": "CUORE",
+      "clues": ["SACRO", "ATTACCO", "TRAPIANTO", "BATTITO", "SPEZZATO"]
+    }
+  ]
+}

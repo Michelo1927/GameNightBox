@@ -1,0 +1,56 @@
+{
+  "title": "Torneo 5 dicembre",
+  "description": "Due ruote di cultura generale mista, una per squadra.",
+  "ruote": [
+    {
+      "items": [
+        { "letter": "A", "type": "inizia", "question": "Il continente più grande della Terra, dove si trovano Cina e India", "answer": "Asia" },
+        { "letter": "B", "type": "inizia", "question": "Lo sport di Michael Jordan e Kobe Bryant, con canestri e palla a spicchi", "answer": "Basket" },
+        { "letter": "C", "type": "inizia", "question": "L'animale del deserto con una o due gobbe", "answer": "Cammello" },
+        { "letter": "D", "type": "inizia", "question": "Il gioco con 28 tessere rettangolari segnate da puntini", "answer": "Domino" },
+        { "letter": "E", "type": "inizia", "question": "Il continente di cui fanno parte Italia, Francia e Germania", "answer": "Europa" },
+        { "letter": "F", "type": "inizia", "question": "Strumento a fiato che si suona tenendolo di traverso, vicino alla bocca", "answer": "Flauto" },
+        { "letter": "G", "type": "inizia", "question": "L'animale con il collo più lungo del mondo", "answer": "Giraffa" },
+        { "letter": "H", "type": "contiene", "question": "Serve per aprire la porta di casa", "answer": "Chiave" },
+        { "letter": "I", "type": "inizia", "question": "L'isola-nazione con capitale Dublino", "answer": "Irlanda" },
+        { "letter": "L", "type": "inizia", "question": "La lingua parlata dagli antichi Romani", "answer": "Latino" },
+        { "letter": "M", "type": "inizia", "question": "Il pianeta rosso, quarto dal Sole", "answer": "Marte" },
+        { "letter": "N", "type": "inizia", "question": "Il colore del carbone e della notte senza luna", "answer": "Nero" },
+        { "letter": "O", "type": "inizia", "question": "Il continente formato dall'Australia e dalle isole del Pacifico", "answer": "Oceania" },
+        { "letter": "P", "type": "inizia", "question": "Uccello bianco e nero che non vola, nuota benissimo e vive in Antartide", "answer": "Pinguino" },
+        { "letter": "Q", "type": "inizia", "question": "I quaranta giorni che precedono la Pasqua", "answer": "Quaresima" },
+        { "letter": "R", "type": "inizia", "question": "Il fiore simbolo dell'amore, con le spine sul gambo", "answer": "Rosa" },
+        { "letter": "S", "type": "inizia", "question": "Lo sport invernale che si fa scendendo le piste con due assi ai piedi", "answer": "Sci" },
+        { "letter": "T", "type": "inizia", "question": "Animale lentissimo che si porta la casa sulla schiena, sotto un guscio duro", "answer": "Tartaruga" },
+        { "letter": "U", "type": "inizia", "question": "Il frutto a grappoli da cui si ricava il vino", "answer": "Uva" },
+        { "letter": "V", "type": "inizia", "question": "Il vulcano che nel 79 d.C. distrusse Pompei", "answer": "Vesuvio" },
+        { "letter": "Z", "type": "inizia", "question": "Ortaggio verde e allungato, buono fritto o grigliato, che nasce da un fiore giallo", "answer": "Zucchina", "accept": ["Zucchino"] }
+      ]
+    },
+    {
+      "items": [
+        { "letter": "A", "type": "inizia", "question": "Frutto verde con un grosso nocciolo, ingrediente principale del guacamole", "answer": "Avocado" },
+        { "letter": "B", "type": "inizia", "question": "La capitale della Germania", "answer": "Berlino" },
+        { "letter": "C", "type": "inizia", "question": "Il paese della Grande Muraglia, con capitale Pechino", "answer": "Cina" },
+        { "letter": "D", "type": "inizia", "question": "Mammifero marino molto intelligente che fa salti fuori dall'acqua", "answer": "Delfino" },
+        { "letter": "E", "type": "inizia", "question": "Il paese africano delle piramidi di Giza", "answer": "Egitto" },
+        { "letter": "F", "type": "inizia", "question": "Grande uccello rosa che riposa in equilibrio su una zampa sola", "answer": "Fenicottero" },
+        { "letter": "G", "type": "inizia", "question": "Il capoluogo della Liguria, la città della Lanterna", "answer": "Genova" },
+        { "letter": "H", "type": "inizia", "question": "Sport che si gioca sul ghiaccio con una mazza e un disco", "answer": "Hockey" },
+        { "letter": "I", "type": "inizia", "question": "Enorme blocco di ghiaccio che galleggia nel mare: uno fece affondare il Titanic", "answer": "Iceberg" },
+        { "letter": "L", "type": "inizia", "question": "La capitale del Portogallo", "answer": "Lisbona" },
+        { "letter": "M", "type": "inizia", "question": "Il mese in cui cade la festa della mamma", "answer": "Maggio" },
+        { "letter": "N", "type": "inizia", "question": "La festa del 25 dicembre", "answer": "Natale" },
+        { "letter": "O", "type": "inizia", "question": "Il grande animale bianco che caccia le foche al Polo Nord", "answer": "Orso", "accept": ["Orso polare", "Orso bianco"] },
+        { "letter": "P", "type": "inizia", "question": "Gioco di carte con il bluff, il full e la scala reale", "answer": "Poker" },
+        { "letter": "Q", "type": "inizia", "question": "Il numero che viene subito dopo il quattordici", "answer": "Quindici" },
+        { "letter": "R", "type": "inizia", "question": "L'animale con le corna che tira la slitta di Babbo Natale", "answer": "Renna" },
+        { "letter": "S", "type": "inizia", "question": "Il detective di Baker Street inventato da Arthur Conan Doyle (basta il nome)", "answer": "Sherlock", "accept": ["Sherlock Holmes"] },
+        { "letter": "T", "type": "inizia", "question": "L'uomo della giungla cresciuto dalle scimmie, che si sposta appeso alle liane", "answer": "Tarzan" },
+        { "letter": "U", "type": "inizia", "question": "Cavallo bianco delle leggende, con un solo corno in mezzo alla fronte", "answer": "Unicorno" },
+        { "letter": "V", "type": "inizia", "question": "Strumento a quattro corde suonato con l'archetto e appoggiato sotto il mento", "answer": "Violino" },
+        { "letter": "Z", "type": "inizia", "question": "L'insetto che d'estate ronza e punge di notte", "answer": "Zanzara" }
+      ]
+    }
+  ]
+}

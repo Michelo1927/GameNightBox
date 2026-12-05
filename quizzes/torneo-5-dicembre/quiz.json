@@ -1,0 +1,182 @@
+{
+  "title": "Torneo 5 dicembre",
+  "description": "Cultura generale mista: geografia, storia, cinema, personaggi e curiosità.",
+  "categories": [
+    {
+      "name": "Atlante",
+      "questions": [
+        {
+          "points": 100,
+          "question": "In quale città degli Stati Uniti si trova la Statua della Libertà?",
+          "answer": "New York"
+        },
+        {
+          "points": 200,
+          "question": "Quale fiume attraversa Parigi?",
+          "answer": "Senna"
+        },
+        {
+          "points": 300,
+          "question": "Qual è la capitale del Canada?",
+          "answer": "Ottawa",
+          "hostNote": "Non Toronto né Montréal."
+        },
+        {
+          "points": 400,
+          "question": "Di quale stato africano è capitale Nairobi?",
+          "answer": "Kenya"
+        },
+        {
+          "points": 500,
+          "question": "È l'unico stato al mondo con una bandiera che non è rettangolare: due triangoli uno sopra l'altro. Quale?",
+          "answer": "Nepal"
+        }
+      ]
+    },
+    {
+      "name": "C'era una volta",
+      "questions": [
+        {
+          "points": 100,
+          "question": "In che anno Cristoforo Colombo arrivò in America?",
+          "answer": "1492"
+        },
+        {
+          "points": 200,
+          "question": "Secondo la leggenda, quale imperatore romano suonava la cetra mentre Roma bruciava?",
+          "answer": "Nerone"
+        },
+        {
+          "points": 300,
+          "question": "Quale condottiero di Cartagine attraversò le Alpi con gli elefanti per attaccare Roma?",
+          "answer": "Annibale"
+        },
+        {
+          "points": 400,
+          "question": "Come si chiamava la nave che nel 1620 portò i Padri Pellegrini dall'Inghilterra all'America?",
+          "answer": "Mayflower"
+        },
+        {
+          "points": 500,
+          "question": "In quale città fu ucciso l'arciduca Francesco Ferdinando nel 1914, la scintilla della Prima guerra mondiale?",
+          "answer": "Sarajevo"
+        }
+      ]
+    },
+    {
+      "name": "Ciak!",
+      "questions": [
+        {
+          "points": 100,
+          "question": "In quale film Disney il leoncino Simba deve diventare re dopo la morte del padre Mufasa?",
+          "answer": "Il re leone"
+        },
+        {
+          "points": 200,
+          "question": "Come si chiama lo sceriffo cowboy giocattolo di Toy Story?",
+          "answer": "Woody"
+        },
+        {
+          "points": 300,
+          "question": "Chi ha diretto e interpretato \"La vita è bella\", premio Oscar nel 1999?",
+          "answer": "Roberto Benigni",
+          "hostNote": "Basta il cognome."
+        },
+        {
+          "points": 400,
+          "question": "In \"Ritorno al futuro\", a quante miglia orarie deve arrivare la DeLorean per viaggiare nel tempo?",
+          "answer": "88 miglia orarie"
+        },
+        {
+          "points": 500,
+          "question": "Quale attore interpretò il Joker ne \"Il cavaliere oscuro\" (2008) e vinse l'Oscar dopo la sua morte?",
+          "answer": "Heath Ledger",
+          "hostNote": "Basta il cognome."
+        }
+      ]
+    },
+    {
+      "name": "Chi sono?",
+      "questions": [
+        {
+          "points": 100,
+          "question": "1) Sono nato a Nizza nel 1807. 2) Ho vissuto a lungo in Sud America. 3) Ho guidato la spedizione dei Mille. 4) I miei uomini avevano la camicia rossa.",
+          "answer": "Giuseppe Garibaldi",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta il cognome."
+        },
+        {
+          "points": 200,
+          "question": "1) Ho cominciato a cantare da bambino con i miei fratelli. 2) Avevo uno scimpanzé di nome Bubbles. 3) Il mio \"Thriller\" è l'album più venduto di sempre. 4) Sono famoso per il moonwalk.",
+          "answer": "Michael Jackson",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile."
+        },
+        {
+          "points": 300,
+          "question": "1) Sono nato a Ulma, in Germania, nel 1879. 2) Ho lavorato in un ufficio brevetti a Berna. 3) Ho vinto il Nobel per la fisica nel 1921. 4) La mia formula più famosa è E = mc².",
+          "answer": "Albert Einstein",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta il cognome."
+        },
+        {
+          "points": 400,
+          "question": "1) Sono nato ad Ajaccio nel 1769. 2) Mi sono messo la corona in testa da solo, davanti al papa. 3) Sono morto in esilio sull'isola di Sant'Elena. 4) Ho perso la battaglia di Waterloo.",
+          "answer": "Napoleone Bonaparte",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta \"Napoleone\"."
+        },
+        {
+          "points": 500,
+          "question": "1) Sono nata a Città del Messico nel 1907. 2) Un incidente in autobus mi ha tenuta a letto per mesi. 3) Ho sposato due volte il pittore Diego Rivera. 4) Sono famosa per gli autoritratti con le sopracciglia unite.",
+          "answer": "Frida Kahlo",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta il nome o il cognome."
+        }
+      ]
+    },
+    {
+      "name": "Strano ma vero",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Quante zampe ha un insetto?",
+          "answer": "6",
+          "choices": ["4", "6", "8"]
+        },
+        {
+          "points": 200,
+          "question": "Quale di questi animali riesce a dormire in piedi?",
+          "answer": "Cavallo",
+          "choices": ["Gatto", "Cavallo", "Cane"],
+          "hostNote": "Il cavallo blocca le articolazioni delle zampe e sonnecchia in piedi; per il sonno profondo però si sdraia."
+        },
+        {
+          "points": 300,
+          "question": "Quale di questi cibi, se conservato chiuso, non va a male praticamente mai?",
+          "answer": "Miele",
+          "choices": ["Parmigiano", "Cioccolato fondente", "Miele"],
+          "hostNote": "Negli scavi in Egitto è stato trovato miele di migliaia di anni ancora commestibile."
+        },
+        {
+          "points": 400,
+          "question": "Che cosa significa letteralmente la parola giapponese \"karaoke\"?",
+          "answer": "Orchestra vuota",
+          "choices": ["Voce felice", "Orchestra vuota", "Canta forte"]
+        },
+        {
+          "points": 500,
+          "question": "Contando anche i territori d'oltremare, quale paese ha più fusi orari al mondo?",
+          "answer": "Francia",
+          "choices": ["Russia", "Stati Uniti", "Francia"],
+          "hostNote": "Francia 12 fusi (13 con la Terra Adelia in Antartide); Russia 11, Stati Uniti 11 con i territori."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Spazio",
+    "question": "Qual è il pianeta più caldo del Sistema solare, anche se non è il più vicino al Sole?",
+    "answer": "Venere",
+    "hostNote": "Più di 460 °C in superficie per l'effetto serra della sua atmosfera."
+  }
+}

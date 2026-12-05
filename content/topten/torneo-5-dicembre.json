@@ -1,0 +1,88 @@
+{
+  "title": "Torneo 5 dicembre",
+  "description": "Sei liste: Mondiali, paesi giganti, meraviglie, laghi, re di Roma e Harry Potter",
+  "liste": [
+    {
+      "question": "Le 8 nazionali che hanno vinto i Mondiali di calcio",
+      "source": "FIFA, aggiornato ai Mondiali 2026",
+      "answers": [
+        { "text": "Brasile", "note": "5 titoli" },
+        { "text": "Germania", "also": ["Germania Ovest"], "note": "4 titoli" },
+        { "text": "Italia", "note": "4 titoli" },
+        { "text": "Argentina", "note": "3 titoli" },
+        { "text": "Francia", "note": "2 titoli" },
+        { "text": "Uruguay", "note": "2 titoli" },
+        { "text": "Spagna", "note": "2 titoli" },
+        { "text": "Inghilterra", "note": "1 titolo" }
+      ]
+    },
+    {
+      "question": "I 10 paesi più grandi del mondo per superficie",
+      "source": "Wikipedia / CIA World Factbook (milioni di km², arrotondati)",
+      "answers": [
+        { "text": "Russia", "note": "17,1 milioni di km²" },
+        { "text": "Canada", "note": "10 milioni di km²" },
+        { "text": "Stati Uniti", "also": ["USA", "America"], "note": "9,8 milioni di km²" },
+        { "text": "Cina", "note": "9,6 milioni di km²" },
+        { "text": "Brasile", "note": "8,5 milioni di km²" },
+        { "text": "Australia", "note": "7,7 milioni di km²" },
+        { "text": "India", "note": "3,3 milioni di km²" },
+        { "text": "Argentina", "note": "2,8 milioni di km²" },
+        { "text": "Kazakistan", "also": ["Kazakhstan"], "note": "2,7 milioni di km²" },
+        { "text": "Algeria", "note": "2,4 milioni di km²" }
+      ]
+    },
+    {
+      "question": "Le 7 meraviglie del mondo moderno (votate nel 2007)",
+      "source": "New7Wonders, Lisbona, 7 luglio 2007",
+      "answers": [
+        { "text": "Colosseo", "note": "Roma, Italia" },
+        { "text": "Grande Muraglia", "also": ["Muraglia cinese", "Grande Muraglia cinese"], "note": "Cina" },
+        { "text": "Petra", "note": "Giordania" },
+        { "text": "Cristo Redentore", "also": ["Cristo di Rio"], "note": "Rio de Janeiro, Brasile" },
+        { "text": "Machu Picchu", "note": "Perù" },
+        { "text": "Chichén Itzá", "note": "Messico" },
+        { "text": "Taj Mahal", "note": "India" }
+      ]
+    },
+    {
+      "question": "I 6 laghi più grandi d'Italia",
+      "source": "Wikipedia: Laghi d'Italia (superficie totale, arrotondata)",
+      "answers": [
+        { "text": "Garda", "also": ["Lago di Garda", "Benaco"], "note": "370 km²" },
+        { "text": "Maggiore", "also": ["Lago Maggiore", "Verbano"], "note": "212 km²" },
+        { "text": "Como", "also": ["Lago di Como", "Lario"], "note": "145 km²" },
+        { "text": "Trasimeno", "also": ["Lago Trasimeno"], "note": "128 km²" },
+        { "text": "Bolsena", "also": ["Lago di Bolsena"], "note": "114 km²" },
+        { "text": "Iseo", "also": ["Lago d'Iseo", "Sebino"], "note": "65 km²" }
+      ]
+    },
+    {
+      "question": "I 7 re di Roma",
+      "source": "Tradizione romana (Tito Livio); Wikipedia: Re di Roma",
+      "answers": [
+        { "text": "Romolo", "note": "1º re" },
+        { "text": "Numa Pompilio", "also": ["Numa"], "note": "2º re" },
+        { "text": "Tullo Ostilio", "note": "3º re" },
+        { "text": "Anco Marzio", "note": "4º re" },
+        { "text": "Tarquinio Prisco", "note": "5º re" },
+        { "text": "Servio Tullio", "note": "6º re" },
+        { "text": "Tarquinio il Superbo", "also": ["Tarquinio Superbo"], "note": "7º re" }
+      ]
+    },
+    {
+      "question": "Gli 8 film di Harry Potter (basta la seconda parte del titolo)",
+      "source": "Warner Bros., anni di uscita in Italia",
+      "answers": [
+        { "text": "La pietra filosofale", "note": "2001" },
+        { "text": "La camera dei segreti", "note": "2002" },
+        { "text": "Il prigioniero di Azkaban", "note": "2004" },
+        { "text": "Il calice di fuoco", "note": "2005" },
+        { "text": "L'Ordine della Fenice", "note": "2007" },
+        { "text": "Il principe mezzosangue", "note": "2009" },
+        { "text": "I Doni della Morte - Parte 1", "also": ["Doni della Morte 1"], "note": "2010" },
+        { "text": "I Doni della Morte - Parte 2", "also": ["Doni della Morte 2"], "note": "2011" }
+      ]
+    }
+  ]
+}

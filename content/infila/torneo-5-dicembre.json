@@ -1,0 +1,110 @@
+{
+  "title": "Torneo 5 dicembre",
+  "description": "Otto sequenze: imprese, monumenti, canzoni, distanze, storia, regioni, gravidanze e paesi",
+  "sequenze": [
+    {
+      "question": "Quando sono successe queste imprese?",
+      "first": "La più vecchia",
+      "last": "La più recente",
+      "source": "Wikipedia",
+      "cards": [
+        { "text": "Gutenberg stampa la sua Bibbia", "value": "circa 1455" },
+        { "text": "Primo volo umano in mongolfiera", "value": "1783" },
+        { "text": "Primo volo dei fratelli Wright", "value": "1903" },
+        { "text": "Gagarin è il primo uomo nello spazio", "value": "1961" },
+        { "text": "Va online il primo sito web", "value": "1991" }
+      ]
+    },
+    {
+      "question": "Quanto sono alti questi monumenti?",
+      "first": "Il più basso",
+      "last": "Il più alto",
+      "source": "Wikipedia (arrotondati)",
+      "cards": [
+        { "text": "Torre di Pisa", "value": "56 m" },
+        { "text": "Statua della Libertà, piedistallo compreso", "value": "93 m" },
+        { "text": "Mole Antonelliana", "value": "167 m" },
+        { "text": "Torre Eiffel", "value": "330 m" },
+        { "text": "Burj Khalifa", "value": "828 m" }
+      ]
+    },
+    {
+      "question": "Quando sono uscite queste canzoni?",
+      "first": "La più vecchia",
+      "last": "La più recente",
+      "source": "Wikipedia",
+      "cards": [
+        { "text": "Nel blu dipinto di blu (Domenico Modugno)", "value": "1958" },
+        { "text": "Imagine (John Lennon)", "value": "1971" },
+        { "text": "Billie Jean (Michael Jackson)", "value": "1983" },
+        { "text": "Wannabe (Spice Girls)", "value": "1996" },
+        { "text": "Despacito (Luis Fonsi)", "value": "2017" }
+      ]
+    },
+    {
+      "question": "Quanto sono lontane da Roma, in linea d'aria?",
+      "first": "La più vicina",
+      "last": "La più lontana",
+      "source": "Distanza in linea d'aria tra i centri città (arrotondata)",
+      "cards": [
+        { "text": "Napoli", "value": "190 km" },
+        { "text": "Milano", "value": "480 km" },
+        { "text": "Parigi", "value": "1.100 km" },
+        { "text": "Mosca", "value": "2.380 km" },
+        { "text": "New York", "value": "6.900 km" }
+      ]
+    },
+    {
+      "question": "Quando sono successe queste cose?",
+      "first": "La più vecchia",
+      "last": "La più recente",
+      "source": "Wikipedia",
+      "cards": [
+        { "text": "Giulio Cesare viene ucciso", "value": "44 a.C." },
+        { "text": "Cade l'Impero romano d'Occidente", "value": "476" },
+        { "text": "Inizia la Rivoluzione francese", "value": "1789" },
+        { "text": "Nasce il Regno d'Italia", "value": "1861" },
+        { "text": "Il primo uomo cammina sulla Luna", "value": "1969" }
+      ]
+    },
+    {
+      "question": "Quanti abitanti hanno queste regioni?",
+      "first": "La meno popolosa",
+      "last": "La più popolosa",
+      "source": "ISTAT, 2025 (arrotondati)",
+      "cards": [
+        { "text": "Valle d'Aosta", "value": "circa 120 mila" },
+        { "text": "Molise", "value": "circa 290 mila" },
+        { "text": "Sardegna", "value": "circa 1,6 milioni" },
+        { "text": "Toscana", "value": "circa 3,7 milioni" },
+        { "text": "Lombardia", "value": "circa 10 milioni" }
+      ]
+    },
+    {
+      "question": "Quanto dura la gravidanza di questi animali?",
+      "first": "La più breve",
+      "last": "La più lunga",
+      "source": "Wikipedia (durate medie, arrotondate)",
+      "cards": [
+        { "text": "Criceto", "value": "circa 16 giorni" },
+        { "text": "Gatto", "value": "circa 65 giorni" },
+        { "text": "Essere umano", "value": "circa 280 giorni" },
+        { "text": "Giraffa", "value": "circa 450 giorni" },
+        { "text": "Elefante africano", "value": "circa 660 giorni" }
+      ]
+    },
+    {
+      "question": "Quanti abitanti hanno questi paesi?",
+      "first": "Il meno popoloso",
+      "last": "Il più popoloso",
+      "source": "ONU / istituti nazionali, 2025 (arrotondati)",
+      "cards": [
+        { "text": "Islanda", "value": "circa 390 mila" },
+        { "text": "Svizzera", "value": "circa 9 milioni" },
+        { "text": "Italia", "value": "circa 59 milioni" },
+        { "text": "Brasile", "value": "circa 213 milioni" },
+        { "text": "India", "value": "circa 1,4 miliardi" }
+      ]
+    }
+  ]
+}
