@@ -79,7 +79,9 @@ export default function SetupPage({ back, backLabel, title, description, teams, 
           teams={teams}
           onDone={(order) => {
             setTeams(() => order);
-            play();
+            // Move to the game only once the new order is drawn and saved: go() redraws the app at once, and this
+            // page would go away with the update still pending (the game started in the list's order).
+            setTimeout(play);
           }}
           onSkip={play}
           onClose={() => setWheel(false)}

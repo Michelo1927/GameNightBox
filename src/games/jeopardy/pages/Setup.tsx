@@ -58,7 +58,8 @@ export default function Setup({ loaded }: { loaded: LoadedQuiz }) {
   const start = () => (!inProgress && game.teams.length > 1 ? setWheel(true) : play());
   const startWith = (order: Team[]) => {
     setGame((g) => ({ ...g, teams: order }));
-    play();
+    // Only once the new order is saved (see SetupPage): otherwise the board opens in the list's order.
+    setTimeout(play);
   };
   const setSetting = (patch: Partial<Settings>) =>
     setGame((g) => {
