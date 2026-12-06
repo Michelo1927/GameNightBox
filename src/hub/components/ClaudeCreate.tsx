@@ -10,9 +10,10 @@ export interface Field {
   key: string;
   label: string;
   placeholder?: string;
-  /** text (default), a number picker, or a checkbox. */
-  type?: 'text' | 'number' | 'check';
+  /** text (default), a number picker, a picker among named choices, or a checkbox. */
+  type?: 'text' | 'number' | 'choice' | 'check';
   options?: number[];
+  choices?: { value: string; label: string }[];
 }
 
 export type Form = Record<string, string | number | boolean>;
@@ -93,6 +94,17 @@ export function FormFields({ fields, form, set, hint }: { fields: Field[]; form:
           <input type="checkbox" checked={!!form[f.key]} onChange={(e) => set({ [f.key]: e.target.checked })} />
           {f.label}
         </label>
+      ) : f.type === 'choice' ? (
+        <div className="cr-field" key={f.key}>
+          <span className="cr-label">{f.label}</span>
+          <div className="seg">
+            {f.choices!.map((c) => (
+              <button key={c.value} className={form[f.key] === c.value ? 'on' : ''} onClick={() => set({ [f.key]: c.value })}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </div>
       ) : f.type === 'number' ? (
         <div className="cr-field" key={f.key}>
           <span className="cr-label">{f.label}</span>

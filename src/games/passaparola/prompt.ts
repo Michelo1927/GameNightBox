@@ -1,7 +1,48 @@
 import { lang } from '../../hub/i18n';
 import { LETTERS_EN, LETTERS_IT } from './schema';
+import { levelOf, type Level } from '../../hub/levels';
 
 type Form = Record<string, string | number | boolean>;
+
+const TOPICS_IT = "Varia gli argomenti all'interno della stessa ruota (storia, mitologia, letteratura, arte, musica, scienza, geografia, cinema, sport, lingua italiana).";
+const TOPICS_EN = 'Vary the topics within the same wheel (history, mythology, literature, art, music, science, geography, movies, sport, language).';
+
+/** What each level means for the clues (the 5 December 2026 tournament wheels are the medium-hard level). */
+const LEVEL_IT: Record<Level, string> = {
+  facile: `- Livello: facile, adatto a tutto il tavolo (anche ragazzi). ${TOPICS_IT}
+  Esempi del livello: "Il continente di Cina e India" → Asia, "L'animale col collo più lungo" → Giraffa, "Il pianeta rosso" → Marte.`,
+  medio: `- Livello: medio, cultura generale da scuola superiore. ${TOPICS_IT}
+  Niente definizioni da bambini come "L'animale col collo più lungo" → Giraffa. Esempi del livello: "Il vulcano che nel 79 d.C. distrusse Pompei" → Vesuvio,
+  "I quaranta giorni prima di Pasqua" → Quaresima, "La capitale della Finlandia" → Helsinki, "Il filosofo allievo di Socrate e maestro di Aristotele" → Platone.`,
+  'medio-difficile': `- Livello: medio-difficile, per giocatori a cui piacciono i quiz. ${TOPICS_IT}
+  Troppo facili, da NON fare: "Il continente di Cina e India" → Asia, "L'animale col collo più lungo" → Giraffa,
+  "Il fiore simbolo dell'amore" → Rosa, "Il pianeta rosso" → Marte.
+  Il livello giusto: "La nave con cui Giasone cercò il vello d'oro" → Argo, "Il fiume che Cesare attraversò dicendo
+  'il dado è tratto'" → Rubicone, "Il personaggio di Goethe che vende l'anima a Mefistofele" → Faust,
+  "Il metallo più leggero, usato nelle batterie dei telefoni" → Litio, "Il mare tra la Calabria e la Grecia" → Ionio.
+  Al massimo 2-3 definizioni facili per ruota, per tenere il ritmo; mai domande da specialisti o risposte che nessuno conosce.`,
+  difficile: `- Livello: difficile, per esperti di quiz: quasi tutte le definizioni sono impegnative. ${TOPICS_IT}
+  Esempi del livello: "Il compositore del Bolero" → Ravel, "L'elemento chimico con simbolo W" → Tungsteno, "La capitale della Mongolia" → Ulan Bator,
+  "Il poeta latino delle Metamorfosi" → Ovidio. Mai nozioni da specialisti: sentita la risposta, si deve dire "ah, giusto!".`,
+};
+
+const LEVEL_EN: Record<Level, string> = {
+  facile: `- Level: easy, fit for the whole table (teenagers too). ${TOPICS_EN}
+  Examples of the level: "The continent of China and India" → Asia, "The animal with the longest neck" → Giraffe, "The red planet" → Mars.`,
+  medio: `- Level: medium, high-school general knowledge. ${TOPICS_EN}
+  No children's clues like "The animal with the longest neck" → Giraffe. Examples of the level: "The volcano that destroyed Pompeii in 79 AD" → Vesuvius,
+  "The capital of Finland" → Helsinki, "The philosopher who was Socrates' pupil and Aristotle's teacher" → Plato.`,
+  'medio-difficile': `- Level: medium-hard, for players who like quizzes. ${TOPICS_EN}
+  Too easy, DON'T: "The continent of China and India" → Asia, "The animal with the longest neck" → Giraffe,
+  "The flower symbol of love" → Rose, "The red planet" → Mars.
+  The right level: "The ship Jason sailed in search of the Golden Fleece" → Argo, "The river Caesar crossed saying
+  'the die is cast'" → Rubicon, "Goethe's character who sells his soul to Mephistopheles" → Faust,
+  "The lightest metal, used in phone batteries" → Lithium, "The sea between southern Italy and Greece" → Ionian.
+  At most 2-3 easy clues per wheel, to keep the pace; never specialist questions or answers nobody knows.`,
+  difficile: `- Level: hard, for quiz experts: almost every clue is a challenge. ${TOPICS_EN}
+  Examples of the level: "The composer of Boléro" → Ravel, "The chemical element with symbol W" → Tungsten, "The capital of Mongolia" → Ulaanbaatar,
+  "The Latin poet of the Metamorphoses" → Ovid. Never specialist notions: once the answer is heard, people must say "oh, right!".`,
+};
 
 /** Prompt for any AI chat: ChatGPT, Claude, Gemini… (also the reference for the Claude Code skill). */
 export function prompt(f: Form): string {
@@ -32,7 +73,7 @@ REGOLE
   Esempi: N, inizia → "Il grande fiume dell'Egitto" → "Nilo"; Q, contiene → "Lo è un numero diviso per due senza resto" → "Pari" NO
   (non contiene la Q!), meglio Q, contiene → "Si usa per spegnere la sete" → "Acqua".
 - La definizione non deve contenere la risposta né parole della stessa famiglia.
-- Livello: facile/medio, adatto a tutto il tavolo. Varia gli argomenti all'interno della stessa ruota.
+${LEVEL_IT[levelOf(f.level)]}
 - "accept": facoltativo, altre risposte valide (sinonimi, grafie diverse), che rispettino anche loro la lettera.
 
 FORMATO
@@ -82,7 +123,7 @@ RULES
   Examples: N, inizia → "The great river of Egypt" → "Nile"; X, contiene → "The opposite of the minimum" → "Most" NO
   (it doesn't contain the X!), better X, contiene → "The opposite of the minimum" → "Maximum".
 - The clue must not contain the answer or words of the same family.
-- Level: easy/medium, fit for the whole table. Vary the topics within the same wheel.
+${LEVEL_EN[levelOf(f.level)]}
 - "accept": optional, other valid answers (synonyms, other spellings), that also respect the letter.
 
 FORMAT

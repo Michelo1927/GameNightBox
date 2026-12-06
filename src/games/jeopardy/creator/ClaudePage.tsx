@@ -9,6 +9,7 @@ import { AiLinks } from '../../../hub/components/ClaudeCreate';
 import TutorialButton from '../../../hub/components/Tutorial';
 import { CLAUDE_TUTORIAL } from '../../../hub/tutorials';
 import { lang, tr } from '../../../hub/i18n';
+import { DEFAULT_LEVEL, LEVEL_CHOICES, levelOf, type Level } from '../../../hub/levels';
 
 // #/claude: builds a ready prompt for any AI chat; the JSON it answers with is pasted back here and played.
 
@@ -17,7 +18,80 @@ export interface Form {
   categories: string;
   audience: string;
   final: boolean;
+  level?: Level;
 }
+
+const NEVER_IT = '  Mai nozioni da specialisti, date precise poco note, record sportivi o vincitori di edizioni minori.';
+const NEVER_EN = '  Never specialist notions, obscure exact dates, sports records or winners of minor editions.';
+
+/** What each level means for the quiz: a scale with real examples (the same that the /crea-quiz skill uses). */
+const LEVEL_IT: Record<Level, string> = {
+  facile: `- Livello: facile, adatto a tutto il tavolo (anche famiglie e ragazzi). Cultura generale da scuola e cultura pop:
+  - 100: la sa quasi tutto il tavolo (es. "Re dell'Olimpo?" → Zeus; "Vero nome di Spider-Man?" → Peter Parker);
+  - 200: facile (es. "Cavallo alato della mitologia?" → Pegaso; "Chi ha dipinto la Nascita di Venere?" → Botticelli);
+  - 300: media (es. "Re che trasformava tutto in oro?" → Mida; "Squadra NBA di Kobe Bryant?" → Lakers);
+  - 400: difficile ma nota (es. "Chi uccise il Minotauro?" → Teseo; "Capitale del Canada?" → Ottawa);
+  - 500: il dettaglio meno noto di una cosa famosa, che fa dire "ah, giusto!" (es. "Animale con tre cuori e sangue blu?" → Polpo; "Capitale dell'Ecuador?" → Quito).
+${NEVER_IT}`,
+  medio: `- Livello: medio. Cultura generale da scuola superiore e cultura pop; niente domande che chiunque sa al primo colpo
+  (es. "In che città è la Statua della Libertà?" → New York è troppo facile anche per il 100):
+  - 100: facile, ma serve un minimo di conoscenza (es. "Cavallo alato della mitologia?" → Pegaso; "Chi ha dipinto la Nascita di Venere?" → Botticelli);
+  - 200: media (es. "Re che trasformava tutto in oro?" → Mida; "Catena montuosa tra Europa e Asia?" → Urali);
+  - 300: medio-difficile (es. "Chi uccise il Minotauro?" → Teseo; "Capitale del Canada?" → Ottawa);
+  - 400: difficile (es. "Città dove fu ucciso Francesco Ferdinando nel 1914?" → Sarajevo; "Chi compose Il barbiere di Siviglia?" → Rossini);
+  - 500: il dettaglio meno noto di una cosa famosa, che fa dire "ah, giusto!" (es. "Capitale dell'Ecuador?" → Quito; "Animale con tre cuori e sangue blu?" → Polpo).
+${NEVER_IT}`,
+  'medio-difficile': `- Livello: medio-difficile, per giocatori a cui piacciono i quiz. Cultura generale solida e cultura pop.
+  Le domande che chiunque sa al primo colpo sono troppo facili anche per il 100: NON fare domande come
+  "In che città è la Statua della Libertà?" → New York, "In che anno Colombo arrivò in America?" → 1492, "Quante zampe ha un insetto?" → 6.
+  - 100: la sa più di metà del tavolo, ma ci si deve pensare (es. "Re che trasformava tutto in oro?" → Mida; "Catena montuosa tra Europa e Asia?" → Urali);
+  - 200: media (es. "Chi uccise il Minotauro?" → Teseo; "Capitale del Canada?" → Ottawa);
+  - 300: medio-difficile, serve conoscere bene l'argomento (es. "Città dove fu ucciso Francesco Ferdinando nel 1914?" → Sarajevo; "Chi compose Il barbiere di Siviglia?" → Rossini);
+  - 400: difficile, la sa una squadra su tre (es. "Capitale dell'Ecuador?" → Quito; "Con chi Crick scoprì la doppia elica del DNA?" → Watson);
+  - 500: da appassionati, ma la risposta fa dire "ah, giusto!" e non "e chi lo sapeva?" (es. "Pittore fiammingo del Giardino delle delizie?" → Bosch; "Ultima parola di Kane in Quarto potere?" → Rosebud).
+${NEVER_IT}`,
+  difficile: `- Livello: difficile, per esperti di quiz. Anche il 100 richiede una buona cultura generale; nessuna domanda è regalata.
+  - 100: media (es. "Chi uccise il Minotauro?" → Teseo; "Capitale del Canada?" → Ottawa);
+  - 200: medio-difficile (es. "Città dove fu ucciso Francesco Ferdinando nel 1914?" → Sarajevo; "Chi compose Il barbiere di Siviglia?" → Rossini);
+  - 300: difficile (es. "Capitale dell'Ecuador?" → Quito; "Con chi Crick scoprì la doppia elica del DNA?" → Watson);
+  - 400: molto difficile (es. "Pittore fiammingo del Giardino delle delizie?" → Bosch; "Ultima parola di Kane in Quarto potere?" → Rosebud);
+  - 500: da veri esperti, ma con una risposta che si può ragionare o che, sentita, si riconosce (es. "Elemento chimico con simbolo W?" → Tungsteno; "Pittore della Zattera della Medusa?" → Géricault).
+${NEVER_IT}`,
+};
+
+const LEVEL_EN: Record<Level, string> = {
+  facile: `- Level: easy, fit for the whole table (families and teenagers too). School general knowledge and pop culture:
+  - 100: almost everyone at the table knows it (e.g. "King of the Olympian gods?" → Zeus; "Spider-Man's real name?" → Peter Parker);
+  - 200: easy (e.g. "Winged horse of Greek myth?" → Pegasus; "Who painted The Birth of Venus?" → Botticelli);
+  - 300: medium (e.g. "King who turned everything into gold?" → Midas; "Kobe Bryant's NBA team?" → Lakers);
+  - 400: hard but well known (e.g. "Who killed the Minotaur?" → Theseus; "Capital of Canada?" → Ottawa);
+  - 500: the lesser-known detail of something famous, that makes people say "oh, right!" (e.g. "Animal with three hearts and blue blood?" → Octopus; "Capital of Ecuador?" → Quito).
+${NEVER_EN}`,
+  medio: `- Level: medium. High-school general knowledge and pop culture; no questions anyone gets at once
+  (e.g. "In which city is the Statue of Liberty?" → New York is too easy even for 100):
+  - 100: easy, but it takes a little knowledge (e.g. "Winged horse of Greek myth?" → Pegasus; "Who painted The Birth of Venus?" → Botticelli);
+  - 200: medium (e.g. "King who turned everything into gold?" → Midas; "Mountain range between Europe and Asia?" → Urals);
+  - 300: medium-hard (e.g. "Who killed the Minotaur?" → Theseus; "Capital of Canada?" → Ottawa);
+  - 400: hard (e.g. "City where Franz Ferdinand was killed in 1914?" → Sarajevo; "Who composed The Barber of Seville?" → Rossini);
+  - 500: the lesser-known detail of something famous, that makes people say "oh, right!" (e.g. "Capital of Ecuador?" → Quito; "Animal with three hearts and blue blood?" → Octopus).
+${NEVER_EN}`,
+  'medio-difficile': `- Level: medium-hard, for players who like quizzes. Solid general knowledge and pop culture.
+  Questions anyone gets at once are too easy even for 100: DON'T ask things like
+  "In which city is the Statue of Liberty?" → New York, "In which year did Columbus reach America?" → 1492, "How many legs does an insect have?" → 6.
+  - 100: more than half the table knows it, but has to think (e.g. "King who turned everything into gold?" → Midas; "Mountain range between Europe and Asia?" → Urals);
+  - 200: medium (e.g. "Who killed the Minotaur?" → Theseus; "Capital of Canada?" → Ottawa);
+  - 300: medium-hard, you must know the topic well (e.g. "City where Franz Ferdinand was killed in 1914?" → Sarajevo; "Who composed The Barber of Seville?" → Rossini);
+  - 400: hard, one team in three knows it (e.g. "Capital of Ecuador?" → Quito; "With whom did Crick find the DNA double helix?" → Watson);
+  - 500: for real fans, but the answer makes people say "oh, right!", not "who knew that?" (e.g. "Flemish painter of The Garden of Earthly Delights?" → Bosch; "Kane's last word in Citizen Kane?" → Rosebud).
+${NEVER_EN}`,
+  difficile: `- Level: hard, for quiz experts. Even 100 takes good general knowledge; no question is a giveaway.
+  - 100: medium (e.g. "Who killed the Minotaur?" → Theseus; "Capital of Canada?" → Ottawa);
+  - 200: medium-hard (e.g. "City where Franz Ferdinand was killed in 1914?" → Sarajevo; "Who composed The Barber of Seville?" → Rossini);
+  - 300: hard (e.g. "Capital of Ecuador?" → Quito; "With whom did Crick find the DNA double helix?" → Watson);
+  - 400: very hard (e.g. "Flemish painter of The Garden of Earthly Delights?" → Bosch; "Kane's last word in Citizen Kane?" → Rosebud);
+  - 500: for real experts, but with an answer you can reason out or recognise once heard (e.g. "Chemical element with symbol W?" → Tungsten; "Painter of The Raft of the Medusa?" → Géricault).
+${NEVER_EN}`,
+};
 
 export function buildPrompt(f: Form): string {
   if (lang === 'en') return buildPromptEn(f);
@@ -31,13 +105,7 @@ Pubblico: ${f.audience.trim() || 'amici italiani tra i 20 e i 35 anni'}.
 
 REGOLE
 - 5 categorie × 5 domande da 100, 200, 300, 400, 500 punti. Difficoltà crescente in ogni categoria.
-- Livello: cultura generale da scuola superiore e cultura pop. Il quiz deve essere più facile di quanto pensi:
-  - 100: la sa quasi tutto il tavolo (es. "Re dell'Olimpo?" → Zeus; "Vero nome di Spider-Man?" → Peter Parker);
-  - 200: facile (es. "Cavallo alato della mitologia?" → Pegaso; "Chi ha dipinto la Nascita di Venere?" → Botticelli);
-  - 300: media (es. "Re che trasformava tutto in oro?" → Mida; "Squadra NBA di Kobe Bryant?" → Lakers);
-  - 400: difficile ma nota (es. "Chi uccise il Minotauro?" → Teseo; "Nobel 1903 per la radioattività?" → Marie Curie);
-  - 500: il dettaglio meno noto di una cosa famosa, che fa dire "ah, giusto!" (es. "Animale con tre cuori e sangue blu?" → Polpo; "Capitale dell'Ecuador?" → Quito).
-  Mai domande da specialisti, date precise poco note o vincitori di edizioni minori.
+${LEVEL_IT[levelOf(f.level)]}
 - Risposte brevi e univoche (un nome, un numero, una parola). Verifica i fatti; evita quelli che cambiano nel tempo.
 - Varia lo stile; ogni tanto usa la scelta multipla (campo "choices" con 4 opzioni; "answer" identica a una delle opzioni).
 - "rules": facoltativo, regole che vedono tutti (es. "valida entro ±10%"). Non deve aiutare a indovinare.
@@ -76,13 +144,7 @@ Players: ${f.audience.trim() || 'friends between 20 and 35'}.
 
 RULES
 - 5 categories × 5 questions worth 100, 200, 300, 400, 500 points. Difficulty grows within each category.
-- Level: high-school general knowledge and pop culture. The quiz must be easier than you think:
-  - 100: almost everyone at the table knows it (e.g. "King of the Olympian gods?" → Zeus; "Spider-Man's real name?" → Peter Parker);
-  - 200: easy (e.g. "Winged horse of Greek myth?" → Pegasus; "Who painted The Birth of Venus?" → Botticelli);
-  - 300: medium (e.g. "King who turned everything into gold?" → Midas; "Kobe Bryant's NBA team?" → Lakers);
-  - 400: hard but well known (e.g. "Who killed the Minotaur?" → Theseus; "1903 Nobel for radioactivity?" → Marie Curie);
-  - 500: the lesser-known detail of something famous, that makes people say "oh, right!" (e.g. "Animal with three hearts and blue blood?" → Octopus; "Capital of Ecuador?" → Quito).
-  Never questions for specialists, obscure exact dates or winners of minor editions.
+${LEVEL_EN[levelOf(f.level)]}
 - Short, unambiguous answers (a name, a number, a word). Check the facts; avoid those that change over time.
 - Vary the style; now and then use multiple choice ("choices" field with 4 options; "answer" identical to one of the options).
 - "rules": optional, rules everyone sees (e.g. "within ±10% counts"). It must not help guess.
@@ -119,7 +181,7 @@ function extractJson(text: string): string {
 }
 
 export default function ClaudePage() {
-  const [form, setForm] = useState<Form>({ topic: '', categories: '', audience: '', final: true });
+  const [form, setForm] = useState<Form>({ topic: '', categories: '', audience: '', final: true, level: DEFAULT_LEVEL });
   const [copied, setCopied] = useState(false);
   const [answer, setAnswer] = useState('');
   const [quiz, setQuiz] = useState<Quiz | null>(null);
@@ -179,6 +241,16 @@ export default function ClaudePage() {
           <span className="cr-label">{tr('Chi gioca (facoltativo)', 'Who is playing (optional)')}</span>
           <input value={form.audience} onChange={(e) => set({ audience: e.target.value })} placeholder={tr('Es. famiglia con nonni e ragazzi', 'E.g. family with grandparents and teenagers')} />
         </label>
+        <div className="cr-field">
+          <span className="cr-label">{tr('Livello di difficoltà', 'Difficulty level')}</span>
+          <div className="seg">
+            {LEVEL_CHOICES.map((c) => (
+              <button key={c.value} className={levelOf(form.level) === c.value ? 'on' : ''} onClick={() => set({ level: c.value })}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <label className="cr-check">
           <input type="checkbox" checked={form.final} onChange={(e) => set({ final: e.target.checked })} />
           {tr('Con domanda finale (le squadre scommettono i punti)', 'With a final question (teams bet their points)')}

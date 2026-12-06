@@ -15,6 +15,7 @@ import { CHAIN_LENGTH, validateCatena, type CatenaSet } from './schema';
 import { newGame, startChain, useCatena } from './state';
 import './catena.css';
 import { tr } from '../../hub/i18n';
+import { DEFAULT_LEVEL, levelField } from '../../hub/levels';
 
 const lib = library<CatenaSet>('catena', import.meta.glob('/content/catena/*.json', { eager: true, import: 'default' }), validateCatena);
 
@@ -23,9 +24,10 @@ const ai: AiSpec<CatenaSet> = {
     { key: 'topic', label: tr('Tema (facoltativo)', 'Theme (optional)'), placeholder: tr('Es. cibo, sport, modi di dire…', 'E.g. food, sport, idioms…') },
     { key: 'chains', label: tr('Quante catene', 'How many chains'), type: 'number', options: [2, 3, 4, 5, 6, 8] },
     { key: 'finals', label: tr('Parole del finale (0 = senza finale)', 'Final words (0 = no final)'), type: 'number', options: [0, 1, 2, 3, 4, 5] },
+    levelField(),
     { key: 'audience', label: tr('Chi gioca (facoltativo)', 'Who is playing (optional)'), placeholder: tr('Es. famiglia con ragazzi', 'E.g. family with teenagers') },
   ],
-  initial: { topic: '', chains: 4, finals: 3, audience: '' },
+  initial: { topic: '', chains: 4, finals: 3, audience: '', level: DEFAULT_LEVEL },
   prompt,
   validate: validateCatena,
   preview: (d) => (

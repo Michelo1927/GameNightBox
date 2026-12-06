@@ -1,7 +1,7 @@
 ---
 name: crea-passaparola
 description: Crea un nuovo Passaparola (una ruota di 21 lettere per squadra, una definizione per lettera) nel formato di questo progetto e lo pubblica su GitHub Pages. Usala quando l'utente chiede di creare, generare o preparare un Passaparola o delle ruote di lettere, anche indicando solo un tema.
-argument-hint: "tema: <tema>  [squadre: N] [pubblico: ...]"
+argument-hint: "tema: <tema>  [squadre: N] [pubblico: ...] [livello: facile|medio|medio-difficile|difficile]"
 ---
 
 # Crea Passaparola
@@ -16,6 +16,7 @@ l'host svela la risposta e segna giusta o sbagliata. Le risposte devono quindi e
 | Tema | cultura generale varia |
 | Squadre (= ruote) | 2 |
 | Pubblico | amici adulti italiani, 20-40 anni |
+| Livello | `medio-difficile`; per gli altri livelli segui `LEVEL_IT` in `src/games/passaparola/prompt.ts` |
 | Titolo | proponilo tu, in linea col tema |
 
 Fai al massimo **una** domanda di chiarimento, e solo se manca qualcosa di essenziale. Altrimenti procedi.
@@ -33,6 +34,17 @@ Fai al massimo **una** domanda di chiarimento, e solo se manca qualcosa di essen
   `letter`, `type` (`inizia` o `contiene`), `question`, `answer` e, se servono, `accept`.
 - Controlla **lettera per lettera** che ogni risposta (e ogni `accept`) inizi davvero con la lettera, o la contenga.
 - Ruote equilibrate: alla stessa lettera difficoltà simile, risposte diverse. Nessuna risposta ripetuta.
+
+### Livello
+**L'utente trova i Passaparola troppo facili se non si alza il livello.** Il riferimento giusto è
+`content/passaparola/torneo-5-dicembre.json` (rifatto più difficile la sera del torneo del 5 dicembre 2026):
+Argo, Barcellona, Caravaggio, Dostoevskij, Eco, Faust, Ghana, Helsinki, Litio, Rubicone, Sparta, Thor…
+Il livello di prima era troppo facile: Asia, Basket, Cammello, Giraffa, Rosa, Marte, Pinguino, Uva.
+- Livello **medio-difficile**: cultura generale buona (mitologia, storia, letteratura, arte, geografia,
+  scienza, musica, cinema). Al massimo 2-3 definizioni facili per ruota, per tenere il ritmo.
+- Mai nozioni da specialisti: la risposta, sentita, deve far dire "ah, giusto!".
+- Prima di mostrare il file, rileggi ogni ruota accanto a quella del 5 dicembre: se una definizione è
+  da quiz per bambini (animali, colori, frutti, continenti ovvi), cambiala.
 
 ## 4. Scrivere il file e verificare
 

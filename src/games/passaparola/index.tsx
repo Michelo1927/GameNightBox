@@ -14,6 +14,7 @@ import { LETTERS_EN, LETTERS_IT, validatePassaparola, type Passaparola } from '.
 import { newGame, SECONDS, usePassaparola } from './state';
 import './passaparola.css';
 import { tr } from '../../hub/i18n';
+import { DEFAULT_LEVEL, levelField } from '../../hub/levels';
 
 const lib = library<Passaparola>(
   'passaparola',
@@ -25,9 +26,10 @@ const ai: AiSpec<Passaparola> = {
   fields: [
     { key: 'topic', label: tr('Tema (facoltativo)', 'Theme (optional)'), placeholder: tr('Es. cultura generale, cinema, anni 90…', 'E.g. general knowledge, movies, the 90s…') },
     { key: 'teams', label: tr('Quante squadre (una ruota ciascuna)', 'How many teams (one wheel each)'), type: 'number', options: [1, 2, 3, 4, 5, 6] },
+    levelField(),
     { key: 'audience', label: tr('Chi gioca (facoltativo)', 'Who is playing (optional)'), placeholder: tr('Es. amici tra i 25 e i 35 anni', 'E.g. friends between 25 and 35') },
   ],
-  initial: { topic: '', teams: 2, audience: '' },
+  initial: { topic: '', teams: 2, audience: '', level: DEFAULT_LEVEL },
   prompt,
   validate: validatePassaparola,
   preview: (d) => (

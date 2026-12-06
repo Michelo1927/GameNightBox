@@ -11,6 +11,7 @@ import { findQuiz, quizzes } from './quiz/load';
 import { importedQuizzes, saveImported } from './quiz/imported';
 import { validateQuiz, type Quiz } from './quiz/schema';
 import { tr } from '../../hub/i18n';
+import { DEFAULT_LEVEL, levelField, levelOf } from '../../hub/levels';
 
 // Routes, in the tree of hub/nav.ts:
 //   #/jeopardy                  list of quizzes
@@ -34,10 +35,11 @@ const ai: AiSpec<Quiz> = {
     { key: 'topic', label: tr('Tema', 'Theme'), placeholder: tr('Es. cena di Natale, anni 90, Harry Potter…', 'E.g. Christmas dinner, the 90s, Harry Potter…') },
     { key: 'categories', label: tr('Oppure le tue 5 categorie (facoltativo)', 'Or your own 5 categories (optional)'), placeholder: tr('Es. Musica, Calcio, Cinema, Cucina, Geografia', 'E.g. Music, Football, Movies, Food, Geography') },
     { key: 'audience', label: tr('Chi gioca (facoltativo)', 'Who is playing (optional)'), placeholder: tr('Es. famiglia con nonni e ragazzi', 'E.g. family with grandparents and teenagers') },
+    levelField(),
     { key: 'final', label: tr('Con domanda finale (le squadre scommettono i punti)', 'With a final question (teams bet their points)'), type: 'check' },
   ],
-  initial: { topic: '', categories: '', audience: '', final: true },
-  prompt: (f) => buildPrompt({ topic: String(f.topic ?? ''), categories: String(f.categories ?? ''), audience: String(f.audience ?? ''), final: !!f.final }),
+  initial: { topic: '', categories: '', audience: '', level: DEFAULT_LEVEL, final: true },
+  prompt: (f) => buildPrompt({ topic: String(f.topic ?? ''), categories: String(f.categories ?? ''), audience: String(f.audience ?? ''), final: !!f.final, level: levelOf(f.level) }),
   validate: validateQuiz,
   preview: (q) => (
     <>

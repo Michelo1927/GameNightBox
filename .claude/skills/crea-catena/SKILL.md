@@ -1,7 +1,7 @@
 ---
 name: crea-catena
 description: Crea una nuova serie di catene di parole (8 parole legate a due a due, stile Reazione a catena) con finale facoltativo, nel formato di questo progetto, e la pubblica su GitHub Pages. Usala quando l'utente chiede di creare, generare o preparare delle catene o una partita di Catena, anche indicando solo un tema.
-argument-hint: "[tema: <tema>] [catene: N] [finale: sì/no]"
+argument-hint: "[tema: <tema>] [catene: N] [finale: sì/no] [livello: facile|medio|medio-difficile|difficile]"
 ---
 
 # Crea catene
@@ -18,6 +18,7 @@ legame deve essere riconoscibile da tutti.
 | Tema | parole ed espressioni della lingua italiana di tutti i giorni |
 | Numero di catene | 6 |
 | Finale | sì, 2 parole finali con 5 indizi ciascuna |
+| Livello | `medio-difficile`; per gli altri livelli segui `LEVEL_IT` in `src/games/catena/prompt.ts` |
 | Titolo | proponilo tu |
 
 Fai al massimo **una** domanda di chiarimento, e solo se manca qualcosa di essenziale. Altrimenti procedi.
@@ -34,7 +35,20 @@ Fai al massimo **una** domanda di chiarimento, e solo se manca qualcosa di essen
 - 8 parole per catena, solo lettere (niente spazi, apostrofi o trattini), nessuna ripetuta nella catena.
 - `links`: 7 spiegazioni brevi, una per passaggio (es. "pane e burro"): si mostrano a catena finita.
 - Finale: `answer` di una sola parola, 5 `clues` dal più difficile al più facile, nessun indizio contiene la risposta.
-- Rileggi ogni passaggio: due parole vicine devono formare un'espressione o un legame che un italiano riconosce subito.
+- Rileggi ogni passaggio: due parole vicine devono formare un'espressione o un legame che un italiano,
+  quando lo vede scritto, riconosce subito.
+
+### Livello
+**L'utente trova le catene troppo facili.** Quelle di `content/catena/torneo-5-dicembre.json` (torneo del
+5 dicembre 2026) sono il livello da superare: ogni parola era la prima che viene in mente (classe operaia →
+ape → regina → madre, croce rossa, frutta secca, acqua passata).
+- Livello **medio-difficile**: legami veri e riconoscibili, ma non i più ovvi; al massimo uno "scontato"
+  per catena.
+- Scegli parole con tante continuazioni possibili, cambia significato alla stessa parola tra un legame e
+  l'altro (banco di scuola → banco di nebbia), usa modi di dire, proverbi, titoli famosi, parole composte.
+- Finale: il primo indizio da solo non deve bastare; la difficoltà scende piano fino al quinto.
+- Prima di mostrarle, per ogni parola chiediti: "partendo dalla parola accanto, è la prima che verrebbe in
+  mente?". Se lo è quasi sempre, la catena è troppo facile: cambiala.
 
 ## 4. Scrivere il file e verificare
 

@@ -1,7 +1,7 @@
 ---
 name: crea-quiz
 description: Crea un nuovo quiz Jeopardy (5 categorie × 5 domande da 100 a 500) nel formato di questo progetto, con domande di difficoltà crescente, media opzionali (immagini Wikimedia, YouTube) e pubblicazione su GitHub Pages. Usala quando l'utente chiede di creare, generare o preparare un quiz, anche indicando solo un tema o solo le categorie.
-argument-hint: "tema: <tema>  |  categorie: <cat1>, <cat2>, ...  [pubblico: ...] [media: sì/no]"
+argument-hint: "tema: <tema>  |  categorie: <cat1>, <cat2>, ...  [livello: facile|medio|medio-difficile|difficile] [pubblico: ...] [media: sì/no]"
 ---
 
 # Crea quiz
@@ -19,6 +19,7 @@ Dagli argomenti (`$ARGUMENTS`) e dalla conversazione ricava:
 | **Modalità** | `tema: X` → scegli tu le 5 categorie. `categorie: A, B, ...` → usa *esattamente* quelle (stesso nome, stesso ordine) e scrivi solo le domande |
 | Tema / occasione | chiedi, se mancano sia tema che categorie |
 | Pubblico | amici adulti italiani, 20-35 anni, cultura generale |
+| **Livello** | `medio-difficile` (vedi sotto). Si può chiedere `facile`, `medio` o `difficile` |
 | Lingua | italiano |
 | Media | includi alcune domande con immagini e/o canzoni da YouTube dove ha senso, senza esagerare |
 | Titolo | proponilo tu, in linea col tema |
@@ -37,41 +38,51 @@ Prima di scrivere, leggi:
 ## 3. Scrivere le domande
 
 ### Scala di difficoltà (in ogni categoria)
-- **100**: la sa quasi tutto il tavolo. Riscaldamento.
-- **200**: facile, ma serve un minimo di conoscenza.
-- **300**: media: metà delle squadre la sa.
-- **400**: difficile: serve conoscere bene l'argomento.
-- **500**: da esperti o dettaglio poco noto, ma **non impossibile**: deve essere "ah, giusto!" quando
-  si sente la risposta, non "e chi lo sapeva?".
+- **100**: la sa più di metà del tavolo, ma ci si deve pensare un attimo. Mai la domanda che chiunque
+  sa al primo colpo.
+- **200**: media: metà delle squadre la sa.
+- **300**: medio-difficile: serve conoscere bene l'argomento.
+- **400**: difficile: la sa una squadra su tre.
+- **500**: da appassionati, ma **non impossibile**: deve essere "ah, giusto!" quando si sente la
+  risposta, non "e chi lo sapeva?".
 
 La difficoltà deve crescere in modo evidente dentro ogni categoria. Rileggi ogni colonna e scambia le
 domande se l'ordine non è giusto.
 
-### Calibrazione: il livello dei quiz dell'utente
-Il livello giusto è quello dei quiz che l'utente ha fatto su JeopardyLabs (cenaNatalizia, Halloween,
-Hakuna Matata, Oggi è totta, Robbe strane, Esame di maturità). In generale sono **più facili di quanto
-sembri**: cultura generale da scuola superiore e cultura pop. Anche il 500 è qualcosa che molti hanno
-sentito nominare. Nessuna domanda è da specialisti.
+### Livello scelto
+La scala e la tabella qui sotto sono il livello **medio-difficile**, quello di default. Se l'utente ha
+chiesto un altro livello, usa la scala con esempi di quel livello in `LEVEL_IT` di
+`src/games/jeopardy/creator/ClaudePage.tsx` (la stessa della pagina "Crea con l'IA"). In breve, rispetto
+alla tabella: `difficile` sposta tutto di un gradino in su (gli esempi del 200 diventano il 100…),
+`medio` di un gradino in giù, `facile` di due. Il controllo finale vale per qualunque livello.
+
+### Calibrazione: il livello giusto per l'utente
+**L'utente trova i quiz quasi sempre troppo facili** (torneo del 5 dicembre 2026: la Passaparola, rifatta
+più difficile quella sera, era al livello giusto; Jeopardy e Catena erano troppo facili). Pubblico: amici
+a cui piacciono i quiz e che hanno una buona cultura generale. Nel dubbio, scegli la domanda più difficile.
+
+Troppo facili **anche per il 100** (domande vere del quiz `torneo-5-dicembre`, da non rifare così):
+Statua della Libertà, quale città → New York · Anno dell'arrivo di Colombo → 1492 · Zampe di un insetto → 6 ·
+Film Disney con Simba → Il re leone · Fiume di Parigi → Senna · Re dell'Olimpo → Zeus · Vero nome di Spider-Man.
 
 Domande vere, per livello (domanda → risposta):
 
-| Punti | Esempi dai quiz dell'utente |
+| Punti | Esempi |
 |---|---|
-| **100** | Re dell'Olimpo → Zeus · Vero nome di Spider-Man → Peter Parker · Tasti di un pianoforte → 88 · Animale che cambia colore → Camaleonte · Legge di gravitazione → Newton · Venezia, quale mare → Adriatico · Luca Medici → Checco Zalone · Yakitori → Giappone · Cos'è una jack o' lantern · Secondi in un giorno → 86.400 |
-| **200** | Cavallo alato → Pegaso · Martello di Thor → Mjolnir · Unico mammifero che vola → Pipistrello · Teoria dell'evoluzione → Darwin · "Nel blu dipinto di blu" → Modugno · Montagna più alta d'Africa → Kilimanjaro · Chi ha dipinto la Nascita di Venere → Botticelli · Ex cantante dei Litfiba → Piero Pelù · Animale in cui partorisce il maschio → Cavalluccio marino |
-| **300** | Re che trasformava in oro → Mida · "Abbey Road" → Beatles · Supereroe che rompe la quarta parete → Deadpool · Caduta dei gravi e massa → Galileo · Confine Europa-Asia → Urali · Squadra di Kobe Bryant → Lakers · Città dei processi alle streghe, quale Stato → Massachusetts · Patatas bravas → Spagna · Pasquale Petrolo → Lillo |
-| **400** | Chi uccise il Minotauro → Teseo · Principessa amazzone → Wonder Woman · Mammifero con la menopausa oltre all'uomo → Orca · Nobel 1903 per la radioattività → Marie Curie · Mondiale F1 2021 → Verstappen · Poutine → Canada · Pasquale Zagaria → Lino Banfi · Animale con la lingua più lunga → Formichiere |
-| **500** | Città sommersa del mito → Atlantide · Anello che si basa sulla forza di volontà → Lanterna Verde · Animale con tre cuori e sangue blu → Polpo · Doppia elica del DNA → Watson e Crick · Barbiere di Siviglia → Rossini · Capitale dell'Ecuador → Quito · "Toccare ferro" in inglese → Knock on wood · Köttbullar → Svezia · Peter Gene Hernandez → Bruno Mars · Indizi sull'ornitorinco |
+| **100** | Cavallo alato → Pegaso · Re che trasformava in oro → Mida · Confine Europa-Asia → Urali · Martello di Thor → Mjolnir · Chi ha dipinto la Nascita di Venere → Botticelli · "Abbey Road" → Beatles · Supereroe che rompe la quarta parete → Deadpool · Luca Medici → Checco Zalone |
+| **200** | Chi uccise il Minotauro → Teseo · Capitale del Canada → Ottawa · Nerone e l'incendio di Roma · Principessa amazzone → Wonder Woman · Città dei processi alle streghe, quale Stato → Massachusetts · Pasquale Petrolo → Lillo · Poutine → Canada |
+| **300** | Città dell'attentato a Francesco Ferdinando → Sarajevo · Nobel 1903 per la radioattività → Marie Curie · Barbiere di Siviglia → Rossini · Nave dei Padri Pellegrini → Mayflower · Mammifero con la menopausa oltre all'uomo → Orca · Pasquale Zagaria → Lino Banfi · Köttbullar → Svezia |
+| **400** | Capitale dell'Ecuador → Quito · Doppia elica del DNA → Watson e Crick · Animale con tre cuori e sangue blu → Polpo · Unica bandiera non rettangolare → Nepal · Peter Gene Hernandez → Bruno Mars · Anello che si basa sulla forza di volontà → Lanterna Verde · Significato di "karaoke" → orchestra vuota |
+| **500** | Pittore del Giardino delle delizie → Bosch · Ultima parola di Kane in Quarto potere → Rosebud · Paese con più fusi orari (con i territori d'oltremare) → Francia · Nave di Giasone → Argo · Fiume del "dado è tratto" → Rubicone · Neve del Mago di Oz → amianto |
 
 Cosa se ne ricava:
-- **100 e 200 sono quasi regalati**: nomi famosissimi, cose da scuola media, "chi è / cos'è" diretti.
-  Al 100 non serve nessun ragionamento.
-- **300-400**: cose note ma che non vengono in mente subito, o il secondo nome più famoso di un argomento
-  (Teseo dopo Zeus, Deadpool dopo Spider-Man).
-- **500**: il dettaglio meno noto di una cosa **famosa** (Lanterna Verde, Quito, il polpo). Non chiedere
-  date precise, nomi di secondo piano, record sportivi, vincitori di edizioni minori o "chi ha creato X"
-  quando X non è famosissimo. Domande come "vincitore di Sanremo 2009" o "chi ha creato Pac-Man" sono
-  **troppo difficili** anche per il 500.
+- **100 e 200 non sono regalati**: nomi famosi ma non i primissimi che vengono in mente, cose che si
+  sanno ma a cui si deve pensare. "Chi/cos'è" diretti su cose da scuola elementare non vanno bene.
+- **300-400**: cultura generale buona: il secondo nome più famoso di un argomento, capitali e fatti che
+  non tutti ricordano, il "chi l'ha fatto" di un'opera famosa.
+- **500**: il dettaglio meno noto di una cosa **famosa**, da appassionati. Non chiedere date precise,
+  nomi di secondo piano, record sportivi, vincitori di edizioni minori o "chi ha creato X" quando X non è
+  famosissimo: "vincitore di Sanremo 2009" o "chi ha creato Pac-Man" sono **impossibili**, non difficili.
 - **Categorie di curiosità** ("lo sapevi che…"): qui il 500 può essere sorprendente (es. neve del Mago
   di Oz → amianto), ma solo se si può provare a indovinare o se la risposta fa dire "wow". La scelta
   multipla aiuta.
@@ -92,9 +103,9 @@ Cosa se ne ricava:
 ### Controllo finale della difficoltà
 Prima di mostrare il quiz, per **ogni** domanda chiediti: "sta bene accanto agli esempi del suo livello
 nella tabella qui sopra?".
-- Se una domanda da 100-200 richiede un nome o un dato che non tutti conoscono → spostala più in alto
-  o semplificala.
-- Se una domanda da 400-500 la saprebbe chiunque → spostala più in basso o cambiala.
+- Se una domanda la saprebbe chiunque al primo colpo (come quelle "troppo facili" qui sopra) → rendila
+  più difficile o cambiala, anche se è un 100.
+- Se una domanda da 400-500 la saprebbe metà del tavolo → spostala più in basso o cambiala.
 - Se una domanda è più difficile del 500 più difficile degli esempi → sostituiscila.
 Nel riepilogo per l'utente segnala le 1-2 domande di cui sei meno sicuro sul livello.
 
