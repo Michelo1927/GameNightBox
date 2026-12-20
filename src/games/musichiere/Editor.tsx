@@ -1,7 +1,7 @@
 import CreatorPage from '../../hub/components/CreatorPage';
 import { useDraft } from '../../hub/draft';
 import { youtubeId } from '../../hub/media';
-import { CheckLine, useYouTubeChecks } from './Preview';
+import { CheckLine, useYouTubeChecks } from '../../hub/components/YouTubeCheck';
 import { validatePlaylist, type Playlist, type Song } from './schema';
 import { ask } from '../../hub/ask';
 import { langField, newLangField, tr } from '../../hub/i18n';

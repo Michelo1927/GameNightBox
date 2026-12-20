@@ -1,5 +1,5 @@
 // Checks every game's content: quizzes/<slug>/quiz.json (Jeopardy, with its media files)
-// and content/<game>/<slug>.json (Passaparola, Catena, Musichiere).
+// and content/<game>/<slug>.json (the other games).
 // Usage: npm run validate                     (everything)
 //        npm run validate -- <slug>           (one quiz or content file, e.g. "natura" or "catena/esempio")
 //        npm run validate -- <slug> --online  (also checks YouTube links and prints the video titles)
@@ -14,6 +14,7 @@ import { validateSbagliato } from '../src/games/sbagliato/schema';
 import { validateInFila } from '../src/games/infila/schema';
 import { validateAsta } from '../src/games/asta/schema';
 import { validateRitardo } from '../src/games/ritardo/schema';
+import { validateContinua } from '../src/games/continua/schema';
 import type { Validation } from '../src/hub/content';
 
 const root = join(import.meta.dirname, '..', 'quizzes');
@@ -91,6 +92,7 @@ const validators: Record<string, (d: unknown) => Validation> = {
   infila: validateInFila,
   asta: validateAsta,
   ritardo: validateRitardo,
+  continua: validateContinua,
 };
 let checked = slugs.length;
 for (const [game, validate] of Object.entries(validators)) {
@@ -110,7 +112,7 @@ for (const [game, validate] of Object.entries(validators)) {
     }
     const { errors, warnings } = validate(data);
     const info: string[] = [];
-    if (online && game === 'musichiere' && errors.length === 0) {
+    if (online && (game === 'musichiere' || game === 'continua') && errors.length === 0) {
       for (const song of (data as Playlist).songs) {
         try {
           const r = await checkYouTube(song.youtube);

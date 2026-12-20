@@ -1,6 +1,6 @@
 // Saves something shared as a code (from a game's creator) into the repo:
 //   Jeopardy → quizzes/<slug>/ (embedded photos become separate files, so the quiz behaves like the others)
-//   Passaparola, Catena, Musichiere, Top Ten, Sbagliato!, In fila!, All'asta!, In ritardo! → content/<game>/<slug>.json
+//   Passaparola, Catena, Musichiere, Top Ten, Sbagliato!, In fila!, All'asta!, In ritardo!, Continua tu! → content/<game>/<slug>.json
 // A pack of games (GNB1., see src/hub/pack.ts) saves each of its games the same way (the site's own contents it
 // names by slug are already in the repo).
 // Usage: npm run import -- <file-with-code.txt | code | link> [slug]
@@ -16,6 +16,7 @@ import { validateSbagliato } from '../src/games/sbagliato/schema';
 import { validateInFila } from '../src/games/infila/schema';
 import { validateAsta } from '../src/games/asta/schema';
 import { validateRitardo } from '../src/games/ritardo/schema';
+import { validateContinua } from '../src/games/continua/schema';
 import type { Validation } from '../src/hub/content';
 
 const GAMES: { prefix: string; game: string; key: string; validate: (d: unknown) => Validation }[] = [
@@ -28,6 +29,7 @@ const GAMES: { prefix: string; game: string; key: string; validate: (d: unknown)
   { prefix: 'IF1.', game: 'infila', key: 'sequenze', validate: validateInFila },
   { prefix: 'AS1.', game: 'asta', key: 'temi', validate: validateAsta },
   { prefix: 'RI1.', game: 'ritardo', key: 'domande', validate: validateRitardo },
+  { prefix: 'CO1.', game: 'continua', key: 'songs', validate: validateContinua },
 ];
 
 const [input, slugArg] = process.argv.slice(2);
@@ -64,7 +66,7 @@ function saveOne(kind: Kind, data: Record<string, unknown>, slugArg?: string): b
     mkdirSync(dir, { recursive: true });
     writeFileSync(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
     console.log(`✓ Salvato in content/${kind.game}/${slug}.json`);
-    console.log(`  Controlla con: npm run validate -- ${kind.game}/${slug}${kind.game === 'musichiere' ? ' --online' : ''}`);
+    console.log(`  Controlla con: npm run validate -- ${kind.game}/${slug}${kind.game === 'musichiere' || kind.game === 'continua' ? ' --online' : ''}`);
     return true;
   }
   const quiz = data as unknown as Quiz;
@@ -107,7 +109,9 @@ let data: Record<string, unknown>;
 let kind: Kind | undefined;
 if (text.startsWith('{')) {
   data = JSON.parse(text);
-  kind = GAMES.find((g) => g.key in data);
+  // Musichiere and Continua tu! both have "songs": only Continua tu! has the second where the music stops.
+  const stops = Array.isArray(data.songs) && data.songs.some((s) => !!s && typeof s === 'object' && 'stop' in s);
+  kind = stops ? GAMES.find((g) => g.game === 'continua') : GAMES.find((g) => g.key in data);
 } else if (text.includes(PACK_PREFIX)) {
   data = inflate(text.slice(text.indexOf(PACK_PREFIX) + PACK_PREFIX.length));
 } else {

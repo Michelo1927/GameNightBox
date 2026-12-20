@@ -10,7 +10,7 @@ import type { Team } from '../../hub/teams';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
-import { usePlayer } from './player';
+import { usePlayer } from '../../hub/player';
 import type { Playlist } from './schema';
 import { loadGame, rightsOf, scoreOf, useMusichiere, winnerOf, type MGame } from './state';
 import TurnPlay from './TurnPlay';

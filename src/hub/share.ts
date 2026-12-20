@@ -14,6 +14,7 @@ export const CODES: { prefix: string; game: string; name: string }[] = [
   { prefix: 'IF1.', game: 'infila', name: tr('In fila!', 'In Order!') },
   { prefix: 'AS1.', game: 'asta', name: tr("All'asta!", 'Going Once!') },
   { prefix: 'RI1.', game: 'ritardo', name: tr('In ritardo!', 'One Behind!') },
+  { prefix: 'CO1.', game: 'continua', name: tr('Continua tu!', 'Finish the Line!') },
 ];
 
 /** Prefix of a pack: several games in one code (pack.ts). */

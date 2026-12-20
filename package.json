@@ -8,7 +8,8 @@
     "build": "npm run validate && tsc --noEmit && vite build",
     "preview": "vite preview",
     "validate": "tsx scripts/validate.ts",
-    "import": "tsx scripts/import-code.ts"
+    "import": "tsx scripts/import-code.ts",
+    "stops": "tsx scripts/continua-stops.ts"
   },
   "dependencies": {
     "react": "^19.1.0",

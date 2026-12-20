@@ -24,6 +24,7 @@
   --mint: #2ff0c0;
   --blue: #5b8cff;
   --rose: #ff86c8;
+  --coral: #ff7a59;
   --ok: #2ee68a;
   --ko: #ff4d5e;
 
@@ -39,6 +40,7 @@
 .if-page, .theme-infila { --accent: var(--mint); }
 .as-page, .theme-asta { --accent: var(--blue); }
 .ri-page, .theme-ritardo { --accent: var(--rose); }
+.co-page, .theme-continua { --accent: var(--coral); }
 
 /* ---------- The studio: backdrop, two spotlights, a glossy floor ---------- */
 /* The glows are fixed to the window, not to the page: body is only as tall as the window, so on a page a little

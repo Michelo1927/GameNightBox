@@ -29,7 +29,7 @@ e creazione dei quiz tramite Claude.
 ## Architettura
 
 Il sito è un **hub di giochi**: la home (`#/`) elenca i giochi, ognuno ha le sue pagine.
-Giochi: Jeopardy!, Passaparola!, Catena!, Musichiere!, Top Ten!, Sbagliato!, In fila!, All'asta!, In ritardo! (tutti con il punto esclamativo; vedi "Gli altri giochi" più sotto).
+Giochi: Jeopardy!, Passaparola!, Catena!, Musichiere!, Top Ten!, Sbagliato!, In fila!, All'asta!, In ritardo!, Continua tu! (tutti con il punto esclamativo; vedi "Gli altri giochi" più sotto).
 
 ```
 GameNightBox/
@@ -62,6 +62,7 @@ GameNightBox/
 │  │  ├─ draft.ts  share.ts    bozza del creatore; codici condivisibili (JQ1. PP1. CT1. MU1. TT1. SB1. IF1.)
 │  │  ├─ buzzer.ts             prenotazione: un tasto per squadra, o decide l'host
 │  │  ├─ keys.ts  text.ts  youtube.ts  sounds.ts  media.ts  nav.ts
+│  │  ├─ player.ts             lettore YouTube nascosto (solo audio) di Musichiere! e Continua tu!
 │  │  └─ components/           Timer, OrderWheel, Ranking, Media, TeamList, SetupPage,
 │  │                           PlayHeader, ContentHome, EntryList, ClaudeCreate, CreatorPage, SharePage, ImportCode
 │  └─ games/
@@ -82,6 +83,7 @@ GameNightBox/
 │     │  ├─ state.ts           stato della partita
 │     │  └─ Play.tsx           schermata di gioco
 ├─ scripts/validate.ts         controlla quiz e contenuti (usato da Claude e in CI)
+├─ scripts/continua-stops.ts   Continua tu!: secondi di start/stop dai testi sincronizzati (npm run stops)
 ├─ vite-plugin-editor.ts       API locali per salvare file dall'editor (solo dev)
 ├─ .claude/skills/             crea-quiz, crea-passaparola, crea-catena, crea-musichiere, crea-topten, crea-sbagliato, crea-infila
 └─ .github/workflows/deploy.yml
@@ -131,7 +133,7 @@ Il sito è in **italiano** (predefinito) e in **inglese**.
   vuole sempre tutte e due le versioni: una traduzione mancante è un errore di compilazione, non un buco nel sito.
   Fuori dal browser (script, CI) la lingua è sempre l'italiano.
 - Nomi dei giochi in inglese: Jeopardy!, Alphabet Wheel! (Passaparola!), Word Chain! (Catena!), Name the Song! (Musichiere!),
-  Top Ten!, Wrong Answer! (Sbagliato!), In Order! (In fila!), Going Once! (All'asta!), One Behind! (In ritardo!). Gli id, gli indirizzi e i
+  Top Ten!, Wrong Answer! (Sbagliato!), In Order! (In fila!), Going Once! (All'asta!), One Behind! (In ritardo!), Finish the Line! (Continua tu!). Gli id, gli indirizzi e i
   prefissi dei codici restano quelli italiani.
 - **Lingua dei contenuti**: campo facoltativo `"lang"` in ogni quiz/contenuto, `"it"` o `"en"`; se manca è italiano,
   quindi si scrive solo `"lang": "en"` (`contentLang`, `langField`, `checkLang`). Le chiavi del formato restano
@@ -287,6 +289,27 @@ Creare e condividere funziona come nel Jeopardy, con le parti comuni in `src/hub
   pagina, perché un testo sfocato a volte si legge per un istante. Dopo un errore il messaggio dice qual era.
 - A tempo scaduto si vede fino a che domanda si è arrivati (la serie migliore + 1). Punti come Sbagliato!: 10 per
   ogni risposta della serie migliore, +1 per ogni secondo avanzato a chi arriva in fondo (opzione nel setup, accesa di base).
+
+**Continua tu!** (`#/continua`, nome provvisorio; codice `CO1.`; ispirato al karaoke "la musica si ferma")
+- Ogni canzone: titolo, artista, link YouTube, `start` (da dove parte) e `stop` (secondo, anche decimale, in cui
+  la musica si ferma, appena prima del verso da cantare). `answer` facoltativo: il verso dopo lo stop, scritto a mano
+  da chi crea il contenuto. Claude non scrive testi di canzoni, quindi il prompt di "Crea con l'IA" e la skill non
+  lo chiedono: senza, giudica la canzone che riparte. Con, prima del controllo si vedono le caselle vuote delle parole
+  (lunghe come le parole) e dopo il verso parola per parola.
+- A turno, una canzone per squadra (turno k = canzone k del contenuto, quindi le squadre si alternano sulla lista);
+  canzoni per squadra 3-15 (di solito 5), le canzoni che avanzano sono riserve per un video che non parte (Salta).
+  Titolo e artista si vedono subito: non si indovina la canzone, si canta.
+- Via → la canzone suona da `start` e si ferma da sola a `stop` (`playFrom` di `hub/player.ts`, controllo ogni 30 ms)
+  → "Continua tu!": la squadra canta senza musica → "Ascolta come continua" fa ripartire la canzone da `stop` per
+  12 secondi → l'host preme Giusto (1 punto) o Sbagliato (schermo bagnato, "SPLASH!"). Sbagliato si può premere anche
+  prima di ascoltare (la canzone riparte lo stesso). Nessuno ruba.
+- Jolly "Riascolta" (0-3 per squadra, di solito 1): gli ultimi 8 secondi prima dello stop, di nuovo.
+- La fase (ascolto, canto, controllo) non si salva: ricaricando, la canzone di turno riparte da capo.
+- Editor: per ogni canzone un piccolo lettore con ▶ Ascolta, ⏮ Parti da qui, 🎯 Ferma qui (prende il secondo del
+  lettore), ▶ Prova lo stop (gli ultimi 6 secondi fino allo stop), ▶ Dopo lo stop.
+- I secondi scritti da un'IA sono stime: `npm run stops -- <slug> --write` li calcola dai testi sincronizzati di
+  lrclib.net, solo se la canzone ha la stessa durata del video (±2,5 s): stop 0,3 s prima della prima volta che si
+  canta la riga più ripetuta di 4-10 parole (il ritornello), start 16 s prima. Non scrive né mostra le parole.
 
 - I quiz vengono caricati in fase di build (`import.meta.glob`): basta aggiungere una
   cartella in `quizzes/` e il quiz compare in home.
