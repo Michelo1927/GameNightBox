@@ -77,6 +77,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], opts: Partial<
   teams,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: FGame): FGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { buzz: g.buzz, seconds: g.seconds });
+
 /** Sequence `index` from the start: cards shuffled (never already in order), empty row. */
 export function startSequence(g: FGame, seq: Sequenza | undefined, index: number): FGame {
   const n = seq?.cards.length ?? 0;

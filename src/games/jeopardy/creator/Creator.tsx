@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import QuestionModal from '../components/QuestionModal';
 import { cleanFinal, cleanQuestion, cleanQuiz, isQuestionComplete } from '../quiz/clean';
-import { removeImported, saveImported } from '../quiz/imported';
+import { saveImported } from '../quiz/imported';
 import { findCorrectChoice, validateQuiz, type FinalQuestion, type Question, type Quiz } from '../quiz/schema';
 import { encodeQuiz } from '../quiz/share';
 import { go, redirect } from '../../../hub/nav';
@@ -343,19 +343,20 @@ function ShareStep({ quiz }: { quiz: Quiz }) {
   const { errors } = validateQuiz(cleaned);
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState('');
+  const [slug, setSlug] = useState('');
+  const [full, setFull] = useState('');
   const todo = missing(quiz);
 
   useEffect(() => {
     if (todo.length !== 0 || errors.length !== 0) return;
     encodeQuiz(cleaned).then(setCode);
-    // Keep the finished quiz on the device (replacing its older version), so a new quiz can start from scratch.
+    // Keep the finished quiz on the device (in place of its older version), so a new quiz can start from scratch.
     try {
-      const old = lastSavedSlug();
-      const slug = saveImported(cleaned);
-      if (old && old !== slug) removeImported(old);
-      markDraftDone(quiz, slug);
-    } catch {
-      /* no room left: the draft stays as it is */
+      const s = saveImported(cleaned, lastSavedSlug());
+      setSlug(s);
+      markDraftDone(quiz, s);
+    } catch (e) {
+      setFull((e as Error).message);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cleaned]);
@@ -419,7 +420,6 @@ function ShareStep({ quiz }: { quiz: Quiz }) {
     a.click();
     URL.revokeObjectURL(a.href);
   };
-  const play = () => go(`/jeopardy/${saveImported(cleaned)}/setup`);
 
   return (
     <>
@@ -428,6 +428,11 @@ function ShareStep({ quiz }: { quiz: Quiz }) {
         <h1>{tr('Quiz pronto! 🎉', 'Quiz ready! 🎉')}</h1>
         <TutorialButton tutorial={SHARE_TUTORIAL} />
       </header>
+      {full && (
+        <p className="cr-warning">
+          ⚠ {full}. {tr('Il codice qui sotto funziona lo stesso: copialo o scaricalo.', 'The code below still works: copy it or download it.')}
+        </p>
+      )}
       <p className="cr-tip">
         {tr(
           <>
@@ -468,12 +473,12 @@ function ShareStep({ quiz }: { quiz: Quiz }) {
             <button className="btn ghost" onClick={() => copy(code, tr('Codice', 'Code'))}>📋 {tr('Copia codice', 'Copy code')}</button>
             {!long && <button className="btn ghost" onClick={() => copy(link, 'Link')}>🔗 {tr('Copia link', 'Copy link')}</button>}
             <button className="btn ghost" onClick={download}>💾 {tr('Scarica file', 'Download file')}</button>
-            <button className="btn ghost" onClick={play}>▶ {tr('Gioca su questo dispositivo', 'Play on this device')}</button>
+            {slug && <button className="btn ghost" onClick={() => go(`/jeopardy/${slug}/setup`)}>▶ {tr('Gioca su questo dispositivo', 'Play on this device')}</button>}
           </div>
           {msg && <div className="cr-toast">{msg}</div>}
         </>
       )}
-      <p className="cr-hint">{tr('Il quiz resta salvato qui: puoi tornare indietro e modificarlo, poi rigenerare il codice.', 'The quiz stays saved here: you can go back and edit it, then make the code again.')}</p>
+      {slug && <p className="cr-hint">{tr('Il quiz resta salvato qui: puoi tornare indietro e modificarlo, poi rigenerare il codice.', 'The quiz stays saved here: you can go back and edit it, then make the code again.')}</p>}
     </>
   );
 }

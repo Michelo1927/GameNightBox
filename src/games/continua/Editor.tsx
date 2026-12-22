@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CreatorPage from '../../hub/components/CreatorPage';
+import YouTubeWait from '../../hub/components/YouTubeWait';
 import { CheckLine, useYouTubeChecks } from '../../hub/components/YouTubeCheck';
 import { useDraft } from '../../hub/draft';
 import { youtubeId } from '../../hub/media';
@@ -132,7 +133,7 @@ export default function Editor() {
       </label>
 
       <h3 className="cr-section">🎤 {tr('Canzoni', 'Songs')} ({d.songs.length})</h3>
-      {!p.ready && <p className="muted">{tr('Carico il lettore YouTube…', 'Loading the YouTube player…')}</p>}
+      <YouTubeWait state={p.state} retry={p.retry} />
       {d.songs.map((s, i) => {
         const id = youtubeId(s.youtube.trim());
         const on = tuning === i;

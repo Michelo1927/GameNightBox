@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { overlayOpen } from './overlay';
 import type { Team } from './teams';
 import { tr } from './i18n';
 
@@ -27,7 +28,7 @@ export function useBuzzer(teams: Team[], mode: BuzzMode, active: boolean, locked
   useEffect(() => {
     if (!active) return;
     const on = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || overlayOpen()) return;
       if ((e.target as HTMLElement).closest?.('input, textarea')) return;
       let i = -1;
       if (/^[1-9]$/.test(e.key)) i = Number(e.key) - 1;

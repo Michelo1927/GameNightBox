@@ -12,12 +12,15 @@ import Editor, { clean, normalize } from './Editor';
 import Play from './Play';
 import { prompt } from './prompt';
 import { CHAIN_LENGTH, validateCatena, type CatenaSet } from './schema';
-import { newGame, startChain, useCatena } from './state';
+import { restart, startChain, useCatena, type CGame } from './state';
 import './catena.css';
 import { tr } from '../../hub/i18n';
 import { DEFAULT_LEVEL, levelField } from '../../hub/levels';
 
-const lib = library<CatenaSet>('catena', import.meta.glob('/content/catena/*.json', { eager: true, import: 'default' }), validateCatena);
+const lib = library<CatenaSet, CGame>('catena', import.meta.glob('/content/catena/*.json', { eager: true, import: 'default' }), validateCatena, {
+  lists: { catene: { words: {} }, finali: { clues: {} } },
+  restart,
+});
 
 const ai: AiSpec<CatenaSet> = {
   fields: [
@@ -90,7 +93,7 @@ function Setup({ slug, data }: { slug: string; data: CatenaSet }) {
       setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
       started={game.started}
       onPlay={() => go(`/catena/${slug}/play`)}
-      onRestart={() => setGame((g) => startChain(newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), g.buzz), data, 0))}
+      onRestart={() => setGame((g) => startChain(restart(g), data, 0))}
     >
       {!!data.finali?.length && (
         <Choice label={tr('🔔 Prenotazione nel finale', '🔔 Buzzing in the final')} value={game.buzz} options={BUZZ_MODES} onChange={(buzz) => setGame((g) => ({ ...g, buzz }))} />

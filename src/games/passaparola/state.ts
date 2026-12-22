@@ -1,5 +1,6 @@
 import { gameKey } from '../../hub/content';
 import { newTeam, type Team } from '../../hub/teams';
+import { changeTeams, fixTurn } from '../../hub/turns';
 import { useSaved } from '../../hub/useSaved';
 
 export type Mark = 'right' | 'wrong';
@@ -12,6 +13,8 @@ export interface Run {
   timeLeft: number;
   /** Index in the wheel's letters of the letter on screen. */
   pos: number;
+  /** The team's go is over, whatever the host corrects on its wheel later (missing in older saves). */
+  done?: boolean;
 }
 
 /**
@@ -43,6 +46,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], seconds = 150)
   over: false,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: PGame): PGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), g.seconds);
+
 export const rights = (run?: Run) => (run ? Object.values(run.marks).filter((m) => m === 'right').length : 0);
 export const wrongs = (run?: Run) => (run ? Object.values(run.marks).filter((m) => m === 'wrong').length : 0);
 
@@ -55,10 +61,19 @@ export function nextOpen(letters: string[], run: Run, from: number, skipFrom = t
   return -1;
 }
 
-/** Gives each team a wheel (in team order, keeping the ones already assigned). */
-export function withRuns(g: PGame): PGame {
+/** Whether the team's go is over: time up or no letter left. */
+export const played = (g: PGame, letters: string[]) => (id: string) => {
+  const r = g.runs[id];
+  return !!r && (!!r.done || r.timeLeft <= 0 || nextOpen(letters, r, r.pos, false) < 0);
+};
+export const withTeams = (g: PGame, teams: Team[], letters: string[]) => changeTeams(g, teams, played(g, letters), 'intro');
+
+/** Gives each team one of the `wheels` (in team order, keeping the ones already assigned). */
+export function withRuns(g: PGame, wheels: number): PGame {
   const runs = { ...g.runs };
-  const used = new Set(Object.values(runs).map((r) => r.ruota));
+  let used = new Set(Object.values(runs).map((r) => r.ruota));
+  // Not enough new ones: those of the teams that left can be used again.
+  if (used.size + g.teams.filter((t) => !runs[t.id]).length > wheels) used = new Set(g.teams.flatMap((t) => runs[t.id]?.ruota ?? []));
   let next = 0;
   for (const t of g.teams) {
     if (runs[t.id]) continue;
@@ -69,11 +84,14 @@ export function withRuns(g: PGame): PGame {
   return { ...g, runs };
 }
 
-export function usePassaparola(slug: string) {
+export function usePassaparola(slug: string, letters: string[]) {
   const { state, setState, undo, canUndo } = useSaved<PGame>(gameKey('passaparola', slug), () => {
     try {
       const raw = localStorage.getItem(gameKey('passaparola', slug));
-      if (raw) return JSON.parse(raw) as PGame;
+      if (raw) {
+        const g = JSON.parse(raw) as PGame;
+        return fixTurn(g, played(g, letters), 'intro');
+      }
     } catch {
       /* new game */
     }

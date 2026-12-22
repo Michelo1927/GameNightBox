@@ -11,11 +11,14 @@ import Editor, { clean, normalize } from './Editor';
 import Play from './Play';
 import { prompt } from './prompt';
 import { MIN_QUESTIONS, validateSbagliato, type SbagliatoSet } from './schema';
-import { HINTS, newGame, SECONDS, STEPS, useSbagliato } from './state';
+import { HINTS, restart, SECONDS, STEPS, useSbagliato, withTeams, type SGame } from './state';
 import './sbagliato.css';
 import { tr } from '../../hub/i18n';
 
-const lib = library<SbagliatoSet>('sbagliato', import.meta.glob('/content/sbagliato/*.json', { eager: true, import: 'default' }), validateSbagliato);
+const lib = library<SbagliatoSet, SGame>('sbagliato', import.meta.glob('/content/sbagliato/*.json', { eager: true, import: 'default' }), validateSbagliato, {
+  lists: { domande: {} },
+  restart,
+});
 
 const ai: AiSpec<SbagliatoSet> = {
   fields: [
@@ -74,12 +77,10 @@ function Setup({ slug, data }: { slug: string; data: SbagliatoSet }) {
       title={data.title}
       description={data.description}
       teams={game.teams}
-      setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
+      setTeams={(fn) => setGame((g) => withTeams(g, fn(g.teams)))}
       started={game.started}
       onPlay={() => go(`/sbagliato/${slug}/play`)}
-      onRestart={() =>
-        setGame((g) => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { seconds: g.seconds, steps: g.steps, hint: g.hint }))
-      }
+      onRestart={() => setGame(restart)}
     >
       <Choice label={tr('🎯 Risposte sbagliate di fila per finire', '🎯 Wrong answers in a row to finish')} value={game.steps} options={STEPS.map((n) => ({ value: n, label: String(n) }))} onChange={(steps) => setGame((g) => ({ ...g, steps }))} />
       <Choice label={tr('⏱ Tempo per squadra', '⏱ Time per team')} value={game.seconds} options={SECONDS.map((n) => ({ value: n, label: `${n}s` }))} onChange={(seconds) => setGame((g) => ({ ...g, seconds }))} />

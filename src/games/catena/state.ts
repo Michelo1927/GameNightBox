@@ -44,6 +44,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], buzz: BuzzMode
   done: false,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: CGame): CGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), g.buzz);
+
 export const wordLength = (w: string) => [...w.trim()].length;
 
 /** Starts chain `index`: first and last word shown, the others with their first letter. */
@@ -77,10 +80,17 @@ export const finalValue = (clues: number, total: number) => 50 * (total + 1 - cl
 
 export const scoreOf = (g: CGame, t: Team) => (g.points[t.id] ?? 0) + t.adjust;
 
+/** A word edited since the game was saved can be longer or shorter: found ones are shown whole, the others not. */
+function fitWords(g: CGame, set: CatenaSet): CGame {
+  const words = g.stage === 'catena' ? set.catene[g.index]?.words : undefined;
+  if (!words) return g;
+  return { ...g, shown: words.map((w, i) => (g.solved[i] ? wordLength(w) : Math.min(g.shown[i], wordLength(w) - 1))) };
+}
+
 export function useCatena(slug: string, set: CatenaSet) {
   const { state, setState, undo, canUndo } = useSaved<CGame>(gameKey('catena', slug), () => {
     const g = loadSaved<CGame>(gameKey('catena', slug));
-    return g && g.shown.length ? g : startChain(g ?? newGame(), set, 0);
+    return g && g.shown.length ? fitWords(g, set) : startChain(g ?? newGame(), set, 0);
   });
   return { game: state, setGame: setState, undo, canUndo };
 }

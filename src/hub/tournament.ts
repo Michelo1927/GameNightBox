@@ -96,14 +96,18 @@ export interface PendingPack {
 
 const PENDING_KEY = 'gnb:torneo:pacchetto';
 
-export const getPendingPack = () => loadSaved<PendingPack>(PENDING_KEY);
+/** The pack just loaded, if there was no room to save it: it still works until the page is reloaded. */
+let unsaved: PendingPack | null = null;
+
+export const getPendingPack = () => unsaved ?? loadSaved<PendingPack>(PENDING_KEY);
 
 export function setPendingPack(pack: PendingPack | null) {
+  unsaved = null;
   try {
     if (pack) localStorage.setItem(PENDING_KEY, JSON.stringify(pack));
     else localStorage.removeItem(PENDING_KEY);
   } catch {
-    /* storage unavailable */
+    unsaved = pack;
   }
 }
 

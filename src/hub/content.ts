@@ -20,7 +20,10 @@ export interface Loaded<T> {
 export interface Library<T> {
   all: () => Loaded<T>[];
   find: (slug: string) => Loaded<T> | undefined;
-  /** Saves on this device and returns the slug; `replace` is the old copy being edited (removed if the slug changes). */
+  /**
+   * Saves on this device and returns the slug. `replace` is the slug of the copy being edited, which keeps it: the games on
+   * it go on, or start over if something was added, removed or moved. Throws (with a message to show) if there is no room.
+   */
   saveLocal: (data: T & { title: string }, replace?: string) => string;
   removeLocal: (slug: string) => void;
 }

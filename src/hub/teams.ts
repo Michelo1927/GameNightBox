@@ -23,6 +23,15 @@ export const newTeam = (i: number): Team => ({
   adjust: 0,
 });
 
+/** A team to add to the others: the first number and the first colour that none of them has. */
+export function nextTeam(teams: Team[]): Team {
+  const names = new Set(teams.map((t) => t.name.trim().toLowerCase()));
+  let i = 0;
+  while (names.has(newTeam(i).name.toLowerCase())) i++;
+  const color = TEAM_COLORS.find((c) => !teams.some((t) => t.color === c));
+  return { ...newTeam(i), color: color ?? TEAM_COLORS[teams.length % TEAM_COLORS.length] };
+}
+
 export function shuffled<T>(a: T[]): T[] {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) {

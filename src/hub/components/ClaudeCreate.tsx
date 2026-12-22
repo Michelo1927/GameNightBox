@@ -28,6 +28,7 @@ interface Props<T> {
   validate: (data: unknown) => Validation;
   /** What was read, before playing. `update` lets the preview fix things (e.g. a YouTube link). */
   preview: (data: T, update: (data: T) => void) => ReactNode;
+  /** Saves and opens the game; throws (with a message to show) if it can't be saved. */
   onPlay: (data: T) => void;
   /** Opens the result in the game's creator, to change it before playing. */
   onEdit?: (data: T) => void;
@@ -135,6 +136,7 @@ export default function ClaudeCreate<T>({ back, title, intro, fields, initial, p
   const [answer, setAnswer] = useState('');
   const [data, setData] = useState<T | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
+  const [notSaved, setNotSaved] = useState('');
   const text = prompt(form);
   const set = (patch: Form) => {
     setForm((f) => ({ ...f, ...patch }));
@@ -144,6 +146,7 @@ export default function ClaudeCreate<T>({ back, title, intro, fields, initial, p
 
   const read = (value: string) => {
     setAnswer(value);
+    setNotSaved('');
     const r = readAnswer<T>(value, validate);
     setData(r.data);
     setErrors(r.errors);
@@ -153,6 +156,13 @@ export default function ClaudeCreate<T>({ back, title, intro, fields, initial, p
     setErrors(validate(d).errors);
   };
   const fix = fixRequest(errors);
+  const play = () => {
+    try {
+      onPlay(data!);
+    } catch (e) {
+      setNotSaved((e as Error).message);
+    }
+  };
 
   return (
     <div className="creator claude-page">
@@ -202,10 +212,11 @@ export default function ClaudeCreate<T>({ back, title, intro, fields, initial, p
         )}
         {data && preview(data, update)}
         {data && (
-          <button className="btn primary big" disabled={errors.length > 0} onClick={() => onPlay(data)}>
+          <button className="btn primary big" disabled={errors.length > 0} onClick={play}>
             ▶ {tr('Salva e gioca', 'Save and play')}
           </button>
         )}
+        {notSaved && <p className="cr-error">{notSaved}</p>}
         {data && onEdit && (
           <button className="btn ghost" onClick={() => onEdit(data)}>
             ✏️ {errors.length ? tr('Correggilo a mano nel creatore', 'Fix it by hand in the creator') : tr('Modificalo nel creatore', 'Edit it in the creator')}

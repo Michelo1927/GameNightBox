@@ -3,11 +3,12 @@ import type { Loaded } from '../../hub/content';
 import { useKeys } from '../../hub/keys';
 import { go } from '../../hub/nav';
 import { sounds } from '../../hub/sounds';
+import { nextTurn, turnNumber } from '../../hub/turns';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
 import type { RitardoSet } from './schema';
-import { deal, newRun, scoreOf, useRitardo, type Run, type RGame } from './state';
+import { deal, newRun, played, scoreOf, useRitardo, type Run, type RGame } from './state';
 import { KEY, tr } from '../../hub/i18n';
 
 type Flash = { ok: boolean; text: string } | null;
@@ -41,7 +42,8 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
   const expected = run ? (step === 0 ? run.password : data.domande[run.list[step - 1]]?.answer ?? '') : '';
   const left = run ? run.timeLeft - (running ? Date.now() - since.current : 0) : game.seconds * 1000;
   const playing = game.phase === 'play' && !!run && !run.end;
-  const lastTeam = game.current + 1 >= game.teams.length;
+  const next = nextTurn(game, played(game));
+  const lastTeam = next < 0;
 
   const say = (f: Flash) => {
     setFlash(f);
@@ -133,7 +135,7 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
     if (lastTeam) {
       setGame((g) => ({ ...g, over: true }));
       setRanking('celebrate');
-    } else setGame((g) => ({ ...g, current: g.current + 1, phase: 'intro' }));
+    } else setGame((g) => ({ ...g, current: next, phase: 'intro' }));
   };
   const safeUndo = () => {
     setRunning(false);
@@ -165,7 +167,7 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
       >
         {team && !game.over && (
           <span className="pill" key={team.id} style={{ color: team.color }}>
-            {tr(`Tocca a ${team.name} · ${game.current + 1} di ${game.teams.length}`, `${team.name}'s turn · ${game.current + 1} of ${game.teams.length}`)}
+            {tr(`Tocca a ${team.name} · ${turnNumber(game, played(game))} di ${game.teams.length}`, `${team.name}'s turn · ${turnNumber(game, played(game))} of ${game.teams.length}`)}
           </span>
         )}
       </PlayHeader>
@@ -251,7 +253,7 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
                 <button className="btn primary big" onClick={nextTeam}>
                   {lastTeam
                     ? tr('🏆 Classifica finale', '🏆 Final scores')
-                    : tr(`Tocca a ${game.teams[game.current + 1]?.name}`, `Over to ${game.teams[game.current + 1]?.name}`)}{' '}
+                    : tr(`Tocca a ${game.teams[next]?.name}`, `Over to ${game.teams[next]?.name}`)}{' '}
                   <kbd>{KEY.enter}</kbd>
                 </button>
               </div>

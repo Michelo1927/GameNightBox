@@ -96,7 +96,7 @@ export default function ImportPage({ code }: { code?: string }) {
       />
       <label className="cr-file">
         📂 {tr('Apri un file', 'Open a file')}
-        <input type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={(e) => openFile(e.target.files?.[0])} />
+        <input type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={(e) => { openFile(e.target.files?.[0]); e.target.value = ''; }} />
       </label>
       {busy && <p className="muted">{tr('Lettura…', 'Reading…')}</p>}
       {error && <p className="cr-error">{error}</p>}

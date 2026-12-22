@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { loadYouTubeApi, type YTPlayer } from './youtube';
+import { useYouTube } from './useYouTube';
 import { tr } from './i18n';
 
 const ERRORS: Record<number, string> = {
@@ -12,9 +12,6 @@ const ERRORS: Record<number, string> = {
 
 /** A hidden YouTube player driven by the game: only the sound is heard (Musichiere, Continua tu!). */
 export function usePlayer() {
-  const host = useRef<HTMLDivElement>(null);
-  const player = useRef<YTPlayer | null>(null);
-  const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -27,33 +24,22 @@ export function usePlayer() {
     stopTimer.current = undefined;
   };
 
-  useEffect(() => {
-    let cancelled = false;
-    loadYouTubeApi().then(() => {
-      if (cancelled || !host.current || !window.YT) return;
-      const el = document.createElement('div');
-      host.current.appendChild(el);
-      player.current = new window.YT.Player(el, {
-        width: 200,
-        height: 120,
-        playerVars: { controls: 0, disablekb: 1, rel: 0, playsinline: 1 },
-        events: {
-          onReady: () => !cancelled && setReady(true),
-          onStateChange: (e: { data: number }) => {
-            isPlaying.current = e.data === window.YT!.PlayerState.PLAYING;
-            setPlaying(isPlaying.current);
-          },
-          onError: (e: { data: number }) => setError(ERRORS[e.data] ?? tr('video non riproducibile', "video can't be played")),
+  const { host, player, state, retry } = useYouTube(
+    () => ({
+      width: 200,
+      height: 120,
+      playerVars: { controls: 0, disablekb: 1, rel: 0, playsinline: 1 },
+      events: {
+        onStateChange: (e) => {
+          isPlaying.current = e.data === window.YT!.PlayerState.PLAYING;
+          setPlaying(isPlaying.current);
         },
-      });
-    });
-    return () => {
-      cancelled = true;
-      clearStop();
-      player.current?.destroy();
-      player.current = null;
-    };
-  }, []);
+        onError: (e) => setError(ERRORS[e.data] ?? tr('video non riproducibile', "video can't be played")),
+      },
+    }),
+    [],
+  );
+  useEffect(() => clearStop, []);
 
   useEffect(() => {
     if (!playing) return;
@@ -114,5 +100,5 @@ export function usePlayer() {
     }, 30);
   }, []);
 
-  return { host, ready, playing, time, error, cue, play, pause, seek, now, playFrom };
+  return { host, ready: state === 'ready', state, retry, playing, time, error, cue, play, pause, seek, now, playFrom };
 }

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
+import { useOverlay } from '../overlay';
 import { sounds } from '../sounds';
 import type { Team } from '../teams';
 import { ordinal, tr } from '../i18n';
@@ -12,11 +13,21 @@ interface Props {
 }
 
 export default function Ranking({ teams, onClose, celebrate }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  useOverlay((e) => {
+    if (e.key !== 'Escape') return;
+    e.stopPropagation();
+    onClose();
+  });
+
+  // Takes the focus, so Enter can't press the game's button that was used last; gives it back when closed.
   useEffect(() => {
-    const on = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    addEventListener('keydown', on);
-    return () => removeEventListener('keydown', on);
-  }, [onClose]);
+    const before = document.activeElement as HTMLElement | null;
+    box.current?.focus({ preventScroll: true });
+    return () => {
+      if (before?.isConnected) before.focus({ preventScroll: true });
+    };
+  }, []);
 
   useEffect(() => {
     if (celebrate) sounds.win();
@@ -32,7 +43,7 @@ export default function Ranking({ teams, onClose, celebrate }: Props) {
     <div className="overlay" onClick={onClose}>
       {celebrate && <Confetti colors={teams.map((t) => t.color)} />}
       {/* Many teams: smaller rows, then two columns, so the ranking stays on the screen. */}
-      <div className={`ranking${celebrate ? ' celebrate' : ''}${teams.length > 4 ? ' many' : ''}${teams.length > 6 ? ' cols' : ''}`} onClick={(e) => e.stopPropagation()}>
+      <div ref={box} tabIndex={-1} className={`ranking${celebrate ? ' celebrate' : ''}${teams.length > 4 ? ' many' : ''}${teams.length > 6 ? ' cols' : ''}`} onClick={(e) => e.stopPropagation()}>
         {celebrate && winners.length > 0 && (
           <div className="winner">
             <div className="winner-label">{winners.length > 1 ? tr('🏆 Pareggio!', "🏆 It's a tie!") : tr('🏆 Vince', '🏆 The winner is')}</div>

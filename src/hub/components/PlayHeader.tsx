@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { toggleFullscreen } from '../keys';
+import { overlayOpen } from '../overlay';
 import SoundButtons from './SoundButtons';
 import { BackPill } from './BackButton';
 import { tr } from '../i18n';
@@ -23,7 +24,7 @@ export default function PlayHeader({ title, children, undo, canUndo, onRanking, 
       if (field && (field.value || !(e.ctrlKey || e.metaKey))) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
-        undo();
+        if (!overlayOpen()) undo();
       } else if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
     };
     addEventListener('keydown', on);

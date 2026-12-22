@@ -1,8 +1,10 @@
 // Quizzes loaded from a code, kept in this browser's localStorage.
 import type { LoadedQuiz } from './load';
+import { freeSlug, restartSaves, samePlaces } from '../../../hub/edited';
 import { movePlayed } from '../../../hub/played';
 import { savedSlots } from '../../../hub/content';
 import { slugify, validateQuiz, type Quiz } from './schema';
+import { resetGame, type GameState } from '../state';
 import { tr } from '../../../hub/i18n';
 
 const KEY = 'jeopardy-quiz:imported';
@@ -41,11 +43,25 @@ export function importedQuizzes(): LoadedQuiz[] {
     });
 }
 
-export function saveImported(quiz: Quiz): string {
-  const slug = `c-${slugify(quiz.title) || 'quiz'}-${hash(JSON.stringify(quiz))}`;
+/** The parts of a quiz its games refer to by position (the final question is there or not: a list of one or none). */
+const places = (q: Quiz) => ({ categories: q.categories, final: q.final ? [q.final] : [] });
+
+/**
+ * Saves a quiz on this device and returns its slug. `replace` is the slug of the copy being edited, which keeps it: the
+ * games on it go on, or start over if a question was added, removed or moved. Throws if there is no room.
+ */
+export function saveImported(quiz: Quiz, replace?: string): string {
   const store = read();
+  const text = JSON.stringify(quiz);
+  const old = replace && Object.hasOwn(store, replace) ? store[replace].quiz : undefined;
+  const slug =
+    (old && replace) ??
+    Object.keys(store).find((s) => JSON.stringify(store[s].quiz) === text) ??
+    freeSlug(`c-${slugify(quiz.title) || 'quiz'}-${hash(text)}`, store);
   store[slug] = { quiz, added: Date.now() };
   write(store);
+  if (old && !samePlaces(places(old), places(quiz), { categories: { questions: {} }, final: {} }))
+    restartSaves<GameState>('jeopardy-quiz', slug, (g) => resetGame(g, quiz));
   return slug;
 }
 

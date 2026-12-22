@@ -63,7 +63,7 @@ export default function MediaPicker({ label, media, onChange, allowYouTube = tru
       {mode === 'photo' && (
         <label className="cr-file">
           {busy ? tr('Elaborazione…', 'Processing…') : media?.src ? tr('📷 Cambia foto', '📷 Change photo') : tr('📷 Scegli una foto', '📷 Choose a photo')}
-          <input type="file" accept="image/*" hidden onChange={(e) => pickPhoto(e.target.files?.[0])} />
+          <input type="file" accept="image/*" hidden onChange={(e) => { pickPhoto(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
       )}
       {mode === 'photo' && <p className="cr-hint">

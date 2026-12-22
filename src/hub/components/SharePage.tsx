@@ -26,6 +26,7 @@ export default function SharePage<T extends { title: string }>({ game, prefix, l
   const [code, setCode] = useState('');
   const [slug, setSlug] = useState('');
   const [msg, setMsg] = useState('');
+  const [full, setFull] = useState('');
   const errors = draft ? validate(draft.data).errors : [tr('Niente da condividere', 'Nothing to share')];
 
   useEffect(() => {
@@ -34,8 +35,8 @@ export default function SharePage<T extends { title: string }>({ game, prefix, l
       const s = lib.saveLocal(draft.data, draft.slug);
       setSlug(s);
       saveDraft(game, { ...draft, slug: s, shared: fingerprint(draft.data) });
-    } catch {
-      /* no room left: the code still works */
+    } catch (e) {
+      setFull((e as Error).message);
     }
     encode(prefix, draft.data).then(setCode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -105,6 +106,11 @@ export default function SharePage<T extends { title: string }>({ game, prefix, l
   return (
     <div className="creator">
       {back}
+      {full && (
+        <p className="cr-warning">
+          ⚠ {full} {tr('Il codice qui sotto funziona lo stesso: copialo o scaricalo.', 'The code below still works: copy it or download it.')}
+        </p>
+      )}
       <p className="cr-tip">
         {tr(
           <>
@@ -140,7 +146,7 @@ export default function SharePage<T extends { title: string }>({ game, prefix, l
           {msg && <div className="cr-toast">{msg}</div>}
         </>
       )}
-      <p className="cr-hint">{tr('Salvato anche su questo dispositivo: puoi tornare indietro, modificare e rigenerare il codice.', 'Also saved on this device: you can go back, edit and make the code again.')}</p>
+      {slug && <p className="cr-hint">{tr('Salvato anche su questo dispositivo: puoi tornare indietro, modificare e rigenerare il codice.', 'Also saved on this device: you can go back, edit and make the code again.')}</p>}
     </div>
   );
 }

@@ -213,6 +213,14 @@ export default function ClaudePage() {
     }
   };
 
+  const play = () => {
+    try {
+      go(`/jeopardy/${saveImported(quiz!)}/setup`);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
   return (
     <div className="creator claude-page">
       <header className="cr-header">
@@ -284,7 +292,7 @@ export default function ClaudePage() {
               <button className="btn primary big" onClick={async () => (await replaceDraft(quiz)) && go('/jeopardy/crea')}>
                 ✏️ {tr('Modifica e aggiungi foto', 'Edit and add photos')}
               </button>
-              <button className="btn ghost" onClick={() => go(`/jeopardy/${saveImported(quiz)}/setup`)}>▶ {tr('Gioca subito', 'Play now')}</button>
+              <button className="btn ghost" onClick={play}>▶ {tr('Gioca subito', 'Play now')}</button>
             </div>
           </>
         )}

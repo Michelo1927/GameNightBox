@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Game } from './games';
+import { overlayOpen } from './overlay';
 import { go } from './nav';
 import { ask } from './ask';
 import { sounds } from './sounds';
@@ -315,7 +316,7 @@ function NextWheel({ t, games }: { t: Tournament; games: Game[] }) {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       // Not while typing a team's name (the "Nomi e colori" list is on the same page).
-      if ((e.target as HTMLElement).closest?.('input, textarea, select, button, a')) return;
+      if (overlayOpen() || (e.target as HTMLElement).closest?.('input, textarea, select, button, a')) return;
       if (e.key === 'Enter' || e.code === 'Space') {
         e.preventDefault();
         spin();

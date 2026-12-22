@@ -12,11 +12,14 @@ import Editor, { clean, normalize } from './Editor';
 import Play from './Play';
 import { prompt } from './prompt';
 import { MAX_ANSWERS, MIN_ANSWERS, validateTopTen, type TopTenSet } from './schema';
-import { newGame, startList, STRIKES, useTopTen, VALUE } from './state';
+import { restart, startList, STRIKES, useTopTen, VALUE, type TGame } from './state';
 import './topten.css';
 import { tr } from '../../hub/i18n';
 
-const lib = library<TopTenSet>('topten', import.meta.glob('/content/topten/*.json', { eager: true, import: 'default' }), validateTopTen);
+const lib = library<TopTenSet, TGame>('topten', import.meta.glob('/content/topten/*.json', { eager: true, import: 'default' }), validateTopTen, {
+  lists: { liste: { answers: {} } },
+  restart,
+});
 
 const ai: AiSpec<TopTenSet> = {
   fields: [
@@ -78,9 +81,7 @@ function Setup({ slug, data }: { slug: string; data: TopTenSet }) {
       setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
       started={game.started}
       onPlay={() => go(`/topten/${slug}/play`)}
-      onRestart={() =>
-        setGame((g) => startList(newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { buzz: g.buzz, maxStrikes: g.maxStrikes }), data.liste[0], 0))
-      }
+      onRestart={() => setGame((g) => startList(restart(g), data.liste[0], 0))}
     >
       <Choice label={tr('🔔 Prenotazione', '🔔 Buzzing in')} value={game.buzz} options={BUZZ_MODES} onChange={(buzz) => setGame((g) => ({ ...g, buzz }))} />
       {game.buzz === 'keys' && <p className="muted">{tr('Tasti', 'Keys')}: {game.teams.map((t, i) => `${t.name} → ${BUZZ_KEYS[i]}`).join(' · ')}</p>}

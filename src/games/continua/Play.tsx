@@ -9,6 +9,7 @@ import { sounds } from '../../hub/sounds';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
+import YouTubeWait from '../../hub/components/YouTubeWait';
 import type { ContinuaSet } from './schema';
 import { jollyLeft, perTeamOf, REPLAY_SECONDS, REVEAL_SECONDS, scoreOf, songOf, spareSong, teamOf, turnsOf, useContinua, type Mark } from './state';
 import { KEY, tr } from '../../hub/i18n';
@@ -265,7 +266,7 @@ export default function Play({ loaded }: { loaded: Loaded<ContinuaSet> }) {
                 )}
               </p>
             )}
-            {!p.ready && <p className="muted">{tr('Carico il lettore YouTube…', 'Loading the YouTube player…')}</p>}
+            <YouTubeWait state={p.state} retry={p.retry} />
           </div>
         )}
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { overlayOpen } from '../overlay';
 import { sounds } from '../sounds';
 import { tr } from '../i18n';
 
@@ -60,7 +61,7 @@ export default function Timer({ seconds, hotkey = true }: Props) {
   useEffect(() => {
     if (!hotkey) return;
     const on = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== 't' || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input, textarea')) return;
+      if (e.key.toLowerCase() !== 't' || e.ctrlKey || e.metaKey || overlayOpen() || (e.target as HTMLElement).closest('input, textarea')) return;
       e.preventDefault();
       startRef.current();
     };

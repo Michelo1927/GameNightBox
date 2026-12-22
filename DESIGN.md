@@ -105,6 +105,19 @@ Regole dell'hub:
 - Le chiavi del `localStorage` non sono cambiate (`jeopardy-quiz:…`): partite, bozze e quiz caricati restano.
   I giochi nuovi usano `gnb:<gioco>:game:<slug>` (partita), `gnb:<gioco>:local` (creati sul dispositivo)
   e `gnb:<gioco>:draft` (bozza del creatore).
+- Un contenuto del dispositivo **modificato tiene il suo slug**, così partite (anche `~<n>` e del torneo) e segno
+  "giocato" restano collegati. Le partite salvano posizioni (domanda 3, lista 2…): se cambiano solo i testi vanno
+  avanti, se qualcosa è aggiunto, tolto o spostato ripartono da capo con le stesse squadre e opzioni
+  (`src/hub/edited.ts`; ogni gioco dice a `library()` quali sono i suoi elenchi, `lists`, e come si riparte, `restart`).
+- Memoria del dispositivo piena: salvare un contenuto lancia un errore con il messaggio da mostrare. La pagina resta
+  dov'è (il codice da condividere funziona lo stesso); di un pacchetto si salva quello che ci sta e si può riprovare.
+- Turni (`src/hub/turns.ts`): nei giochi dove `current` è la posizione della squadra che gioca (Passaparola, Sbagliato!,
+  In ritardo!, Musichiere a turno) le squadre si cambiano con `changeTeams`: il turno resta a chi sta giocando, o passa
+  alla successiva che ha ancora da giocare se quella squadra è stata tolta.
+- Finestre sopra la partita (`src/hub/overlay.ts`): con la classifica o una domanda aperta i tasti del gioco, le
+  prenotazioni e Ctrl+Z non reagiscono (`overlayOpen()`). Nelle domande Invio preme il pulsante selezionato.
+- YouTube (`src/hub/useYouTube.ts`): se non risponde entro 10 secondi, o subito se è bloccato, il lettore lo dice e
+  offre "Riprova" (`YouTubeWait`); quando torna la rete riprova da solo.
 - Icone dei giochi: un disegno SVG per gioco in `src/games/<id>/icon.tsx` (bianco con dettagli scuri, classe `d`),
   messo sul disco lucido del colore del gioco (`IconDisk` in `src/hub/components/GameIcon.tsx`). Niente emoji.
 - Tag dei giochi in home: niente testo, solo iconcine a linea in alto a destra della scheda, con la spiegazione al
@@ -493,8 +506,8 @@ La pagina `#/jeopardy/claude` costruisce un prompt per una chat con un'IA (link 
   in `localStorage`, foto ridimensionate (480px JPEG) e incorporate come `data:` URL.
 - "Genera il codice": `JQ1.` + base64url del JSON compresso (deflate). Condivisibile come testo, link
   (`#/jeopardy/carica/<codice>`) o file `.txt` (quando le foto lo rendono troppo lungo per un messaggio).
-- Generare il codice salva anche il quiz tra quelli del dispositivo (sostituendo la sua versione
-  precedente) e segna la bozza come finita: "Crea un quiz" dalla home (`#/jeopardy/crea/nuovo`) riparte da zero
+- Generare il codice salva anche il quiz tra quelli del dispositivo (al posto della sua versione
+  precedente, con lo stesso indirizzo) e segna la bozza come finita: "Crea un quiz" dalla home (`#/jeopardy/crea/nuovo`) riparte da zero
   solo se la bozza è finita e non è stata più modificata. "✏️ Modifica" su un quiz caricato lo riporta
   nel creatore.
 - `#/jeopardy/carica`: incolla codice/link o apri file → il quiz viene salvato nel browser (`localStorage`) e

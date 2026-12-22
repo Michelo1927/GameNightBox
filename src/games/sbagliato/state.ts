@@ -1,5 +1,6 @@
 import { gameKey } from '../../hub/content';
 import { newTeam, shuffled, type Team } from '../../hub/teams';
+import { changeTeams, fixTurn } from '../../hub/turns';
 import { loadSaved, useSaved } from '../../hub/useSaved';
 
 /**
@@ -66,6 +67,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], opts: Partial<
   teams,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: SGame): SGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { seconds: g.seconds, steps: g.steps, hint: g.hint });
+
 /** Deals a team `g.steps` questions from the shared deck (a new shuffle when it runs out), without repeats when possible. */
 export function deal(g: SGame, total: number): { g: SGame; list: number[] } {
   if (total <= 0) return { g, list: [] };
@@ -90,11 +94,15 @@ export function scoreOf(g: SGame, t: Team) {
   return r.best * 10 + (r.end === 'finished' ? Math.ceil(r.timeLeft / 1000) : 0) + t.adjust;
 }
 
+/** Whether the team's go is over. */
+export const played = (g: SGame) => (id: string) => !!g.runs[id]?.end;
+export const withTeams = (g: SGame, teams: Team[]) => changeTeams(g, teams, played(g), 'intro');
+
 export function useSbagliato(slug: string, total: number) {
   const { state, setState, undo, canUndo } = useSaved<SGame>(gameKey('sbagliato', slug), () => {
     const g = loadSaved<SGame>(gameKey('sbagliato', slug)) ?? newGame();
     // A game saved before the teams had their own list starts again.
-    return Object.values(g.runs).some((r) => !Array.isArray(r.list) || r.list.some((q) => q >= total)) ? newGame(g.teams) : g;
+    return Object.values(g.runs).some((r) => !Array.isArray(r.list) || r.list.some((q) => q >= total)) ? newGame(g.teams) : fixTurn(g, played(g), 'intro');
   });
   return { game: state, setGame: setState, undo, canUndo };
 }

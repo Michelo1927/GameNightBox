@@ -11,11 +11,14 @@ import Editor, { clean, normalize } from './Editor';
 import Play from './Play';
 import { prompt } from './prompt';
 import { MIN_THEMES, validateAsta, type AstaSet } from './schema';
-import { newGame, SECONDS, TO_WIN, useAsta } from './state';
+import { restart, SECONDS, TO_WIN, useAsta, type AGame } from './state';
 import './asta.css';
 import { tr } from '../../hub/i18n';
 
-const lib = library<AstaSet>('asta', import.meta.glob('/content/asta/*.json', { eager: true, import: 'default' }), validateAsta);
+const lib = library<AstaSet, AGame>('asta', import.meta.glob('/content/asta/*.json', { eager: true, import: 'default' }), validateAsta, {
+  lists: { temi: {} },
+  restart,
+});
 
 const ai: AiSpec<AstaSet> = {
   fields: [
@@ -79,7 +82,7 @@ function Setup({ slug, data }: { slug: string; data: AstaSet }) {
       setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
       started={game.started}
       onPlay={() => go(`/asta/${slug}/play`)}
-      onRestart={() => setGame((g) => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { seconds: g.seconds, toWin: g.toWin }))}
+      onRestart={() => setGame(restart)}
     >
       <Choice label={tr('⏱ Tempo per dire le risposte', '⏱ Time to say the answers')} value={game.seconds} options={SECONDS.map((n) => ({ value: n, label: `${n}s` }))} onChange={(seconds) => setGame((g) => ({ ...g, seconds }))} />
       <Choice label={tr('🏆 Punti per vincere', '🏆 Points to win')} value={game.toWin} options={TO_WIN.map((n) => ({ value: n, label: String(n) }))} onChange={(toWin) => setGame((g) => ({ ...g, toWin }))} />

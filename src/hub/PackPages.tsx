@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Game } from './games';
 import { ask } from './ask';
 import { go } from './nav';
-import { decodePack, encodePack, packFileName, resolve, savePack, type Pack, type PackItem, type Resolved } from './pack';
+import { decodePack, encodePack, packFileName, resolve, savePack, type Pack, type PackItem, type Resolved, type SavedPack } from './pack';
 import { setPendingPack } from './tournament';
-import type { PackContent } from './tournament';
 import { copyText } from './text';
 import { loadSaved } from './useSaved';
 import { BackPill } from './components/BackButton';
@@ -372,7 +371,7 @@ function PackLoad({ games, code }: { games: Game[]; code?: string }) {
   const [pack, setPack] = useState<Pack | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [saved, setSaved] = useState<Record<string, PackContent[]> | null>(null);
+  const [saved, setSaved] = useState<SavedPack | null>(null);
   const resolved = useMemo(() => (pack ? pack.items.map((i) => resolve(i, games)) : []), [pack, games]);
   const good = resolved.filter((r) => !r.errors.length);
 
@@ -401,22 +400,12 @@ function PackLoad({ games, code }: { games: Game[]; code?: string }) {
     read(content);
   };
 
-  const loadAll = () => {
-    try {
-      setSaved(savePack(resolved));
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  };
-  const games2 = saved ? Object.values(saved).reduce((n, l) => n + l.length, 0) : 0;
+  const loadAll = () => setSaved(savePack(resolved));
+  const games2 = saved ? saved.slugs.filter(Boolean).length : 0;
+  const left = saved ? good.length - games2 : 0;
   const tournament = () => {
-    setPendingPack({ title: pack!.title, contents: saved! });
+    setPendingPack({ title: pack!.title, contents: saved!.contents });
     go('/torneo/nuovo');
-  };
-  const slugOf = (r: Resolved) => {
-    const list = saved?.[r.game!.id] ?? [];
-    const k = good.filter((x) => x.game?.id === r.game!.id).indexOf(r);
-    return list[k]?.slug;
   };
 
   return (
@@ -436,7 +425,7 @@ function PackLoad({ games, code }: { games: Game[]; code?: string }) {
           </p>
           <label className="cr-file pack-file">
             📂 {tr('Apri il file', 'Open the file')}
-            <input type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={(e) => openFile(e.target.files?.[0])} />
+            <input type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={(e) => { openFile(e.target.files?.[0]); e.target.value = ''; }} />
           </label>
           <textarea
             rows={3}
@@ -458,7 +447,8 @@ function PackLoad({ games, code }: { games: Game[]; code?: string }) {
           {pack.author && <p className="muted" style={{ margin: 0 }}>{tr('di', 'by')} {pack.author}</p>}
           <ol className="pack-items">
             {resolved.map((r, k) => {
-              const slug = saved && !r.errors.length ? slugOf(r) : undefined;
+              const slug = saved?.slugs[k];
+              const lost = !!saved && !r.errors.length && !slug;
               return (
                 <li key={k} className={`pack-item theme-${r.item.game} ${r.errors.length ? '' : 'ok'}`}>
                   <div className="pack-item-head">
@@ -467,11 +457,12 @@ function PackLoad({ games, code }: { games: Game[]; code?: string }) {
                       <span className="pack-item-text">
                         <b>{r.game?.name ?? r.item.game}</b>
                         <span className="muted">
-                          {r.errors.length ? '❌ ' : saved ? '✓ ' : ''}
+                          {r.errors.length || lost ? '❌ ' : saved ? '✓ ' : ''}
                           {r.title}
                           {r.summary && ` · ${r.summary}`}
                         </span>
                         {r.errors.length > 0 && <span className="cr-error">{r.errors.slice(0, 2).join('; ')}</span>}
+                        {lost && <span className="cr-error">{tr('Non salvata: manca spazio', 'Not saved: no room')}</span>}
                       </span>
                     </span>
                     {slug && (
@@ -492,7 +483,15 @@ function PackLoad({ games, code }: { games: Game[]; code?: string }) {
             </button>
           ) : (
             <>
-              <p className="pack-done">✓ {tr(`${games2} partite caricate: le trovi anche nei loro giochi, tra "Le tue".`, `${games2} games loaded: you also find them in their games, under "Yours".`)}</p>
+              {left > 0 && (
+                <>
+                  <p className="cr-error">{saved.error}</p>
+                  <button className="btn" onClick={loadAll}>
+                    ↻ {tr(left === 1 ? 'Riprova con la partita rimasta fuori' : `Riprova con le ${left} partite rimaste fuori`, left === 1 ? 'Try again with the game left out' : `Try again with the ${left} games left out`)}
+                  </button>
+                </>
+              )}
+              {games2 > 0 && <p className="pack-done">✓ {tr(games2 === 1 ? '1 partita caricata: la trovi anche nel suo gioco, tra "Le tue".' : `${games2} partite caricate: le trovi anche nei loro giochi, tra "Le tue".`, games2 === 1 ? '1 game loaded: you can also find it in its game, under "Yours".' : `${games2} games loaded: you also find them in their games, under "Yours".`)}</p>}
               <div className="cr-share">
                 {games2 >= 2 && <button className="btn primary big" onClick={tournament}>🏆 {tr('Inizia il torneo', 'Start the tournament')}</button>}
                 <a className="btn ghost" href="#/">{tr('Torna alla home', 'Back to the home page')}</a>

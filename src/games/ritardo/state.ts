@@ -1,6 +1,7 @@
 import { gameKey } from '../../hub/content';
 import { tr } from '../../hub/i18n';
 import { newTeam, shuffled, type Team } from '../../hub/teams';
+import { changeTeams, fixTurn } from '../../hub/turns';
 import { loadSaved, useSaved } from '../../hub/useSaved';
 
 /**
@@ -86,6 +87,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], opts: Partial<
   teams,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: RGame): RGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { seconds: g.seconds, steps: g.steps, perQuestion: g.perQuestion, timeBonus: g.timeBonus });
+
 /** Deals a team `g.steps` questions from the shared deck (a new shuffle when it runs out) and a password not used yet. */
 export function deal(g: RGame, total: number): { g: RGame; list: number[]; password: string } {
   const pool = tr(PASSWORDS_IT, PASSWORDS_EN);
@@ -113,11 +117,15 @@ export function scoreOf(g: RGame, t: Team) {
   return r.best * 10 + (r.end === 'finished' && g.timeBonus !== false ? Math.ceil(r.timeLeft / 1000) : 0) + t.adjust;
 }
 
+/** Whether the team's go is over. */
+export const played = (g: RGame) => (id: string) => !!g.runs[id]?.end;
+export const withTeams = (g: RGame, teams: Team[]) => changeTeams(g, teams, played(g), 'intro');
+
 export function useRitardo(slug: string, total: number) {
   const { state, setState, undo, canUndo } = useSaved<RGame>(gameKey('ritardo', slug), () => {
     const g = loadSaved<RGame>(gameKey('ritardo', slug)) ?? newGame();
     // A game saved with questions that no longer exist starts again.
-    return Object.values(g.runs).some((r) => !Array.isArray(r.list) || r.list.some((q) => q >= total)) ? newGame(g.teams) : g;
+    return Object.values(g.runs).some((r) => !Array.isArray(r.list) || r.list.some((q) => q >= total)) ? newGame(g.teams) : fixTurn(g, played(g), 'intro');
   });
   return { game: state, setGame: setState, undo, canUndo };
 }

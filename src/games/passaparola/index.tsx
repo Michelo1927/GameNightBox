@@ -10,16 +10,17 @@ import SetupPage, { Choice } from '../../hub/components/SetupPage';
 import Editor, { clean, normalize } from './Editor';
 import Play from './Play';
 import { prompt } from './prompt';
-import { LETTERS_EN, LETTERS_IT, validatePassaparola, type Passaparola } from './schema';
-import { newGame, SECONDS, usePassaparola } from './state';
+import { LETTERS_EN, LETTERS_IT, lettersOf, validatePassaparola, type Passaparola } from './schema';
+import { restart, SECONDS, usePassaparola, withTeams, type PGame } from './state';
 import './passaparola.css';
 import { tr } from '../../hub/i18n';
 import { DEFAULT_LEVEL, levelField } from '../../hub/levels';
 
-const lib = library<Passaparola>(
+const lib = library<Passaparola, PGame>(
   'passaparola',
   import.meta.glob('/content/passaparola/*.json', { eager: true, import: 'default' }),
   validatePassaparola,
+  { lists: { ruote: { items: {} } }, restart },
 );
 
 const ai: AiSpec<Passaparola> = {
@@ -80,7 +81,8 @@ const RULES_IT = (
 const RULES = tr(RULES_IT, RULES_EN);
 
 function Setup({ slug, data }: { slug: string; data: Passaparola }) {
-  const { game, setGame } = usePassaparola(slug);
+  const letters = lettersOf(data);
+  const { game, setGame } = usePassaparola(slug, letters);
   const max = data.ruote.length;
   return (
     <SetupPage
@@ -89,11 +91,11 @@ function Setup({ slug, data }: { slug: string; data: Passaparola }) {
       title={data.title}
       description={data.description}
       teams={game.teams}
-      setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
+      setTeams={(fn) => setGame((g) => withTeams(g, fn(g.teams), letters))}
       maxTeams={max}
       started={game.started}
       onPlay={() => go(`/passaparola/${slug}/play`)}
-      onRestart={() => setGame((g) => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), g.seconds))}
+      onRestart={() => setGame(restart)}
       blocked={
         game.teams.length > max
           ? tr(`Questo Passaparola! ha ${max} ruote: al massimo ${max} squadre.`, `This Alphabet Wheel! has ${max} wheels: at most ${max} teams.`)

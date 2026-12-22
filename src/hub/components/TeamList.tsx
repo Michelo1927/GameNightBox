@@ -1,4 +1,4 @@
-import { MAX_TEAMS, newTeam, TEAM_COLORS, type Team } from '../teams';
+import { MAX_TEAMS, nextTeam, TEAM_COLORS, type Team } from '../teams';
 import { tr } from '../i18n';
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
 export default function TeamList({ teams, onChange, max = MAX_TEAMS, fixed }: Props) {
   const update = (id: string, patch: Partial<Team>) => onChange((ts) => ts.map((t) => (t.id === id ? { ...t, ...patch } : t)));
   const remove = (id: string) => onChange((ts) => ts.filter((t) => t.id !== id));
-  const add = () => onChange((ts) => [...ts, newTeam(ts.length)]);
+  const add = () => onChange((ts) => [...ts, nextTeam(ts)]);
   const move = (i: number, d: number) =>
     onChange((ts) => {
       const next = [...ts];

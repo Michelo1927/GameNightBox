@@ -12,11 +12,14 @@ import Editor, { clean, normalize } from './Editor';
 import Play from './Play';
 import { prompt } from './prompt';
 import { MAX_CARDS, MIN_CARDS, validateInFila, type InFilaSet } from './schema';
-import { BONUS, newGame, playedCount, SECONDS, startSequence, useInFila, VALUE } from './state';
+import { BONUS, playedCount, restart, SECONDS, startSequence, useInFila, VALUE, type FGame } from './state';
 import './infila.css';
 import { tr } from '../../hub/i18n';
 
-const lib = library<InFilaSet>('infila', import.meta.glob('/content/infila/*.json', { eager: true, import: 'default' }), validateInFila);
+const lib = library<InFilaSet, FGame>('infila', import.meta.glob('/content/infila/*.json', { eager: true, import: 'default' }), validateInFila, {
+  lists: { sequenze: { cards: {} } },
+  restart,
+});
 
 const ai: AiSpec<InFilaSet> = {
   fields: [
@@ -81,9 +84,7 @@ function Setup({ slug, data }: { slug: string; data: InFilaSet }) {
       setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
       started={game.started}
       onPlay={() => go(`/infila/${slug}/play`)}
-      onRestart={() =>
-        setGame((g) => startSequence(newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { buzz: g.buzz, seconds: g.seconds }), data.sequenze[0], 0))
-      }
+      onRestart={() => setGame((g) => startSequence(restart(g), data.sequenze[0], 0))}
     >
       <Choice label={tr('🔔 Prenotazione per la rubata', '🔔 Buzzing in for the steal')} value={game.buzz} options={BUZZ_MODES} onChange={(buzz) => setGame((g) => ({ ...g, buzz }))} />
       {game.buzz === 'keys' && <p className="muted">{tr('Tasti', 'Keys')}: {game.teams.map((t, i) => `${t.name} → ${BUZZ_KEYS[i]}`).join(' · ')}</p>}

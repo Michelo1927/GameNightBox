@@ -74,15 +74,31 @@ export function resolve(item: PackItem, games: Game[]): Resolved {
   return { item, game, title: c.title(data), summary: c.summary(data), errors: [] };
 }
 
-/** Saves the valid games of a pack on this device: their contents by game, in the pack's order. */
-export function savePack(resolved: Resolved[]): Record<string, PackContent[]> {
-  const out: Record<string, PackContent[]> = {};
-  for (const r of resolved) {
-    if (!r.game || r.errors.length) continue;
-    const slug = r.item.site ?? r.game.content.save(r.item.data);
-    (out[r.game.id] ??= []).push({ slug, title: r.title });
-  }
-  return out;
+export interface SavedPack {
+  /** The contents saved, by game, in the pack's order. */
+  contents: Record<string, PackContent[]>;
+  /** For each item of the pack, its slug on this device (none if it wasn't saved). */
+  slugs: (string | undefined)[];
+  /** Why some valid games were not saved (no room left on this device). */
+  error?: string;
+}
+
+/** Saves the valid games of a pack on this device: all those that fit. Saving again doesn't make copies. */
+export function savePack(resolved: Resolved[]): SavedPack {
+  const contents: SavedPack['contents'] = {};
+  let error: string | undefined;
+  const slugs = resolved.map((r) => {
+    if (!r.game || r.errors.length) return undefined;
+    try {
+      const slug = r.item.site ?? r.game.content.save(r.item.data);
+      (contents[r.game.id] ??= []).push({ slug, title: r.title });
+      return slug;
+    } catch (e) {
+      error = (e as Error).message;
+      return undefined;
+    }
+  });
+  return { contents, slugs, error };
 }
 
 /** The pack's file name: its title, without characters a file name can't have. */

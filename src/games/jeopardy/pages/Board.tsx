@@ -25,6 +25,7 @@ import Ranking from '../../../hub/components/Ranking';
 import AnimatedNumber from '../../../hub/components/AnimatedNumber';
 import Timer from '../../../hub/components/Timer';
 import { ask } from '../../../hub/ask';
+import { overlayOpen } from '../../../hub/overlay';
 import { BackPill } from '../../../hub/components/BackButton';
 import { tr } from '../../../hub/i18n';
 
@@ -65,7 +66,7 @@ export default function Board({ loaded }: { loaded: LoadedQuiz }) {
       if ((e.target as HTMLElement).closest('input, textarea') || open || showFinal) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
-        undo();
+        if (!overlayOpen()) undo();
       } else if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey) toggleFullscreen();
     };
     addEventListener('keydown', on);
@@ -242,7 +243,7 @@ export default function Board({ loaded }: { loaded: LoadedQuiz }) {
                   {game.teams
                     .filter((t) => results[t.id])
                     .map((t) => (
-                      <i key={t.id} style={{ background: t.color }} title={`${t.name}: ${results[t.id] === 'right' ? 'giusta' : 'sbagliata'}`}>
+                      <i key={t.id} style={{ background: t.color }} title={`${t.name}: ${results[t.id] === 'right' ? tr('giusta', 'right') : tr('sbagliata', 'wrong')}`}>
                         {results[t.id] === 'right' ? '✓' : '✗'}
                       </i>
                     ))}

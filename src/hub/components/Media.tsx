@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { youtubeId, type Media } from '../media';
 import { useQuietMusic } from '../music';
-import { loadYouTubeApi, type YTPlayer } from '../youtube';
+import { useYouTube } from '../useYouTube';
+import YouTubeWait from './YouTubeWait';
 import { tr } from '../i18n';
 
 /** Image + multiple choice: picture on the left, options on the right (stacked on narrow screens). */
@@ -131,42 +132,28 @@ function YouTubeVideo({ media }: { media: Media }) {
 // --- YouTube audio-only: hidden player driven by the IFrame API ---
 
 function YouTubeAudio({ media }: { media: Media }) {
-  const host = useRef<HTMLDivElement>(null);
-  const player = useRef<YTPlayer | null>(null);
-  const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const start = media.start ?? 0;
   const end = media.end;
 
-  useEffect(() => {
-    let cancelled = false;
-    const id = youtubeId(media.src);
-    loadYouTubeApi().then(() => {
-      if (cancelled || !host.current || !window.YT) return;
-      const el = document.createElement('div');
-      host.current.appendChild(el);
-      player.current = new window.YT.Player(el, {
-        videoId: id,
-        width: 200,
-        height: 120,
-        playerVars: { start: Math.floor(start), ...(end ? { end: Math.ceil(end) } : {}), controls: 0, disablekb: 1, rel: 0 },
-        events: {
-          onReady: () => !cancelled && setReady(true),
-          onStateChange: (e: { data: number }) => {
-            const S = window.YT!.PlayerState;
-            setPlaying(e.data === S.PLAYING);
-            if (e.data === S.ENDED) player.current?.seekTo(start, true);
-          },
+  const { host, player, state, retry } = useYouTube(
+    () => ({
+      videoId: youtubeId(media.src),
+      width: 200,
+      height: 120,
+      playerVars: { start: Math.floor(start), ...(end ? { end: Math.ceil(end) } : {}), controls: 0, disablekb: 1, rel: 0 },
+      events: {
+        onStateChange: (e) => {
+          const S = window.YT!.PlayerState;
+          setPlaying(e.data === S.PLAYING);
+          if (e.data === S.ENDED) player.current?.seekTo(start, true);
         },
-      });
-    });
-    return () => {
-      cancelled = true;
-      player.current?.destroy();
-      player.current = null;
-    };
-  }, [media.src, start, end]);
+      },
+    }),
+    [media.src, start, end],
+  );
+  const ready = state === 'ready';
 
   useEffect(() => {
     if (!playing) return;
@@ -186,14 +173,17 @@ function YouTubeAudio({ media }: { media: Media }) {
   const p = () => player.current!;
   const progress = end ? Math.min(1, Math.max(0, (time - start) / (end - start))) : 0;
   return (
-    <div className="player">
-      <div ref={host} className="yt-hidden" aria-hidden />
-      <button className="play" disabled={!ready} onClick={() => (playing ? p().pauseVideo() : p().playVideo())}>
-        {!ready ? '…' : playing ? '❚❚' : '▶'}
-      </button>
-      <button className="btn ghost" disabled={!ready} onClick={() => { p().seekTo(start, true); p().playVideo(); }}>↺ {tr('Da capo', 'From the start')}</button>
-      <div className="bar"><div style={{ width: `${progress * 100}%` }} /></div>
-      <span className="muted">{fmt(Math.max(0, time - start))}</span>
-    </div>
+    <>
+      <div className="player">
+        <div ref={host} className="yt-hidden" aria-hidden />
+        <button className="play" disabled={!ready} onClick={() => (playing ? p().pauseVideo() : p().playVideo())}>
+          {!ready ? '…' : playing ? '❚❚' : '▶'}
+        </button>
+        <button className="btn ghost" disabled={!ready} onClick={() => { p().seekTo(start, true); p().playVideo(); }}>↺ {tr('Da capo', 'From the start')}</button>
+        <div className="bar"><div style={{ width: `${progress * 100}%` }} /></div>
+        <span className="muted">{fmt(Math.max(0, time - start))}</span>
+      </div>
+      {state === 'failed' && <YouTubeWait state={state} retry={retry} />}
+    </>
   );
 }

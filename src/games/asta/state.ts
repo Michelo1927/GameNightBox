@@ -75,6 +75,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], opts: Partial<
   teams,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: AGame): AGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { seconds: g.seconds, toWin: g.toWin });
+
 export const scoreOf = (g: AGame, t: Team) => g.played.filter((p) => p.scored === t.id).length + t.adjust;
 
 /** The next theme off the shuffled deck (undefined when they are used up). */

@@ -12,11 +12,14 @@ import Play from './Play';
 import Preview from './Preview';
 import { prompt } from './prompt';
 import { validateContinua, type ContinuaSet } from './schema';
-import { JOLLY, newGame, PER_TEAM, perTeamOf, REPLAY_SECONDS, useContinua } from './state';
+import { JOLLY, PER_TEAM, perTeamOf, REPLAY_SECONDS, restart, useContinua, type CGame } from './state';
 import './continua.css';
 import { tr } from '../../hub/i18n';
 
-const lib = library<ContinuaSet>('continua', import.meta.glob('/content/continua/*.json', { eager: true, import: 'default' }), validateContinua);
+const lib = library<ContinuaSet, CGame>('continua', import.meta.glob('/content/continua/*.json', { eager: true, import: 'default' }), validateContinua, {
+  lists: { songs: {} },
+  restart,
+});
 
 const ai: AiSpec<ContinuaSet> = {
   fields: [
@@ -78,7 +81,7 @@ function Setup({ slug, data }: { slug: string; data: ContinuaSet }) {
       started={game.started}
       blocked={max < 1 ? tr(`Servono almeno ${game.teams.length} canzoni, una per squadra.`, `At least ${game.teams.length} songs are needed, one per team.`) : undefined}
       onPlay={() => go(`/continua/${slug}/play`)}
-      onRestart={() => setGame((g) => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { perTeam: g.perTeam, jolly: g.jolly }))}
+      onRestart={() => setGame(restart)}
     >
       {options.length > 0 && (
         <Choice

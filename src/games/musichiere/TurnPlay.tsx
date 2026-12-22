@@ -9,6 +9,7 @@ import type { Team } from '../../hub/teams';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
+import YouTubeWait from '../../hub/components/YouTubeWait';
 import { usePlayer } from '../../hub/player';
 import type { Playlist } from './schema';
 import { closeRun, isOpen, leaveTurn, nextOpen, runDone, scoreOf, useMusichiere, withRuns, type MGame, type TPhase, type TurnRun } from './state';
@@ -190,7 +191,7 @@ export default function TurnPlay({ loaded }: { loaded: Loaded<Playlist> }) {
       : after.current === game.current
         ? tr('Prossima canzone', 'Next song')
         : tr(`Tocca a ${after.teams[after.current]?.name}`, `Over to ${after.teams[after.current]?.name}`);
-  const runs = Object.values(game.runs);
+  const runs = game.teams.flatMap((t) => game.runs[t.id] ?? []);
   const total = runs.reduce((n, r) => n + r.songs.length, 0);
   const played = runs.reduce((n, r) => n + r.songs.filter((_, k) => !isOpen(r.marks[k])).length, 0);
 
@@ -291,7 +292,7 @@ export default function TurnPlay({ loaded }: { loaded: Loaded<Playlist> }) {
                 )}
               </p>
             )}
-            {!p.ready && <p className="muted">{tr('Carico il lettore YouTube…', 'Loading the YouTube player…')}</p>}
+            <YouTubeWait state={p.state} retry={p.retry} />
           </div>
 
           <div className="mu-side">{game.teams.slice(half).map(tower)}</div>

@@ -30,7 +30,7 @@ export interface GameContent<T = any> {
   ai: AiSpec<T>;
   title: (data: T) => string;
   summary: (data: T) => string;
-  /** Saves on this device and returns the slug (the same content saved twice keeps the same slug). */
+  /** Saves on this device and returns the slug (the same content saved twice keeps the same slug). Throws if there is no room. */
   save: (data: T) => string;
   all: () => ContentItem<T>[];
   /**

@@ -1,8 +1,9 @@
 // Mini tutorial: a few steps that light up the parts of the page and say what they are for.
 // The first time someone opens a page with a tutorial, the app asks once whether they want the tutorials;
 // the answer is kept on the device. The "?" button shows the page's tutorial again at any time.
-import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useQuestionKeys } from '../overlay';
 import { tr } from '../i18n';
 
 export interface TutorialStep {
@@ -115,7 +116,9 @@ export default function TutorialButton({ tutorial, look = 'pill' }: ButtonProps)
 }
 
 function FirstQuestion({ onAnswer }: { onAnswer: (yes: boolean) => void }) {
-  useKeys({ Escape: () => onAnswer(false), Enter: () => onAnswer(true) });
+  const buttons = useRef<HTMLDivElement>(null);
+  const confirm = useRef<HTMLButtonElement>(null);
+  useQuestionKeys(buttons, confirm, () => onAnswer(false));
   return (
     <div className="ask-backdrop tour-ask">
       <div className="ask" role="dialog" aria-modal aria-labelledby="tour-ask-title">
@@ -132,9 +135,9 @@ function FirstQuestion({ onAnswer }: { onAnswer: (yes: boolean) => void }) {
             </>,
           )}
         </p>
-        <div className="ask-buttons">
+        <div className="ask-buttons" ref={buttons}>
           <button className="btn ghost" onClick={() => onAnswer(false)}>{tr('No, grazie', 'No, thanks')}</button>
-          <button className="btn primary" autoFocus onClick={() => onAnswer(true)}>{tr('Sì, mostramelo', 'Yes, show me')}</button>
+          <button className="btn primary" ref={confirm} autoFocus onClick={() => onAnswer(true)}>{tr('Sì, mostramelo', 'Yes, show me')}</button>
         </div>
       </div>
     </div>

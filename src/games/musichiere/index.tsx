@@ -13,12 +13,15 @@ import Play from './Play';
 import Preview from './Preview';
 import { prompt } from './prompt';
 import { validatePlaylist, type Playlist } from './schema';
-import { CLIPS, MODES, newGame, perTeam, SLOTS, TURN_SECONDS, useMusichiere, type MGame, type Mode, type TurnRun } from './state';
+import { CLIPS, MODES, perTeam, restart, SLOTS, TURN_SECONDS, useMusichiere, withTeams, type MGame, type Mode, type TurnRun } from './state';
 import { ask } from '../../hub/ask';
 import './musichiere.css';
 import { tr } from '../../hub/i18n';
 
-const lib = library<Playlist>('musichiere', import.meta.glob('/content/musichiere/*.json', { eager: true, import: 'default' }), validatePlaylist);
+const lib = library<Playlist, MGame>('musichiere', import.meta.glob('/content/musichiere/*.json', { eager: true, import: 'default' }), validatePlaylist, {
+  lists: { songs: {} },
+  restart,
+});
 
 const ai: AiSpec<Playlist> = {
   fields: [
@@ -96,13 +99,11 @@ function Setup({ slug, data }: { slug: string; data: Playlist }) {
   const turni = game.mode === 'turni';
   const each = perTeam(data.songs.length, game.teams.length);
   const left = data.songs.length - each * game.teams.length;
-  const restart = (g: MGame, opts: Partial<MGame> = {}) =>
-    newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { mode: g.mode, buzz: g.buzz, slots: g.slots, clip: g.clip, seconds: g.seconds, ...opts });
   /** The two modes keep different scores: switching in the middle of a game starts it again. */
   const changeMode = async (mode: Mode) => {
     if (mode === game.mode) return;
     if (!game.started) return setGame((g) => ({ ...g, mode }));
-    if (await ask(tr('Cambiare modalità fa ricominciare la partita da capo: i punti si azzerano.', 'Changing mode starts the game over: the points go back to zero.'), tr('Cambia e ricomincia', 'Change and start over'))) setGame((g) => restart(g, { mode }));
+    if (await ask(tr('Cambiare modalità fa ricominciare la partita da capo: i punti si azzerano.', 'Changing mode starts the game over: the points go back to zero.'), tr('Cambia e ricomincia', 'Change and start over'))) setGame((g) => ({ ...restart(g), mode }));
   };
   return (
     <SetupPage
@@ -111,13 +112,13 @@ function Setup({ slug, data }: { slug: string; data: Playlist }) {
       title={data.title}
       description={data.description}
       teams={game.teams}
-      setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
+      setTeams={(fn) => setGame((g) => withTeams(g, fn(g.teams)))}
       started={game.started}
       // Booking: every team plays the same song, so who starts doesn't matter.
       wheel={turni}
       blocked={turni && each < 1 ? tr(`Servono almeno ${game.teams.length} canzoni, una per squadra.`, `At least ${game.teams.length} songs are needed, one per team.`) : undefined}
       onPlay={() => go(`/musichiere/${slug}/play`)}
-      onRestart={() => setGame((g) => restart(g))}
+      onRestart={() => setGame(restart)}
     >
       <Choice label={tr('🎲 Modalità', '🎲 Mode')} value={game.mode} options={MODES} onChange={changeMode} />
       <p className="muted">

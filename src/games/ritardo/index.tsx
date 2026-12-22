@@ -11,11 +11,14 @@ import Editor, { clean, normalize } from './Editor';
 import Play from './Play';
 import { prompt } from './prompt';
 import { MIN_QUESTIONS, validateRitardo, type RitardoSet } from './schema';
-import { newGame, PER_QUESTION, SECONDS, STEPS, useRitardo } from './state';
+import { PER_QUESTION, restart, SECONDS, STEPS, useRitardo, withTeams, type RGame } from './state';
 import './ritardo.css';
 import { tr } from '../../hub/i18n';
 
-const lib = library<RitardoSet>('ritardo', import.meta.glob('/content/ritardo/*.json', { eager: true, import: 'default' }), validateRitardo);
+const lib = library<RitardoSet, RGame>('ritardo', import.meta.glob('/content/ritardo/*.json', { eager: true, import: 'default' }), validateRitardo, {
+  lists: { domande: {} },
+  restart,
+});
 
 const ai: AiSpec<RitardoSet> = {
   fields: [
@@ -83,12 +86,10 @@ function Setup({ slug, data }: { slug: string; data: RitardoSet }) {
       title={data.title}
       description={data.description}
       teams={game.teams}
-      setTeams={(fn) => setGame((g) => ({ ...g, teams: fn(g.teams) }))}
+      setTeams={(fn) => setGame((g) => withTeams(g, fn(g.teams)))}
       started={game.started}
       onPlay={() => go(`/ritardo/${slug}/play`)}
-      onRestart={() =>
-        setGame((g) => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { seconds: g.seconds, steps: g.steps, perQuestion: g.perQuestion, timeBonus: g.timeBonus }))
-      }
+      onRestart={() => setGame(restart)}
     >
       <Choice label={tr('❓ Domande per squadra', '❓ Questions per team')} value={game.steps} options={STEPS.map((n) => ({ value: n, label: String(n) }))} onChange={(steps) => setGame((g) => ({ ...g, steps }))} />
       <Choice label={tr('⏱ Tempo per squadra', '⏱ Time per team')} value={game.seconds} options={SECONDS.map((n) => ({ value: n, label: `${n}s` }))} onChange={(seconds) => setGame((g) => ({ ...g, seconds }))} />

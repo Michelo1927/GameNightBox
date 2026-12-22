@@ -62,6 +62,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], opts: Partial<
   teams,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: TGame): TGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { buzz: g.buzz, maxStrikes: g.maxStrikes });
+
 /** List `index` from the start, covered. */
 export function startList(g: TGame, list: Lista | undefined, index: number): TGame {
   const n = list?.answers.length ?? 0;

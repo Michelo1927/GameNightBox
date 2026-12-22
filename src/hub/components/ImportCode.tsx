@@ -64,6 +64,14 @@ export default function ImportCode<T extends { title: string; author?: string }>
     onText(content);
   };
 
+  const play = () => {
+    try {
+      go(`/${game}/${lib.saveLocal(data!)}/setup`);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
   if (code)
     return (
       <div className="import-page">
@@ -102,7 +110,7 @@ export default function ImportCode<T extends { title: string; author?: string }>
       />
       <label className="cr-file">
         📂 {tr('Apri un file', 'Open a file')}
-        <input type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={(e) => openFile(e.target.files?.[0])} />
+        <input type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={(e) => { openFile(e.target.files?.[0]); e.target.value = ''; }} />
       </label>
       {busy && <p className="muted">{tr('Lettura…', 'Reading…')}</p>}
       {error && <p className="cr-error">{error}</p>}
@@ -111,7 +119,7 @@ export default function ImportCode<T extends { title: string; author?: string }>
           <h2 style={{ margin: 0 }}>{data.title}</h2>
           {data.author && <p className="muted" style={{ margin: 0 }}>{tr('di', 'by')} {data.author}</p>}
           <p className="muted" style={{ margin: 0 }}>{summary(data)}</p>
-          <button className="btn primary big" onClick={() => go(`/${game}/${lib.saveLocal(data)}/setup`)}>▶ {tr('Gioca', 'Play')}</button>
+          <button className="btn primary big" onClick={play}>▶ {tr('Gioca', 'Play')}</button>
           <button className="btn ghost" onClick={async () => (await startDraft(game, data)) && go(`/${game}/crea`)}>✏️ {tr('Modifica', 'Edit')}</button>
         </div>
       )}

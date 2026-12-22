@@ -3,11 +3,12 @@ import type { Loaded } from '../../hub/content';
 import { useKeys } from '../../hub/keys';
 import { go } from '../../hub/nav';
 import { sounds } from '../../hub/sounds';
+import { nextTurn, turnNumber } from '../../hub/turns';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
 import { lettersOf, type Passaparola } from './schema';
-import { nextOpen, rights, usePassaparola, withRuns, wrongs, type Mark, type PGame, type Run } from './state';
+import { nextOpen, played, rights, usePassaparola, withRuns, wrongs, type Mark, type PGame, type Run } from './state';
 import { KEY, tr } from '../../hub/i18n';
 
 const fmt = (ms: number) => {
@@ -18,7 +19,7 @@ const fmt = (ms: number) => {
 export default function Play({ loaded }: { loaded: Loaded<Passaparola> }) {
   const { slug, data } = loaded;
   const LETTERS = lettersOf(data);
-  const { game, setGame, undo, canUndo } = usePassaparola(slug);
+  const { game, setGame, undo, canUndo } = usePassaparola(slug, LETTERS);
   const [running, setRunning] = useState(false);
   const since = useRef(0);
   const [, tick] = useState(0);
@@ -26,13 +27,15 @@ export default function Play({ loaded }: { loaded: Loaded<Passaparola> }) {
 
   // Every team gets its wheel when the game starts (or a team is added later).
   useEffect(() => {
-    if (game.teams.some((t) => !game.runs[t.id])) setGame((g) => withRuns(g));
-  }, [game.teams, game.runs, setGame]);
+    if (game.teams.some((t) => !game.runs[t.id])) setGame((g) => withRuns(g, data.ruote.length));
+  }, [game.teams, game.runs, setGame, data.ruote.length]);
 
   const team = game.teams[game.current];
   const run = team ? game.runs[team.id] : undefined;
   const ruota = run ? data.ruote[run.ruota] : undefined;
   const item = run && ruota ? ruota.items[run.pos] : undefined;
+  const isDone = played(game, LETTERS);
+  const next = nextTurn(game, isDone);
   const left = run ? run.timeLeft - (running ? Date.now() - since.current : 0) : 0;
 
   // The clock: redraws while running and ends the team's go at zero.
@@ -118,10 +121,12 @@ export default function Play({ loaded }: { loaded: Loaded<Passaparola> }) {
   const pause = () => (running ? stopClock('play') : startClock());
   const nextTeam = () => {
     setRunning(false);
-    if (game.current + 1 >= game.teams.length) {
-      setGame((g) => ({ ...g, over: true }));
+    // The team's go is closed for good: a letter reopened by a correction doesn't give it another turn.
+    const closed = (g: PGame) => (team && g.runs[team.id] ? { ...g.runs, [team.id]: { ...g.runs[team.id], done: true } } : g.runs);
+    if (next < 0) {
+      setGame((g) => ({ ...g, runs: closed(g), over: true }));
       setRanking('celebrate');
-    } else setGame((g) => ({ ...g, current: g.current + 1, phase: 'intro' }));
+    } else setGame((g) => ({ ...g, runs: closed(g), current: next, phase: 'intro' }));
   };
   /** Host correction: clicking a letter of the wheel on screen cycles none → right → wrong. */
   const cycle = (letter: string) => {
@@ -165,7 +170,7 @@ export default function Play({ loaded }: { loaded: Loaded<Passaparola> }) {
       >
         {team && !game.over && (
           <span className="pill" key={team.id} style={{ color: team.color }}>
-            {team.name} ({game.current + 1} {tr('di', 'of')} {game.teams.length})
+            {team.name} ({turnNumber(game, isDone)} {tr('di', 'of')} {game.teams.length})
           </span>
         )}
       </PlayHeader>
@@ -226,7 +231,7 @@ export default function Play({ loaded }: { loaded: Loaded<Passaparola> }) {
                     {run.timeLeft <= 0 && tr(' · tempo scaduto', ' · time is up')}
                   </p>
                   <button className="btn primary big" onClick={nextTeam}>
-                    {game.current + 1 < game.teams.length ? tr('Prossima squadra', 'Next team') : tr('Classifica finale', 'Final scores')} <kbd>{KEY.enter}</kbd>
+                    {next >= 0 ? tr('Prossima squadra', 'Next team') : tr('Classifica finale', 'Final scores')} <kbd>{KEY.enter}</kbd>
                   </button>
                 </>
               )}
@@ -283,9 +288,10 @@ export default function Play({ loaded }: { loaded: Loaded<Passaparola> }) {
         <div className="team-strip">
           {game.teams.map((t, i) => {
             const r = game.runs[t.id];
-            const done = i < game.current || game.over;
+            const on = i === game.current && !game.over;
+            const done = game.over || (!on && isDone(t.id));
             return (
-              <div key={t.id} className={`team-chip ${i === game.current && !game.over ? 'on' : ''} ${i > game.current && !game.over ? 'off' : ''}`} style={{ borderLeftColor: t.color }}>
+              <div key={t.id} className={`team-chip ${on ? 'on' : ''} ${!on && !done ? 'off' : ''}`} style={{ borderLeftColor: t.color }}>
                 {t.name}
                 <span className="score"><AnimatedNumber value={rights(r) + t.adjust} /></span>
                 <span className="muted">{done ? `${wrongs(r)} ✗` : fmt(i === game.current ? left : (r?.timeLeft ?? game.seconds * 1000))}</span>

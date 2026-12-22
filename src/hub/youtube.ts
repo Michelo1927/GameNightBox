@@ -19,16 +19,43 @@ declare global {
   }
 }
 
-let ytApi: Promise<void> | null = null;
-export function loadYouTubeApi() {
+/** After this long (ms) without an answer, YouTube is taken as not answering. */
+export const PATIENCE = 10_000;
+
+let script: HTMLScriptElement | null = null;
+let askedAt = 0;
+let waiting: { resolve: () => void; reject: () => void }[] = [];
+
+function settle(how: 'resolve' | 'reject') {
+  const all = waiting;
+  waiting = [];
+  all.forEach((w) => w[how]());
+}
+
+/**
+ * Resolves when the API is there, rejects if its script can't be loaded. It may also never answer (a network that hangs):
+ * calling again after PATIENCE asks for the script once more, also for whoever was already waiting.
+ */
+export function loadYouTubeApi(): Promise<void> {
   if (window.YT?.Player) return Promise.resolve();
-  ytApi ??= new Promise<void>((resolve) => {
-    window.onYouTubeIframeAPIReady = () => resolve();
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(s);
-  });
-  return ytApi;
+  const done = new Promise<void>((resolve, reject) => waiting.push({ resolve, reject }));
+  if (script && Date.now() - askedAt < PATIENCE) return done;
+  script?.remove();
+  // Loaded only halfway, the API leaves a mark that would keep it from loading the rest.
+  window.YT = undefined;
+  window.onYouTubeIframeAPIReady = () => settle('resolve');
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => {
+    if (script !== s) return;
+    s.remove();
+    script = null;
+    settle('reject');
+  };
+  script = s;
+  askedAt = Date.now();
+  document.head.appendChild(s);
+  return done;
 }
 
 /** Looks a video up via YouTube oEmbed: its title, or why it can't be played here. */

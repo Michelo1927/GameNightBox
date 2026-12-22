@@ -50,6 +50,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], opts: Partial<
   teams,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: CGame): CGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { perTeam: g.perTeam, jolly: g.jolly });
+
 /** Songs each team really plays: as many as asked, if the content has enough for every team. */
 export const perTeamOf = (g: CGame, total: number) => Math.min(g.perTeam, Math.floor(total / Math.max(1, g.teams.length)));
 export const turnsOf = (g: CGame, total: number) => perTeamOf(g, total) * g.teams.length;

@@ -1,6 +1,7 @@
 import type { BuzzMode } from '../../hub/buzzer';
 import { gameKey } from '../../hub/content';
 import { newTeam, type Team } from '../../hub/teams';
+import { changeTeams, fixTurn } from '../../hub/turns';
 import { loadSaved, useSaved } from '../../hub/useSaved';
 import { tr } from '../../hub/i18n';
 
@@ -84,6 +85,9 @@ export const newGame = (teams: Team[] = [newTeam(0), newTeam(1)], opts: Partial<
   teams,
 });
 
+/** The same game from the start: teams and options stay, points go back to zero. */
+export const restart = (g: MGame): MGame => newGame(g.teams.map((t) => ({ ...t, adjust: 0 })), { mode: g.mode, buzz: g.buzz, slots: g.slots, clip: g.clip, seconds: g.seconds });
+
 /** "A turno": songs for each team (the leftover songs of an uneven split are not played). */
 export const perTeam = (songs: number, teams: number) => Math.floor(songs / Math.max(teams, 1));
 
@@ -102,13 +106,23 @@ export function nextOpen(run: TurnRun, from: number, skipFrom = true): number {
 
 export const runDone = (run?: TurnRun) => !run || run.timeLeft <= 0 || nextOpen(run, run.pos, false) < 0;
 
+/** Teams with nothing left to play. One without a list yet still has it all to play: Play gives it one (withRuns). */
+const played = (g: MGame) => (id: string) => !!g.runs[id] && runDone(g.runs[id]);
+export const withTeams = (g: MGame, teams: Team[]): MGame => (g.mode === 'turni' ? changeTeams(g, teams, played(g), 'ready') : { ...g, teams });
+
 /** Gives each team its list: songs dealt in turn (1st to the first team, 2nd to the second…), keeping lists already given. */
 export function withRuns(g: MGame, total: number): MGame {
   const n = perTeam(total, g.teams.length);
-  const runs = { ...g.runs };
+  // Teams changed before anyone played: the songs are dealt again from scratch, so nobody shares them.
+  const untouched = g.phase === 'ready' && Object.values(g.runs).every((r) => r.timeLeft === g.seconds * 1000 && !Object.keys(r.marks).length);
+  const runs = untouched && g.teams.some((t) => !g.runs[t.id]) ? {} : { ...g.runs };
+  // A team added later gets songs that no other team has, if there are enough.
+  const late = g.teams.some((t) => runs[t.id]);
   g.teams.forEach((t, ti) => {
     if (runs[t.id]) return;
-    runs[t.id] = { songs: Array.from({ length: n }, (_, k) => k * g.teams.length + ti), marks: {}, pos: 0, timeLeft: g.seconds * 1000 };
+    const taken = new Set(g.teams.flatMap((o) => runs[o.id]?.songs ?? []));
+    const free = Array.from({ length: total }, (_, i) => i).filter((i) => !taken.has(i));
+    runs[t.id] = { songs: late && free.length >= n ? free.slice(0, n) : Array.from({ length: n }, (_, k) => k * g.teams.length + ti), marks: {}, pos: 0, timeLeft: g.seconds * 1000 };
   });
   return { ...g, runs };
 }
@@ -154,7 +168,9 @@ export const scoreOf = (g: MGame, t: Team) => rightsOf(g, t.id) + t.adjust;
 export const loadGame = (slug: string): MGame | null => {
   const saved = loadSaved<MGame>(gameKey('musichiere', slug));
   // Games saved before "a turno" lack its fields.
-  return saved ? { ...newGame(saved.teams), ...saved } : null;
+  if (!saved) return null;
+  const g = { ...newGame(saved.teams), ...saved };
+  return g.mode === 'turni' ? fixTurn(g, played(g), 'ready') : g;
 };
 
 export function useMusichiere(slug: string) {

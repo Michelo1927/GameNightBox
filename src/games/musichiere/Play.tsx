@@ -10,6 +10,7 @@ import type { Team } from '../../hub/teams';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
+import YouTubeWait from '../../hub/components/YouTubeWait';
 import { usePlayer } from '../../hub/player';
 import type { Playlist } from './schema';
 import { loadGame, rightsOf, scoreOf, useMusichiere, winnerOf, type MGame } from './state';
@@ -211,7 +212,7 @@ function BuzzPlay({ loaded }: { loaded: Loaded<Playlist> }) {
                 )}
               </p>
             )}
-            {!p.ready && <p className="muted">{tr('Carico il lettore YouTube…', 'Loading the YouTube player…')}</p>}
+            <YouTubeWait state={p.state} retry={p.retry} />
           </div>
 
           <div className="mu-side">{game.teams.slice(half).map((t, i) => column(t, i + half))}</div>
