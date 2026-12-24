@@ -96,15 +96,15 @@
         },
         {
           "points": 500,
-          "question": "Tre di questi scrittori hanno firmato i loro libri con uno pseudonimo. Chi è l'intruso, che usava il suo vero nome?",
+          "question": "Tre di questi personaggi di romanzi, teatro e cinema portano il nome di una persona vissuta davvero. Chi è l'intruso?",
           "choices": [
-            "Italo Svevo",
-            "Cesare Pavese",
-            "Alberto Moravia",
-            "Curzio Malaparte"
+            "D'Artagnan",
+            "Barry Lyndon",
+            "Cyrano de Bergerac",
+            "Il barone di Münchhausen"
           ],
-          "answer": "Cesare Pavese",
-          "hostNote": "Svevo era Ettore Schmitz, Moravia era Alberto Pincherle, Malaparte era Kurt Erich Suckert."
+          "answer": "Barry Lyndon",
+          "hostNote": "Lo inventò lo scrittore William Thackeray nel 1844, anche se si ispirò a un avventuriero vero, che aveva un altro nome. Gli altri tre sono esistiti."
         }
       ]
     },
@@ -175,9 +175,9 @@
         },
         {
           "points": 500,
-          "question": "Fino al 1984 questo stato africano si chiamava Alto Volta. Il nome di oggi significa più o meno «terra degli uomini integri». Qual è?",
-          "answer": "Burkina Faso",
-          "hostNote": "Il nome lo cambiò il presidente Thomas Sankara. Basta «Burkina»."
+          "question": "Fino al 1982 questa capitale africana si chiamava Salisbury, come un primo ministro britannico. Come si chiama oggi?",
+          "answer": "Harare",
+          "hostNote": "È la capitale dello Zimbabwe, l'ex Rhodesia. «Zimbabwe» da solo non basta: serve la città."
         }
       ]
     },
