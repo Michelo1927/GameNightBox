@@ -1,5 +1,6 @@
 {
   "title": "Torneo 31 dicembre",
+  "visibleFrom": "2026-12-31T08:00:00+01:00",
   "description": "Novanta domande un filo più insidiose: dite quella sbagliata!",
   "domande": [
     { "question": "In inglese «library» è la libreria o la biblioteca?", "answer": "Biblioteca", "other": "Libreria" },

@@ -15,7 +15,7 @@ import { validateInFila } from '../src/games/infila/schema';
 import { validateAsta } from '../src/games/asta/schema';
 import { validateRitardo } from '../src/games/ritardo/schema';
 import { validateContinua } from '../src/games/continua/schema';
-import type { Validation } from '../src/hub/content';
+import { visibleFromOk, type Validation } from '../src/hub/content';
 
 const root = join(import.meta.dirname, '..', 'quizzes');
 const args = process.argv.slice(2);
@@ -36,6 +36,8 @@ async function checkYouTube(src: string): Promise<{ title?: string; error?: stri
   return { title: `${data.title} (${data.author_name})` };
 }
 
+const BAD_DATE = '"visibleFrom" deve essere una data con ora e fuso, es. "2026-12-31T08:00:00+01:00"';
+
 let failed = 0;
 for (const slug of slugs) {
   const file = join(root, slug, 'quiz.json');
@@ -53,6 +55,7 @@ for (const slug of slugs) {
     continue;
   }
   const { errors, warnings } = validateQuiz(data);
+  if (!visibleFromOk(data)) errors.push(BAD_DATE);
   const info: string[] = [];
   if (errors.length === 0) {
     const quiz = data as Quiz;
@@ -111,6 +114,7 @@ for (const [game, validate] of Object.entries(validators)) {
       continue;
     }
     const { errors, warnings } = validate(data);
+    if (!visibleFromOk(data)) errors.push(BAD_DATE);
     const info: string[] = [];
     if (online && (game === 'musichiere' || game === 'continua') && errors.length === 0) {
       for (const song of (data as Playlist).songs) {

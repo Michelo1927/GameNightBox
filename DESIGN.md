@@ -157,6 +157,10 @@ Il sito è in **italiano** (predefinito) e in **inglese**.
 - Nomi dei giochi in inglese: Jeopardy!, Alphabet Wheel! (Passaparola!), Word Chain! (Catena!), Name the Song! (Musichiere!),
   Top Ten!, Wrong Answer! (Sbagliato!), In Order! (In fila!), Going Once! (All'asta!), One Behind! (In ritardo!), Finish the Line! (Continua tu!). Gli id, gli indirizzi e i
   prefissi dei codici restano quelli italiani.
+- **Contenuti nascosti fino a una data**: campo facoltativo `"visibleFrom": "2026-12-31T08:00:00+01:00"` in qualsiasi
+  quiz/contenuto del sito (`isVisible` in `hub/content.ts`). Fino a quell'ora non è negli elenchi e il suo link non lo apre;
+  poi compare da solo, senza ripubblicare. Evita gli spoiler per caso, non è un segreto: il file resta nel repo pubblico.
+  I contenuti caricati sul dispositivo (codici, pacchetti) si vedono sempre.
 - **Lingua dei contenuti**: campo facoltativo `"lang"` in ogni quiz/contenuto, `"it"` o `"en"`; se manca è italiano,
   quindi si scrive solo `"lang": "en"` (`contentLang`, `langField`, `checkLang`). Le chiavi del formato restano
   italiane anche nei contenuti inglesi (`ruote`, `catene`, `liste`, `"inizia"`/`"contiene"`…).

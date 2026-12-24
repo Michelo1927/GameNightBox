@@ -1,4 +1,5 @@
 import siteDates from 'virtual:content-dates';
+import { isVisible } from '../../../hub/content';
 import { importedQuizzes } from './imported';
 import { isRemote, validateQuiz, type Quiz } from './schema';
 
@@ -20,7 +21,7 @@ export interface LoadedQuiz {
   date?: number;
 }
 
-export const quizzes: LoadedQuiz[] = Object.entries(quizModules)
+const siteQuizzes: LoadedQuiz[] = Object.entries(quizModules)
   .map(([path, data]) => {
     const slug = path.split('/')[2];
     const { errors, warnings } = validateQuiz(data);
@@ -32,8 +33,11 @@ export const quizzes: LoadedQuiz[] = Object.entries(quizModules)
   })
   .sort((a, b) => (a.quiz.title ?? a.slug).localeCompare(b.quiz.title ?? b.slug));
 
+/** The site's quizzes, without those still hidden (`visibleFrom`, see hub/content.ts). */
+export const quizzes = () => siteQuizzes.filter((q) => isVisible(q.quiz));
+
 export function findQuiz(slug: string): LoadedQuiz | undefined {
-  return quizzes.find((q) => q.slug === slug) ?? importedQuizzes().find((q) => q.slug === slug);
+  return quizzes().find((q) => q.slug === slug) ?? importedQuizzes().find((q) => q.slug === slug);
 }
 
 /** Turns a media src (file name in the quiz folder, URL or data: URL) into a usable URL. */

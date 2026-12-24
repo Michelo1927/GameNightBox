@@ -51,7 +51,7 @@ export default function Home() {
       ...(q.imported ? [{ icon: '🗑', title: tr('Togli da questo dispositivo', 'Remove from this device'), onClick: () => remove(q.slug, q.quiz.title) }] : []),
     ],
   });
-  const all = [...imported, ...quizzes];
+  const all = [...imported, ...quizzes()];
   const shown = all.filter((q) => !isArchived(q)).map((q) => entry(q));
   const inArchive = all.filter(isArchived).map((q) => entry(q, true));
 
@@ -80,7 +80,7 @@ export default function Home() {
         masculine
         emptyMine={tr('Non hai ancora quiz tuoi: creane uno con i pulsanti in alto.', "You don't have quizzes of your own yet: make one with the buttons at the top.")}
         emptySite={
-          quizzes.length
+          quizzes().length
             ? tr('Tutti i quiz del sito sono in archivio: li trovi qui sotto.', "All the site's quizzes are in the archive: you'll find them below.")
             : tr('Nessun quiz trovato in quizzes/.', 'No quiz found in quizzes/.')
         }

@@ -66,6 +66,21 @@ export function savedSlots(key: string): [number, string][] {
   return out.sort((a, b) => a[0] - b[0]);
 }
 
+/**
+ * A content of the site can stay hidden until a date: `"visibleFrom": "2026-12-31T08:00:00+01:00"` in its JSON (any game).
+ * Until then it isn't in the lists and its links don't open it. The file is still public: it only avoids spoilers by chance.
+ */
+export const isVisible = (data: unknown, now = Date.now()) => {
+  const from = (data as { visibleFrom?: unknown } | null)?.visibleFrom;
+  return typeof from !== 'string' || !(Date.parse(from) > now);
+};
+
+/** For scripts/validate.ts: a date that can't be read would show the content at once. Needs the time zone. */
+export const visibleFromOk = (data: unknown) => {
+  const from = (data as { visibleFrom?: unknown } | null)?.visibleFrom;
+  return from === undefined || (typeof from === 'string' && /T.*(Z|[+-]\d\d:\d\d)$/.test(from) && !Number.isNaN(Date.parse(from)));
+};
+
 // --- small validation helpers ---
 
 export const isStr = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;

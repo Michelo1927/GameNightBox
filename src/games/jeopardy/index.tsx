@@ -73,7 +73,7 @@ const jeopardy: Game = {
         `${q.categories.length} categories, ${q.categories.reduce((n, c) => n + c.questions.length, 0)} questions${q.final ? ' + final' : ''}`,
       ),
     save: (q: Quiz) => saveImported(q),
-    all: () => [...importedQuizzes(), ...quizzes].map((q) => ({ slug: q.slug, data: q.quiz, errors: q.errors, local: q.imported })),
+    all: () => [...importedQuizzes(), ...quizzes()].map((q) => ({ slug: q.slug, data: q.quiz, errors: q.errors, local: q.imported })),
     used: (q: Quiz) => q.categories.map((c) => c.name),
   },
   route([section, slug, view]) {

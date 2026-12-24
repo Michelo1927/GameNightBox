@@ -1,7 +1,7 @@
 // The content of a game other than Jeopardy: content/<game>/<slug>.json in the repo,
 // plus what was made or loaded on this device (kept in localStorage), each with its date.
 import siteDates from 'virtual:content-dates';
-import { gameKey, savedSlots, type Library, type Loaded, type Validation } from './content';
+import { gameKey, isVisible, savedSlots, type Library, type Loaded, type Validation } from './content';
 import { freeSlug, restartSaves, samePlaces, type Lists } from './edited';
 import { movePlayed } from './played';
 import { hash, slugify } from './text';
@@ -52,9 +52,12 @@ export function library<T, G>(game: string, modules: Record<string, unknown>, va
     return Object.entries(read<T>(key)).map(([slug, data]) => ({ slug, data, errors: validate(data).errors, local: true, date: dates[slug] }));
   };
 
+  /** Checked every time, so a content appears at its hour without a new version of the site. */
+  const all = () => [...local(), ...site.filter((c) => isVisible(c.data))];
+
   return {
-    all: () => [...local(), ...site],
-    find: (slug) => [...local(), ...site].find((c) => c.slug === slug),
+    all,
+    find: (slug) => all().find((c) => c.slug === slug),
     saveLocal(data, replace) {
       const store = read<T>(key);
       const text = JSON.stringify(data);
