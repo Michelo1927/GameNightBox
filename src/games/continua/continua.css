@@ -19,16 +19,17 @@
 .co-hint { margin: 0; font-size: clamp(1rem, 2.3vh, 1.4rem); font-weight: 700; color: var(--muted); }
 
 /* While the song plays: an equalizer and the bar running to the stop. */
-.co-eq { display: flex; align-items: flex-end; gap: 8px; height: clamp(60px, 12vh, 120px); }
+/* The columns are always full height and slide up from below the edge, where they are cut off. */
+.co-eq { display: flex; gap: 8px; height: clamp(60px, 12vh, 120px); clip-path: inset(-24px -24px 0); }
 .co-eq span {
-  width: clamp(12px, 1.6vw, 22px); height: 18%; border-radius: 6px 6px 3px 3px;
+  width: clamp(12px, 1.6vw, 22px); height: 100%; border-radius: 6px 6px 0 0; transform: translateY(82%);
   background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #000));
-  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); transition: height 0.3s;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); transition: transform 0.3s;
 }
 .co-eq.on span { animation: co-eq 0.7s ease-in-out infinite alternate; }
-@keyframes co-eq { 0% { height: 15%; } 50% { height: 100%; } 100% { height: 40%; } }
+@keyframes co-eq { 0% { transform: translateY(85%); } 50% { transform: none; } 100% { transform: translateY(60%); } }
 .co-bar { width: min(640px, 90%); height: 14px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, 0.12); }
-.co-bar div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #fff); transition: width 0.2s linear; }
+.co-bar div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #fff); transition: transform 0.2s linear; }
 
 /* The music stopped. */
 .co-go {
@@ -59,6 +60,7 @@
 
 /* The spray: drops all over the screen and a big SPLASH, then nothing (it stays in the page, invisible). */
 .co-splash { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; display: grid; place-items: center; animation: co-wet 1.8s ease-out forwards; }
+.co-splash::before { content: ''; position: absolute; inset: 0; background: rgba(42, 168, 255, 0.45); animation: co-wet 1.8s ease-out forwards; }
 .co-splash span {
   position: absolute; width: calc(var(--s) * 34px); height: calc(var(--s) * 42px); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
   background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(120, 210, 255, 0.75) 35%, rgba(30, 140, 255, 0.45) 70%, transparent 72%);
@@ -68,7 +70,7 @@
   font-family: var(--font-display); font-size: clamp(4rem, 18vh, 11rem); color: #fff; letter-spacing: 4px;
   text-shadow: 0 0 30px #2aa8ff, 0 0 80px #2aa8ff, 5px 6px 0 #0b4f8a; animation: co-splash 1.4s var(--ease-spring) backwards;
 }
-@keyframes co-wet { 0% { background: rgba(42, 168, 255, 0.45); } 100% { background: transparent; opacity: 0; } }
+@keyframes co-wet { to { opacity: 0; } }
 @keyframes co-drop { from { transform: translateY(-40vh) scale(0.3); opacity: 0; } 30% { opacity: 1; } 70% { opacity: 1; } to { transform: translateY(12vh) scale(1.1); opacity: 0; } }
 @keyframes co-splash { from { transform: scale(0.2) rotate(-8deg); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; transform: scale(1) rotate(-3deg); } to { opacity: 0; transform: scale(1.15) rotate(-3deg); } }
 

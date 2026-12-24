@@ -118,6 +118,15 @@ Regole dell'hub:
   prenotazioni e Ctrl+Z non reagiscono (`overlayOpen()`). Nelle domande Invio preme il pulsante selezionato.
 - YouTube (`src/hub/useYouTube.ts`): se non risponde entro 10 secondi, o subito se è bloccato, il lettore lo dice e
   offre "Riprova" (`YouTubeWait`); quando torna la rete riprova da solo.
+- Animazioni: si muovono solo `transform` e `opacity`, che non fanno ricalcolare la pagina. Mai animare larghezze,
+  altezze, ombre o filtri.
+  - Un bagliore che pulsa è uno strato già disegnato (`::after`/`::before`) che appare e sparisce con `@keyframes glow`
+    (`motion.css`).
+  - Le barre scorrono dentro la loro guida: `fill()` per quelle a passi, `TimeBar` per quelle a tempo
+    (`src/hub/components/Bar.tsx`). Gli orologi ridisegnano solo quando cambia il testo sullo schermo.
+  - I coriandoli della classifica sono un canvas (`Confetti.tsx`): cadono per 7 secondi e poi si fermano.
+  - La parte che gira della ruota è un disegno a sé (`SpinWheel.tsx`); il ticchettio usa l'orologio dell'animazione.
+  - Jeopardy: i punteggi in basso si aggiornano quando si torna al tabellone, così un Imprevisto non si svela prima.
 - Icone dei giochi: un disegno SVG per gioco in `src/games/<id>/icon.tsx` (bianco con dettagli scuri, classe `d`),
   messo sul disco lucido del colore del gioco (`IconDisk` in `src/hub/components/GameIcon.tsx`). Niente emoji.
 - Tag dei giochi in home: niente testo, solo iconcine a linea in alto a destra della scheda, con la spiegazione al

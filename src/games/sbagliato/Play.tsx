@@ -5,6 +5,7 @@ import { go } from '../../hub/nav';
 import { sounds } from '../../hub/sounds';
 import { nextTurn, turnNumber } from '../../hub/turns';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
+import { TimeBar } from '../../hub/components/Bar';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
 import type { SbagliatoSet } from './schema';
@@ -26,7 +27,7 @@ export default function Play({ loaded }: { loaded: Loaded<SbagliatoSet> }) {
   const since = useRef(0);
   // When the question on screen appeared: drives the host's "too slow" bar.
   const askedAt = useRef(Date.now());
-  const [, tick] = useState(0);
+  const [, show] = useState('');
   const [flash, setFlash] = useState<Flash>(null);
   const [ranking, setRanking] = useState<null | 'normal' | 'celebrate'>(null);
 
@@ -38,6 +39,7 @@ export default function Play({ loaded }: { loaded: Loaded<SbagliatoSet> }) {
   const leftTrue = trueOnLeft(run?.step ?? 0, qIndex ?? 0);
   const left = run ? run.timeLeft - (running ? Date.now() - since.current : 0) : game.seconds * 1000;
   const playing = game.phase === 'play' && !!run && !run.end;
+  const tooSlow = () => playing && running && game.hint > 0 && Date.now() - askedAt.current >= game.hint * 1000;
   const next = nextTurn(game, played(game));
   const lastTeam = next < 0;
 
@@ -64,8 +66,9 @@ export default function Play({ loaded }: { loaded: Loaded<SbagliatoSet> }) {
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => {
-      tick((n) => n + 1);
       const now = (run?.timeLeft ?? 0) - (Date.now() - since.current);
+      // Redraws only when something on screen changes: the seconds, or the bar turning red.
+      show(`${fmt(now)} ${now <= 10000} ${tooSlow()}`);
       if (now <= 5000 && now > 0 && Math.floor(now / 1000) !== Math.floor((now + 100) / 1000)) sounds.tick();
       if (now <= 0) {
         setRunning(false);
@@ -144,7 +147,6 @@ export default function Play({ loaded }: { loaded: Loaded<SbagliatoSet> }) {
   });
 
   const scores = game.teams.map((t) => ({ ...t, score: scoreOf(game, t) }));
-  const hintFrac = playing && running && game.hint ? Math.min(1, (Date.now() - askedAt.current) / (game.hint * 1000)) : 0;
   const options = q ? (leftTrue ? [q.answer, q.other] : [q.other, q.answer]) : [];
 
   return (
@@ -254,8 +256,8 @@ export default function Play({ loaded }: { loaded: Loaded<SbagliatoSet> }) {
                     </button>
                   ))}
                 </div>
-                <div className={`sb-hint ${hintFrac >= 1 ? 'late' : ''}`}>
-                  {game.hint > 0 && <div style={{ width: `${hintFrac * 100}%` }} />}
+                <div className={`sb-hint ${tooSlow() ? 'late' : ''}`}>
+                  {game.hint > 0 && <TimeBar ms={game.hint * 1000} since={askedAt.current} running={running} />}
                 </div>
                 {!running && <div className="sb-pause">⏸ {tr('In pausa', 'Paused')}</div>}
               </div>

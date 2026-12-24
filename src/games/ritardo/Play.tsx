@@ -5,6 +5,7 @@ import { go } from '../../hub/nav';
 import { sounds } from '../../hub/sounds';
 import { nextTurn, turnNumber } from '../../hub/turns';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
+import { TimeBar } from '../../hub/components/Bar';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
 import type { RitardoSet } from './schema';
@@ -26,7 +27,7 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
   const since = useRef(0);
   // When the question on screen appeared: drives the per-question timer.
   const askedAt = useRef(Date.now());
-  const [, tick] = useState(0);
+  const [, show] = useState('');
   const [flash, setFlash] = useState<Flash>(null);
   const [peek, setPeek] = useState(false);
   const [ranking, setRanking] = useState<null | 'normal' | 'celebrate'>(null);
@@ -42,6 +43,7 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
   const expected = run ? (step === 0 ? run.password : data.domande[run.list[step - 1]]?.answer ?? '') : '';
   const left = run ? run.timeLeft - (running ? Date.now() - since.current : 0) : game.seconds * 1000;
   const playing = game.phase === 'play' && !!run && !run.end;
+  const almostLate = () => playing && running && game.perQuestion > 0 && Date.now() - askedAt.current >= game.perQuestion * 750;
   const next = nextTurn(game, played(game));
   const lastTeam = next < 0;
 
@@ -69,8 +71,9 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => {
-      tick((n) => n + 1);
       const now = (run?.timeLeft ?? 0) - (Date.now() - since.current);
+      // Redraws only when something on screen changes: the seconds, or the bar turning red.
+      show(`${fmt(now)} ${now <= 10000} ${almostLate()}`);
       if (now <= 5000 && now > 0 && Math.floor(now / 1000) !== Math.floor((now + 100) / 1000)) sounds.tick();
       if (now <= 0) {
         setRunning(false);
@@ -152,7 +155,6 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
   });
 
   const scores = game.teams.map((t) => ({ ...t, score: scoreOf(game, t) }));
-  const qFrac = playing && running && game.perQuestion ? Math.min(1, (Date.now() - askedAt.current) / (game.perQuestion * 1000)) : 0;
   // The furthest question the team saw: the best run plus the one on screen after it.
   const reached = (r: Run) => Math.min(r.best + 1, r.list.length);
 
@@ -278,7 +280,7 @@ export default function Play({ loaded }: { loaded: Loaded<RitardoSet> }) {
                     🏁 {tr('Ultima risposta!', 'Last answer!')}
                   </div>
                 )}
-                <div className={`ri-qtime ${qFrac >= 0.75 ? 'late' : ''}`}>{game.perQuestion > 0 && <div style={{ width: `${(1 - qFrac) * 100}%` }} />}</div>
+                <div className={`ri-qtime ${almostLate() ? 'late' : ''}`}>{game.perQuestion > 0 && <TimeBar ms={game.perQuestion * 1000} since={askedAt.current} running={running} empties />}</div>
                 {/* The answer is in the page only while shown: a blurred text can flash sharp for a moment (transitions, a hover left on a touch screen). */}
                 <button className={`ri-peek ${peek ? 'on' : ''}`} onClick={() => setPeek((p) => !p)} title={tr('Solo per l\'host (R)', 'Host only (R)')}>
                   <span>{tr('Risposta attesa', 'Expected answer')}</span>

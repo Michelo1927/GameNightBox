@@ -19,8 +19,10 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 55% 50% at 50% 52%, rgba(120, 90, 255, 0.5), rgba(120, 90, 255, 0.12) 45%, transparent 70%);
-  animation: intro-show 0.5s ease-out backwards, intro-flare 0.7s ease-out 1.3s;
+  animation: intro-show 0.5s ease-out backwards;
 }
+/* Il lampo: una seconda luce uguale che si accende sopra la prima. */
+.intro-spot::after { content: ''; position: absolute; inset: 0; background: inherit; opacity: 0; animation: intro-flare 0.7s ease-out 1.3s; }
 .intro-stage {
   /* Un centesimo della larghezza della scatola: l'unità di tutte le misure qui sotto. */
   --u: calc(min(48vmin, 300px) / 100);
@@ -37,7 +39,8 @@
   /* La seconda non vale prima di cominciare, altrimenti coprirebbe la prima. */
   animation: intro-land 0.48s linear 0.44s both, intro-pop 0.56s linear 1.2s forwards;
 }
-.intro-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.intro-squash { position: relative; aspect-ratio: 1; }
+.intro-lid-x, .intro-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .intro-letter { font-family: Anton, Impact, 'Arial Black', sans-serif; font-size: 30px; fill: #ffd84a; text-anchor: middle; }
 .intro-shadow {
   position: absolute; left: 6%; right: 6%; top: 78%; height: 13%; border-radius: 50%;
@@ -55,8 +58,7 @@
 /* ---------- Il coperchio e la luce ---------- */
 .intro-lid-x { animation: intro-lid-x 0.9s linear 1.3s forwards; }
 .intro-lid {
-  transform-box: fill-box;
-  transform-origin: 50% 60%;
+  transform-origin: 50% 35%;
   animation: intro-lid-rattle 0.38s ease-in-out 0.86s, intro-lid-fly 0.9s linear 1.3s forwards;
 }
 .intro-gap { opacity: 0; animation: intro-gap 0.44s ease-in 0.86s forwards, intro-hide 0.12s linear 1.3s forwards; }
@@ -70,9 +72,9 @@
 .intro-mouth { opacity: 0; animation: intro-show 0.15s linear 1.3s forwards; }
 .intro-beam {
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  filter: blur(1.2px);
+  transform-origin: 50% 45%;
+  /* Bordi morbidi. Il disegno è uno strato a sé e non cambia: si sfoca una figura già pronta. */
+  filter: blur(calc(var(--u) * 1.2));
   animation: intro-beam 0.45s var(--ease-out) 1.3s forwards, intro-beam-pulse 0.9s ease-in-out 1.75s infinite alternate;
 }
 .intro-rays {
@@ -128,7 +130,7 @@
 
 @keyframes intro-show { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-hide { from { opacity: 1; } to { opacity: 0; } }
-@keyframes intro-flare { 15% { filter: brightness(1.9); } }
+@keyframes intro-flare { 15% { opacity: 1; } }
 @keyframes intro-spin { to { rotate: 1turn; } }
 @keyframes intro-drop {
   from { transform: translateY(-90vh) rotate(-10deg); }
@@ -169,17 +171,17 @@
 }
 @keyframes intro-lid-rattle {
   0%, 30%, 66%, 100% { transform: none; }
-  14% { transform: translateY(-2.5px) rotate(-2deg); }
-  48% { transform: translateY(-5px) rotate(3deg); }
-  84% { transform: translateY(-2px); }
+  14% { transform: translateY(calc(var(--u) * -2.5)) rotate(-2deg); }
+  48% { transform: translateY(calc(var(--u) * -5)) rotate(3deg); }
+  84% { transform: translateY(calc(var(--u) * -2)); }
 }
 /* Il coperchio vola in alto girando, poi ricade: di lato va a velocità costante, come un oggetto lanciato. */
-@keyframes intro-lid-x { to { transform: translateX(-74px); } }
+@keyframes intro-lid-x { to { transform: translateX(calc(var(--u) * -74)); } }
 @keyframes intro-lid-fly {
   0% { transform: none; animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }
-  44% { transform: translateY(-82px) rotate(-210deg); opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  44% { transform: translateY(calc(var(--u) * -82)) rotate(-210deg); opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
   88% { opacity: 1; }
-  100% { transform: translateY(150px) rotate(-540deg); opacity: 0; }
+  100% { transform: translateY(calc(var(--u) * 150)) rotate(-540deg); opacity: 0; }
 }
 @keyframes intro-gap {
   0% { opacity: 0; }
@@ -209,8 +211,8 @@
   100% { transform: translateY(calc(var(--u) * 45)) rotate(var(--spin)) scale(0.9); }
 }
 @keyframes intro-title {
-  from { opacity: 0; transform: translateY(45%); letter-spacing: 0.32em; }
-  to { opacity: 1; transform: none; letter-spacing: 0.06em; }
+  from { opacity: 0; transform: translateY(45%) scale(1.35, 0.9); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes intro-title-out { to { opacity: 0; transform: scale(1.12); filter: blur(5px); } }
+@keyframes intro-title-out { to { opacity: 0; transform: scale(1.12); } }
 @keyframes intro-leave { to { transform: translateY(9%) scale(0.72); opacity: 0; } }

@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 const SEEN_KEY = 'gnb:intro-seen';
 
 /** Pezzi della home che escono dalla scatola, in quest'ordine. */
-const PIECES = '.hub-hero .marquee, .hub-hero p, .game-card, .sound-dock';
+const PIECES = '.hub-hero .marquee, .hub-hero p, .trn-card, .game-card, .sound-dock';
 // I tempi della scatola stanno in intro.css: il coperchio salta a 1.3s, subito dopo partono i pezzi.
 const OPEN_AT = 1340;
 const STAGGER = 95;
@@ -124,20 +124,20 @@ export default function Intro({ onOpen, onDone }: { onOpen: () => void; onDone: 
           if (el.matches('.marquee')) {
             const land = (FLY * 0.82) / (FLY + NEON);
             const at = (k: number) => land + (1 - land) * k;
-            const off = 'brightness(0.45) saturate(0.6)';
+            // Il buio è un velo scuro sopra l'insegna (.marquee::after): ne cambia solo l'opacità, che non costa nulla.
             anims.push(
               el.animate(
                 [
-                  { filter: off, offset: 0 },
-                  { filter: off, offset: land },
-                  { filter: 'brightness(1.3) saturate(1.1)', offset: at(0.12) },
-                  { filter: 'brightness(0.6) saturate(0.7)', offset: at(0.24) },
-                  { filter: 'brightness(1.25) saturate(1.1)', offset: at(0.42) },
-                  { filter: 'brightness(0.8) saturate(0.9)', offset: at(0.54) },
-                  { filter: 'brightness(1.15) saturate(1)', offset: at(0.7) },
-                  { filter: 'brightness(1) saturate(1)', offset: 1 },
+                  { opacity: 0.6, offset: 0 },
+                  { opacity: 0.6, offset: land },
+                  { opacity: 0, offset: at(0.12) },
+                  { opacity: 0.5, offset: at(0.24) },
+                  { opacity: 0, offset: at(0.42) },
+                  { opacity: 0.3, offset: at(0.54) },
+                  { opacity: 0, offset: at(0.7) },
+                  { opacity: 0, offset: 1 },
                 ],
-                { duration: FLY + NEON },
+                { duration: FLY + NEON, pseudoElement: '::after' },
               ),
             );
           }
@@ -182,7 +182,13 @@ export default function Intro({ onOpen, onDone }: { onOpen: () => void; onDone: 
         <div className="intro-drop">
           <div className="intro-rattle" ref={kickRef}>
             <div className="intro-squash">
-              <svg viewBox="0 0 100 100" overflow="visible">
+              {/* Tre disegni uno sull'altro (fascio di luce, scatola, coperchio): così il browser muove luce e coperchio
+                  come figure già pronte, invece di ridisegnare tutta la scatola a ogni fotogramma. */}
+              <svg viewBox="0 0 100 100" className="intro-beam">
+                <polygon points="20,45 80,45 114,-75 -14,-75" fill="url(#intro-g-beam)" />
+                <polygon points="33,45 67,45 78,-75 22,-75" fill="url(#intro-g-beam)" />
+              </svg>
+              <svg viewBox="0 0 100 100">
                 <defs>
                   <linearGradient id="intro-g-body" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stopColor="#3846ff" />
@@ -209,10 +215,6 @@ export default function Intro({ onOpen, onDone }: { onOpen: () => void; onDone: 
                     <stop offset="1" stopColor="#ffc928" stopOpacity="0" />
                   </radialGradient>
                 </defs>
-                <g className="intro-beam">
-                  <polygon points="20,45 80,45 114,-75 -14,-75" fill="url(#intro-g-beam)" />
-                  <polygon points="33,45 67,45 78,-75 22,-75" fill="url(#intro-g-beam)" />
-                </g>
                 <rect x="16" y="44" width="68" height="40" rx="3" fill="url(#intro-g-body)" />
                 <rect x="46" y="44" width="8" height="40" fill="url(#intro-g-gold)" />
                 <rect x="16" y="44" width="68" height="5" fill="#000" opacity="0.28" />
@@ -220,16 +222,16 @@ export default function Intro({ onOpen, onDone }: { onOpen: () => void; onDone: 
                 <text x="69" y="75" className="intro-letter">N</text>
                 <ellipse className="intro-gap" cx="50" cy="46" rx="39" ry="5.5" fill="url(#intro-g-glow)" />
                 <ellipse className="intro-mouth" cx="50" cy="45" rx="34" ry="7" fill="url(#intro-g-glow)" />
-                <g className="intro-lid-x">
-                  <g className="intro-lid">
-                    <rect x="12" y="32" width="76" height="14" rx="3" fill="url(#intro-g-lid)" />
-                    <rect x="13" y="32.6" width="74" height="2.6" rx="1.3" fill="#fff" opacity="0.2" />
-                    <rect x="46" y="32" width="8" height="14" fill="url(#intro-g-gold)" />
-                    <path d="M50 32 C40 16 26 22 33 31 Z M50 32 C60 16 74 22 67 31 Z" fill="url(#intro-g-gold)" />
-                    <circle cx="50" cy="31.2" r="3.2" fill="#ffe27a" />
-                  </g>
-                </g>
               </svg>
+              <div className="intro-lid-x">
+                <svg viewBox="0 0 100 100" className="intro-lid">
+                  <rect x="12" y="32" width="76" height="14" rx="3" fill="url(#intro-g-lid)" />
+                  <rect x="13" y="32.6" width="74" height="2.6" rx="1.3" fill="#fff" opacity="0.2" />
+                  <rect x="46" y="32" width="8" height="14" fill="url(#intro-g-gold)" />
+                  <path d="M50 32 C40 16 26 22 33 31 Z M50 32 C60 16 74 22 67 31 Z" fill="url(#intro-g-gold)" />
+                  <circle cx="50" cy="31.2" r="3.2" fill="#ffe27a" />
+                </svg>
+              </div>
             </div>
           </div>
         </div>

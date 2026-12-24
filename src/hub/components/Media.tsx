@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { youtubeId, type Media } from '../media';
 import { useQuietMusic } from '../music';
 import { useYouTube } from '../useYouTube';
+import { fill } from './Bar';
 import YouTubeWait from './YouTubeWait';
 import { tr } from '../i18n';
 
@@ -100,7 +101,7 @@ function AudioClip({ src, start = 0, end }: { src: string; start?: number; end?:
         {playing ? '❚❚' : '▶'}
       </button>
       <button className="btn ghost" onClick={() => { el().currentTime = start; el().play(); }}>↺ {tr('Da capo', 'From the start')}</button>
-      <div className="bar"><div style={{ width: `${progress * 100}%` }} /></div>
+      <div className="bar"><div style={fill(progress)} /></div>
       <span className="muted">{fmt(Math.max(0, time - start))}</span>
     </div>
   );
@@ -180,7 +181,7 @@ function YouTubeAudio({ media }: { media: Media }) {
           {!ready ? '…' : playing ? '❚❚' : '▶'}
         </button>
         <button className="btn ghost" disabled={!ready} onClick={() => { p().seekTo(start, true); p().playVideo(); }}>↺ {tr('Da capo', 'From the start')}</button>
-        <div className="bar"><div style={{ width: `${progress * 100}%` }} /></div>
+        <div className="bar"><div style={fill(progress)} /></div>
         <span className="muted">{fmt(Math.max(0, time - start))}</span>
       </div>
       {state === 'failed' && <YouTubeWait state={state} retry={retry} />}

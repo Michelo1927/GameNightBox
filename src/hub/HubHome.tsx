@@ -61,6 +61,7 @@ export default function HubHome({ games }: { games: Game[] }) {
               <p>{g.tagline}</p>
             </span>
             <GameTags tags={g.tags} />
+            <span className="game-glint" aria-hidden />
           </a>
         ))}
       </div>

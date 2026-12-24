@@ -153,7 +153,8 @@ kbd { border-radius: 5px; }
 /* ---------- Stage lights on right / wrong (hub/fx.ts) ---------- */
 .stage-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
 .stage-flash.ok {
-  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255, 236, 160, 0.55), rgba(46, 230, 138, 0.18) 50%, transparent 75%);
+  /* Only on the edges, like the red one: in the middle it would veil the words the room is reading. */
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(46, 230, 138, 0.28) 75%, rgba(150, 240, 150, 0.5) 100%);
   animation: lights-ok 0.9s ease-out forwards;
 }
 .stage-flash.ko {
@@ -214,9 +215,13 @@ kbd { border-radius: 5px; }
   background: radial-gradient(circle, #fff6cf 0 2.5px, rgba(255, 201, 40, 0.7) 3.5px, transparent 5.5px) 0 0 / 16px 16px round;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  /* The glow is always there and only the opacity changes: an animated filter would redraw the sign at every frame. */
+  filter: drop-shadow(0 0 4px rgba(255, 220, 120, 0.9)); will-change: opacity;
   animation: bulbs 1.4s ease-in-out infinite alternate;
 }
-@keyframes bulbs { from { opacity: 0.65; } to { opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 220, 120, 0.9)); } }
+@keyframes bulbs { from { opacity: 0.6; } to { opacity: 1; } }
+/* The sign switched off: a dark veil, used by the opening animation (hub/components/Intro.tsx). */
+.marquee::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #0b0732; opacity: 0; pointer-events: none; }
 .marquee-accent { color: #fff; text-shadow: 0 0 12px var(--magenta), 0 0 36px var(--magenta), 3px 4px 0 #4a0024; }
 
 /* Wider on a big TV, where the text grows with the screen height. */
@@ -229,20 +234,27 @@ kbd { border-radius: 5px; }
 @media (max-width: 760px) { .game-grid, .game-grid.many { --cols: 1; } }
 .game-card {
   position: relative; display: flex; align-items: center; gap: clamp(14px, 1.4vw, 22px); padding: clamp(10px, 2vh, 24px) clamp(14px, 1.4vw, 22px);
-  border-radius: 22px; overflow: hidden;
+  border-radius: 22px;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, var(--bg-3)), var(--bg-2) 65%);
   border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: transform 0.2s, border-color 0.2s;
 }
-.game-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 40%, transparent), 0 16px 40px rgba(0, 0, 0, 0.4); }
+.game-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+/* The glow of a card under the mouse: already drawn, it only fades in (animating the shadow itself redraws it at every frame). */
+.game-card::before, .entry-row::before {
+  content: ''; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.game-card:hover::before, .entry-row:not(.broken):hover::before { opacity: 1; }
 .game-card:active { transform: translateY(-1px) scale(0.985); transition-duration: 0.08s; }
 /* Hovering: a glint of light crosses the card and the icon leans in. */
-.game-card::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; translate: -110% 0;
+.game-glint { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; pointer-events: none; }
+.game-glint::after {
+  content: ''; position: absolute; inset: 0; translate: -110% 0;
   background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.13) 50%, transparent 62%);
 }
-.game-card:hover::after { translate: 110% 0; transition: translate 0.75s var(--ease-out); }
+.game-card:hover .game-glint::after { translate: 110% 0; transition: translate 0.75s var(--ease-out); }
 .game-icon { transition: transform 0.5s var(--ease-spring); }
 .game-card:hover .game-icon { transform: scale(1.1) rotate(-8deg); }
 /* A game's icon (hub/components/GameIcon.tsx): a white drawing on a glossy disk of the game's colour. */
@@ -285,8 +297,18 @@ kbd { border-radius: 5px; }
   background: rgba(8, 5, 36, 0.92); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
   opacity: 0; translate: 0 -4px; transition: opacity 0.15s, translate 0.15s;
 }
-.game-tag:hover { background: color-mix(in srgb, var(--accent) 45%, rgba(0, 0, 0, 0.35)); }
+/* Above the tags that follow, or they would cover its tooltip. */
+.game-tag:hover { z-index: 1; background: color-mix(in srgb, var(--accent) 45%, rgba(0, 0, 0, 0.35)); }
 .game-tag:hover::after { opacity: 1; translate: 0 0; }
+
+/* Four cards per row: there is no room for the title next to a row of tags, so they go in a column along the edge. */
+@media (min-width: 1141px) {
+  .many .game-card { gap: clamp(10px, 1vw, 20px); padding-inline: clamp(12px, 1vw, 20px); }
+  .many .game-icon { width: clamp(48px, min(4.6vw, 10vh), 96px); }
+  .many .game-tags { flex-direction: column; }
+  .many .game-card h2 { padding-right: calc(var(--tag) - 4px); font-size: clamp(1.3rem, min(2.05vw, 4vh), 2.4rem); }
+  .many .game-card p { padding-right: calc(var(--tag) - 4px); }
+}
 
 /* More games below the screen (phone, or more than fit): a fade and a pill that scrolls down to them. */
 .more-games {
@@ -348,9 +370,10 @@ kbd { border-radius: 5px; }
   color: var(--text); text-decoration: none; cursor: pointer;
   background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 20%, var(--bg-3)), var(--bg-2) 75%);
   border: 2px solid color-mix(in srgb, var(--accent) 28%, transparent);
-  transition: transform 0.2s var(--ease-out), box-shadow 0.2s, border-color 0.2s, opacity 0.2s, filter 0.2s;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s, opacity 0.2s, filter 0.2s;
 }
-.entry-row:not(.broken):hover { border-color: var(--accent); box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent); transform: translateY(-2px); }
+.entry-row::before { box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent); }
+.entry-row:not(.broken):hover { border-color: var(--accent); transform: translateY(-2px); }
 .entry-row:not(.broken):active { transform: scale(0.985); transition-duration: 0.08s; }
 /* Saved on this device: dashed border, darker. */
 .entry-row.mine { border-style: dashed; background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 12%, var(--bg-2)), var(--bg) 80%); }

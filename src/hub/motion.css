@@ -7,6 +7,9 @@
    l'animazione l'elemento torna al suo stile normale e hover, selezione e transizioni funzionano. */
 
 @keyframes card-in { from { opacity: 0; transform: translateY(28px) scale(0.93); } }
+/* Un bagliore che pulsa: si anima solo l'opacità di uno strato già disegnato (animare box-shadow o filter
+   farebbe ridisegnare tutto a ogni fotogramma). */
+@keyframes glow { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sign-in { from { opacity: 0; transform: scale(0.84) rotate(-2deg); } }
 
 /* Posto nella fila (--n), per far entrare gli elementi di un elenco uno dopo l'altro. */

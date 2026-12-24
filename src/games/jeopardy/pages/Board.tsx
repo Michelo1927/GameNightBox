@@ -147,6 +147,12 @@ export default function Board({ loaded }: { loaded: LoadedQuiz }) {
   const special = openSpecial && finder ? openSpecial : undefined;
   const showIntro = !!open?.intro && !!special;
 
+  // The scores at the bottom wait until the board is back in sight: behind a question nobody would see them move,
+  // and an Imprevisto would give itself away before its card is on screen.
+  const scoresNow = Object.fromEntries(game.teams.map((t) => [t.id, teamScore(t, game, quiz)]));
+  const scoresShown = useRef(scoresNow);
+  if (!open && !showFinal) scoresShown.current = scoresNow;
+
   // The final is either the last leftover cell or the quiz's own final question.
   const finalCell = game.final?.cell?.split('-').map(Number);
   const finalQuestion = finalCell
@@ -258,7 +264,7 @@ export default function Board({ loaded }: { loaded: LoadedQuiz }) {
         {game.teams.map((t) => (
           <div key={t.id} className={`team-score ${turn.team?.id === t.id || turn.shared || turn.lastCell ? 'active' : ''}`} style={{ ['--team' as string]: t.color }}>
             <div className="team-name">{t.name}</div>
-            <ScoreEdit score={teamScore(t, game, quiz)} onChange={(delta) => adjust(t.id, delta)} />
+            <ScoreEdit score={scoresShown.current[t.id] ?? scoresNow[t.id]} onChange={(delta) => adjust(t.id, delta)} />
             <div className="team-adjust">
               <button onClick={() => adjust(t.id, -SCORE_STEP)} title={`-${SCORE_STEP}`}>−</button>
               <button onClick={() => adjust(t.id, SCORE_STEP)} title={`+${SCORE_STEP}`}>+</button>

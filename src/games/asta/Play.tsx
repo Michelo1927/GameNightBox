@@ -22,7 +22,7 @@ export default function Play({ loaded }: { loaded: Loaded<AstaSet> }) {
   const { game, setGame, undo, canUndo } = useAsta(slug, total, true);
   const [running, setRunning] = useState(false);
   const since = useRef(0);
-  const [, tick] = useState(0);
+  const [, show] = useState('');
   const [ranking, setRanking] = useState<null | 'normal' | 'celebrate'>(null);
 
   const r = game.round;
@@ -50,8 +50,9 @@ export default function Play({ loaded }: { loaded: Loaded<AstaSet> }) {
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => {
-      tick((n) => n + 1);
       const now = (r?.timeLeft ?? 0) - (Date.now() - since.current);
+      // Redraws only when the seconds on screen change.
+      show(`${fmt(now)} ${now <= 10000}`);
       if (now <= 5000 && now > 0 && Math.floor(now / 1000) !== Math.floor((now + 100) / 1000)) sounds.tick();
       if (now <= 0) {
         setRunning(false);

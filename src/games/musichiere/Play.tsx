@@ -8,6 +8,7 @@ import { go } from '../../hub/nav';
 import { sounds } from '../../hub/sounds';
 import type { Team } from '../../hub/teams';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
+import { fill } from '../../hub/components/Bar';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
 import YouTubeWait from '../../hub/components/YouTubeWait';
@@ -200,7 +201,7 @@ function BuzzPlay({ loaded }: { loaded: Loaded<Playlist> }) {
                   <div className="mu-label">{Math.min(game.index + 1, data.songs.length)}</div>
                 </div>
                 <div className="mu-bar">
-                  <div style={{ width: `${Math.min(1, listened / game.clip) * 100}%` }} />
+                  <div style={fill(listened / game.clip)} />
                 </div>
               </>
             )}

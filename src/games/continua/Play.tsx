@@ -7,6 +7,7 @@ import { go } from '../../hub/nav';
 import { usePlayer } from '../../hub/player';
 import { sounds } from '../../hub/sounds';
 import AnimatedNumber from '../../hub/components/AnimatedNumber';
+import { fill } from '../../hub/components/Bar';
 import PlayHeader from '../../hub/components/PlayHeader';
 import Ranking from '../../hub/components/Ranking';
 import YouTubeWait from '../../hub/components/YouTubeWait';
@@ -213,7 +214,7 @@ export default function Play({ loaded }: { loaded: Loaded<ContinuaSet> }) {
                   ))}
                 </div>
                 <div className="co-bar">
-                  <div style={{ width: `${listened * 100}%` }} />
+                  <div style={fill(listened)} />
                 </div>
                 <p className="co-hint">
                   {phase === 'ready'

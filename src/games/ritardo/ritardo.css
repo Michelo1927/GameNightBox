@@ -42,7 +42,8 @@
 .ri-path span:last-child.on { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #2a1c00; }
 /* The best run so far, after a restart. */
 .ri-path span.best { box-shadow: inset 0 -4px 0 var(--gold); color: var(--gold-hi); }
-@keyframes ri-step { from { transform: scale(1.5); filter: brightness(2); } }
+/* Only the size: on a spring curve a brightness goes past its end too, and the tile turned dark for a moment. */
+@keyframes ri-step { from { transform: scale(1.5); } }
 
 /* What to say, the question on screen and the host's peek. */
 .ri-play { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space); width: min(1200px, 100% - 32px); }
@@ -63,7 +64,7 @@
 
 /* Time left for this answer (only with a time limit per answer). */
 .ri-qtime { width: min(700px, 100%); height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-.ri-qtime div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); transition: width 0.1s linear; }
+.ri-qtime div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); }
 .ri-qtime.late div { background: var(--ko); box-shadow: 0 0 12px var(--ko); }
 
 /* The expected answer: blurred for the players, sharp on hover, on a tap or with R. */

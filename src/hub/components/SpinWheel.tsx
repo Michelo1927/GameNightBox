@@ -10,6 +10,21 @@ export interface Slice {
 }
 
 const SPIN_MS = 4200;
+/** How the wheel slows down: a cubic-bezier, used both by the CSS and to know where the wheel is. */
+const SLOW = [0.12, 0.8, 0.2, 1] as const;
+
+/** Fraction of the turn done after a fraction x of the time. */
+function eased(x: number) {
+  const curve = (t: number, a: number, b: number) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t * t * b + t ** 3;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 20; i++) {
+    const mid = (lo + hi) / 2;
+    if (curve(mid, SLOW[0], SLOW[2]) < x) lo = mid;
+    else hi = mid;
+  }
+  return curve(hi, SLOW[1], SLOW[3]);
+}
 
 /** Point on the wheel (radius r) at an angle measured clockwise from the top. */
 function at(deg: number, r: number) {
@@ -24,8 +39,8 @@ function at(deg: number, r: number) {
 export function useSpinWheel<T extends Slice>(slices: T[], onPicked: (s: T) => void) {
   const [rot, setRot] = useState(0);
   const [spinning, setSpinning] = useState(false);
-  const wheel = useRef<SVGGElement>(null);
-  const pointer = useRef<SVGPathElement>(null);
+  const wheel = useRef<SVGSVGElement>(null);
+  const pointer = useRef<SVGSVGElement>(null);
   const seg = 360 / Math.max(slices.length, 1);
 
   const spin = () => {
@@ -38,13 +53,15 @@ export function useSpinWheel<T extends Slice>(slices: T[], onPicked: (s: T) => v
     setSpinning(true);
 
     // A tick each time a slice edge passes under the pointer, like a real wheel.
+    // The angle comes from the animation's own clock: reading it from the page's style would lay it out at every frame.
+    let turn: Animation | undefined;
     let last = -1;
     let frame = 0;
     const follow = () => {
-      const el = wheel.current;
-      if (el) {
-        const m = new DOMMatrix(getComputedStyle(el).transform);
-        const deg = ((Math.atan2(m.b, m.a) * 180) / Math.PI + 360) % 360;
+      turn ??= wheel.current?.getAnimations()[0];
+      const time = turn?.currentTime;
+      if (typeof time === 'number') {
+        const deg = (((rot + (target - rot) * eased(Math.min(time / SPIN_MS, 1))) % 360) + 360) % 360;
         const slice = Math.floor(deg / seg);
         if (last !== -1 && slice !== last) {
           sounds.tick();
@@ -82,12 +99,14 @@ export function WheelFace({ slices, spin: { rot, spinning, wheel, pointer, seg }
   const fontSize = slices.length > 6 ? 7 : slices.length > 3 ? 8.5 : 10;
   return (
     <div className="wheel-wrap">
-      <svg viewBox="-110 -110 220 220" className="wheel">
-        <g
-          key={slices.length}
-          ref={wheel}
-          style={{ transform: `rotate(${rot}deg)`, transition: spinning ? `transform ${SPIN_MS}ms cubic-bezier(0.12, 0.8, 0.2, 1)` : 'none' }}
-        >
+      {/* The turning part is a drawing of its own, so the browser spins it as one picture instead of drawing it again. */}
+      <svg
+        key={slices.length}
+        ref={wheel}
+        viewBox="-110 -110 220 220"
+        className="wheel"
+        style={{ transform: `rotate(${rot}deg)`, transition: spinning ? `transform ${SPIN_MS}ms cubic-bezier(${SLOW.join(', ')})` : 'none' }}
+      >
           {slices.length === 1 ? (
             <circle r="100" className={slices[0].className} style={{ fill: slices[0].color }} />
           ) : (
@@ -115,9 +134,12 @@ export function WheelFace({ slices, spin: { rot, spinning, wheel, pointer, seg }
               {s.label.length > 12 ? s.label.slice(0, 11) + '…' : s.label}
             </text>
           ))}
-        </g>
+      </svg>
+      <svg viewBox="-110 -110 220 220" className="wheel" aria-hidden>
         <circle r="12" className="wheel-hub" />
-        <path ref={pointer} d="M -9 -112 L 9 -112 L 0 -94 Z" className="wheel-pointer" />
+      </svg>
+      <svg ref={pointer} viewBox="-110 -110 220 220" className="wheel wheel-front" aria-hidden>
+        <path d="M -9 -112 L 9 -112 L 0 -94 Z" className="wheel-pointer" />
       </svg>
     </div>
   );

@@ -211,7 +211,8 @@ kbd {
 .player { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 99px; background: rgba(0, 0, 0, 0.35); width: min(560px, 90vw); }
 .player .play { width: 64px; height: 64px; flex: none; border-radius: 50%; border: 0; background: var(--gold); color: #000; font-size: 1.5rem; }
 .player .bar { flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
-.player .bar div { height: 100%; background: var(--gold); transition: width 0.2s linear; }
+/* Bars move with a transform (hub/components/Bar.tsx). */
+.player .bar div { height: 100%; background: var(--gold); transition: transform 0.2s linear; }
 .yt-wait { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .yt-wait p { margin: 0; }
 .yt-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
@@ -245,23 +246,29 @@ button.team-points:hover { background: rgba(255, 255, 255, 0.08); }
 .team-points-input { display: block; width: 100%; box-sizing: border-box; text-align: center; color: inherit; background: rgba(255, 255, 255, 0.12); border: 1px solid var(--team, var(--line)); border-radius: 6px; padding: 0; }
 
 /* ---------- Animated scores ---------- */
-.anim-num { display: inline-block; padding: 0 10px; border-radius: 8px; }
-.flash-up { animation: flash-up 0.9s ease-out; }
-.flash-down { animation: flash-down 0.9s ease-out; }
+.anim-num { display: inline-block; position: relative; isolation: isolate; padding: 0 10px; border-radius: 8px; }
+/* The colour behind the number is a layer that only fades; the number is dark for as long as the colour is strong
+   (also a negative score, which is red and would not show on red). */
+.anim-num:is(.flash-up, .flash-down)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ok);
+  opacity: 0; animation: flash-back 0.9s ease-out;
+}
+.anim-num.flash-down::before { background: var(--ko); }
+.flash-up { animation: flash-up 0.9s ease-out, flash-ink-up 0.45s step-end; }
+.flash-down { animation: flash-down 0.9s ease-out, flash-ink-down 0.45s step-end; }
+@keyframes flash-back { from { opacity: 1; } }
+@keyframes flash-ink-up { from { color: #002b12; text-shadow: none; } }
+@keyframes flash-ink-down { from { color: #2b0008; text-shadow: none; } }
 /* Up: the number jumps and lands. Down: it drops and shakes its head. The color fades out slower than the movement. */
 @keyframes flash-up {
-  0% { background: var(--ok); color: #002b12; transform: scale(1); }
   18% { transform: scale(1.32); }
-  45% { transform: scale(0.97); color: #002b12; }
+  45% { transform: scale(0.97); }
   65% { transform: scale(1.03); }
-  100% { background: transparent; transform: none; }
 }
 @keyframes flash-down {
-  0% { background: var(--ko); transform: none; }
   15% { transform: scale(0.84) rotate(-5deg); }
   35% { transform: scale(0.9) rotate(4deg); }
   55% { transform: scale(0.96) rotate(-2deg); }
-  100% { background: transparent; transform: none; }
 }
 
 /* ---------- Header extras ---------- */
@@ -282,7 +289,7 @@ button.team-points:hover { background: rgba(255, 255, 255, 0.08); }
 
 /* ---------- Timer ---------- */
 .timer { position: relative; min-width: 120px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.35); overflow: hidden; font-weight: 800; padding: 0 12px; }
-.timer-bar { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--gold) 45%, transparent); transition: width 1s linear; }
+.timer-bar { position: absolute; inset: 0; background: color-mix(in srgb, var(--gold) 45%, transparent); }
 .timer-text { position: relative; }
 .timer.hurry .timer-bar { background: color-mix(in srgb, var(--ko) 70%, transparent); }
 .timer.hurry { animation: pulse 1s ease-in-out infinite; }
@@ -324,23 +331,8 @@ button.team-points:hover { background: rgba(255, 255, 255, 0.08); }
 .winner { margin-bottom: 18px; }
 .winner-label { font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
 .winner-name { font-family: 'Anton', sans-serif; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.1; text-shadow: 3px 3px 0 #000; animation: wobble 0.9s ease-out; }
-.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-/* Each piece falls along a lazy S (it drifts one way, then the other) while it tumbles, showing its thin edge
-   as it turns: --t is how long the fall takes, --d when it starts (Ranking.tsx). */
-.confetti i {
-  position: absolute; top: -20px; border-radius: 2px;
-  animation: confetti-fall var(--t, 4s) linear var(--d, 0s) infinite backwards, confetti-tumble calc(var(--t, 4s) / 3.5) linear var(--d, 0s) infinite;
-}
-@keyframes confetti-fall {
-  from { translate: 0 -4vh; }
-  35% { translate: calc(var(--drift) * -0.7) 36vh; }
-  70% { translate: calc(var(--drift) * 0.6) 76vh; }
-  to { translate: var(--drift) 112vh; }
-}
-@keyframes confetti-tumble {
-  from { transform: rotate(0deg) rotateX(0deg); }
-  to { transform: rotate(var(--spin, 360deg)) rotateX(720deg); }
-}
+/* The rain is drawn on a canvas as large as the screen (hub/components/Confetti.tsx). */
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ---------- Setup ---------- */
 .team-order { display: flex; flex-direction: column; gap: 2px; }
@@ -522,8 +514,12 @@ button.team-points:hover { background: rgba(255, 255, 255, 0.08); }
 .wheel-overlay { background: radial-gradient(circle at 50% 40%, #16207a 0%, var(--bg) 70%); overflow-y: auto; align-items: safe center; animation: pop 0.3s ease-out; }
 .wheel-box { display: flex; flex-direction: column; align-items: center; gap: min(12px, 1.6vh); text-align: center; width: min(560px, 100%); }
 .wheel-title { margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(2rem, min(7vw, 9vh), 3.5rem); color: var(--gold); text-shadow: 3px 4px 0 #000; }
-.wheel-wrap { width: min(440px, 86vw, 52vh); aspect-ratio: 1; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6)); }
-.wheel { width: 100%; height: 100%; overflow: visible; }
+.wheel-wrap { width: min(440px, 86vw, 52vh); aspect-ratio: 1; position: relative; }
+/* The shadow of the wheel (radius 100 out of 110): still, behind the part that turns. */
+.wheel-wrap::before { content: ''; position: absolute; inset: calc(100% / 22); border-radius: 50%; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+.wheel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* The pointer swings around its top edge (y -112 of a drawing that goes from -110 to 110). */
+.wheel-front { pointer-events: none; transform-origin: 50% -0.9%; }
 .wheel-label { fill: #000; font-weight: 800; font-family: var(--font-body); transition: fill 0.2s; }
 .wheel-label.on { fill: #fff; paint-order: stroke; stroke: #000; stroke-width: 2px; }
 .wheel-hub { fill: var(--gold); stroke: #000; stroke-width: 2; }
@@ -532,7 +528,6 @@ button.team-points:hover { background: rgba(255, 255, 255, 0.08); }
 .wheel-order { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; counter-reset: pos; }
 .wheel-order li { counter-increment: pos; padding: 6px 14px; border-radius: 999px; background: var(--team); color: #000; font-weight: 800; animation: pop-in 0.5s var(--ease-spring) backwards; }
 /* The pointer flicks every time a slice edge passes under it (OrderWheel.tsx). */
-.wheel-pointer { transform-box: fill-box; transform-origin: 50% 0; }
 .wheel-order li::before { content: counter(pos) 'ª · '; }
 .wheel-order.big { flex-direction: column; align-items: center; gap: 10px; margin: 8px 0; }
 .wheel-order.big li { font-size: clamp(1.2rem, min(3.4vw, 4.5vh), 1.8rem); padding: 8px 26px; min-width: 60%; }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { TimeBar } from './Bar';
 import { overlayOpen } from '../overlay';
 import { sounds } from '../sounds';
 import { tr } from '../i18n';
@@ -20,12 +21,15 @@ export default function Timer({ seconds, hotkey = true }: Props) {
   const fallback = seconds > 0 ? seconds : 30;
   const [duration, setDuration] = useState(fallback);
   const [left, setLeft] = useState<number | null>(null);
+  /** When it was last started: the bar runs from here. */
+  const [since, setSince] = useState(0);
   const [menu, setMenu] = useState(false);
   const running = left !== null && left > 0;
 
   const start = (s = duration) => {
     setDuration(s);
     setLeft(s);
+    setSince(Date.now());
     setMenu(false);
   };
   const startRef = useRef(start);
@@ -83,7 +87,7 @@ export default function Timer({ seconds, hotkey = true }: Props) {
       ) : (
         <span className="timer-idle">
           <button className={`timer ${left === 0 ? 'over' : left <= 5 ? 'hurry' : ''}`} onClick={() => start()} title={tr('Ricomincia (T)', 'Restart (T)')}>
-            <span className="timer-bar" style={{ width: `${(left / duration) * 100}%` }} />
+            <TimeBar className="timer-bar" ms={duration * 1000} since={since} empties />
             <span className="timer-text">{left === 0 ? tr('⏰ Tempo!', '⏰ Time!') : `⏱ ${left}`}</span>
           </button>
           <button className="btn ghost timer-more" onClick={() => setLeft(null)} aria-label={tr('Ferma il timer', 'Stop the timer')} title={tr('Ferma', 'Stop')}>

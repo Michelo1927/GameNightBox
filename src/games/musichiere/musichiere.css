@@ -70,7 +70,7 @@
   font-family: var(--font-display); font-size: clamp(1.2rem, 3.4vh, 2.2rem); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 .mu-bar { width: 100%; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-.mu-bar div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); box-shadow: 0 0 12px var(--accent); transition: width 0.2s linear; }
+.mu-bar div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: transform 0.2s linear; }
 
 .mu-reveal { animation: buzz-in 0.55s var(--ease-spring) backwards; display: flex; flex-direction: column; align-items: center; }
 .mu-artist { animation: rise-in 0.4s var(--ease-out) 0.25s backwards; }
@@ -117,8 +117,11 @@
 .mu-list .mu-slot.wrong { color: var(--ko); }
 .mu-list .mu-slot.pass { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #5a3a00; text-transform: uppercase; font-size: clamp(0.7rem, 1.6vh, 0.95rem); }
 .mu-list .mu-slot.skip { background: rgba(255, 255, 255, 0.06); box-shadow: none; }
-.mu-list .mu-slot.cur { background: var(--bg-2); color: var(--gold-hi); box-shadow: 0 0 0 2px var(--gold), 0 0 16px rgba(255, 201, 40, 0.6); animation: mu-cur 1.4s ease-in-out infinite; }
-@keyframes mu-cur { 50% { box-shadow: 0 0 0 2px var(--gold), 0 0 26px rgba(255, 201, 40, 0.95); } }
+.mu-list .mu-slot.cur { background: var(--bg-2); color: var(--gold-hi); box-shadow: 0 0 0 2px var(--gold), 0 0 16px rgba(255, 201, 40, 0.6); position: relative; }
+.mu-list .mu-slot.cur::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 26px rgba(255, 201, 40, 0.95); animation: glow 0.7s ease-in-out infinite alternate; will-change: opacity;
+}
 .mu-verdict {
   padding: 4px 20px; border-radius: 12px; font-family: var(--font-display); letter-spacing: 1px; font-size: clamp(1.4rem, 3.4vh, 2.2rem);
   animation: pop-in 0.45s var(--ease-spring) backwards;

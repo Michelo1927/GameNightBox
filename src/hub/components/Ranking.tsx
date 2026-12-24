@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { useOverlay } from '../overlay';
 import { sounds } from '../sounds';
 import type { Team } from '../teams';
 import { ordinal, tr } from '../i18n';
+import Confetti from './Confetti';
 import { TournamentFinish } from './TournamentParts';
 
 interface Props {
@@ -72,41 +73,6 @@ export default function Ranking({ teams, onClose, celebrate }: Props) {
           <button className="btn primary" onClick={onClose}>{tr('Chiudi', 'Close')}</button>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Confetti({ colors }: { colors: string[] }) {
-  const pieces = useMemo(() => {
-    const palette = [...colors, '#ffcc00', '#ffffff'];
-    return Array.from({ length: 140 }, (_, i) => ({
-      left: Math.random() * 100,
-      // The first third is already falling when the screen opens, so the rain doesn't start from an empty sky.
-      delay: i % 3 === 0 ? -Math.random() * 3 : Math.random() * 2.5,
-      duration: 3 + Math.random() * 2.5,
-      color: palette[i % palette.length],
-      size: 6 + Math.random() * 8,
-      drift: (Math.random() - 0.5) * 24,
-      spin: (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 540),
-    }));
-  }, [colors]);
-  return (
-    <div className="confetti" aria-hidden>
-      {pieces.map((p, i) => (
-        <i
-          key={i}
-          style={{
-            left: `${p.left}%`,
-            width: p.size,
-            height: p.size * 0.45,
-            background: p.color,
-            ['--d' as string]: `${p.delay}s`,
-            ['--t' as string]: `${p.duration}s`,
-            ['--drift' as string]: `${p.drift}vw`,
-            ['--spin' as string]: `${p.spin}deg`,
-          }}
-        />
-      ))}
     </div>
   );
 }

@@ -63,7 +63,7 @@
 /* Revealed: the right order, green where the team had it right, red where not. */
 /* The cards to place are gone by now: the revealed ones grow to fit text, value and where the team had them. */
 .if-slot.shown { height: auto; min-height: clamp(86px, 15vh, 150px); padding-bottom: 10px; }
-.if-slot.shown { cursor: default; animation: if-flip 0.6s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 180ms); perspective: 600px; }
+.if-slot.shown { cursor: default; animation: if-flip 0.6s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 180ms); }
 .if-slot.shown.ok { background: linear-gradient(180deg, #ffffff, #c9ffe2); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 0 0 3px var(--ok), 0 0 26px rgba(46, 230, 138, 0.5); }
 .if-slot.shown.ko { background: linear-gradient(180deg, #ffffff, #ffd9dd); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 0 0 3px var(--ko), 0 0 22px rgba(255, 77, 94, 0.4); }
 .if-value {
@@ -71,7 +71,13 @@
 }
 .if-slot.ko .if-value { color: #8f1424; }
 .if-slot small { font-weight: 800; font-size: clamp(0.7rem, 1.5vh, 0.9rem); color: #8f1424; }
-@keyframes if-flip { from { transform: rotateY(-90deg); filter: brightness(2); opacity: 0; } 60% { transform: rotateY(10deg); opacity: 1; } }
+/* The perspective is in the transform: as a property of the card itself it hid the text until the end, and gave no depth. */
+@keyframes if-flip {
+  from { transform: perspective(600px) rotateY(-90deg); opacity: 0; }
+  15% { opacity: 1; }
+  60% { transform: perspective(600px) rotateY(12deg); }
+  to { transform: perspective(600px) rotateY(0deg); }
+}
 
 .if-guide {
   display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: min(900px, 100%); text-align: center;

@@ -115,9 +115,12 @@ body:has(.overlay, .zoom, .ask-backdrop, .app-intro) .lang-switch { display: non
   position: fixed; border-radius: 14px; pointer-events: none;
   box-shadow: 0 0 0 200vmax rgba(5, 3, 25, 0.72), 0 0 0 3px var(--gold), 0 0 34px 8px rgba(255, 201, 40, 0.45);
   transition: top 0.35s var(--ease-out), left 0.35s var(--ease-out), width 0.35s var(--ease-out), height 0.35s var(--ease-out);
-  animation: tour-ring 1.6s ease-in-out infinite alternate;
 }
-@keyframes tour-ring { to { box-shadow: 0 0 0 200vmax rgba(5, 3, 25, 0.72), 0 0 0 4px var(--gold-hi), 0 0 48px 12px rgba(255, 201, 40, 0.6); } }
+/* The ring breathes on a layer of its own: the shadow above covers the whole screen and must not be redrawn. */
+.tour-spot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; will-change: opacity;
+  box-shadow: 0 0 0 4px var(--gold-hi), 0 0 48px 12px rgba(255, 201, 40, 0.4); animation: glow 1.6s ease-in-out infinite alternate;
+}
 .tour-card {
   position: fixed; left: 50%; translate: -50% 0; width: min(460px, calc(100% - 32px)); box-sizing: border-box;
   max-height: calc(100% - 32px); overflow-y: auto;
@@ -144,7 +147,8 @@ body:has(.overlay, .zoom, .ask-backdrop, .app-intro) .lang-switch { display: non
 .tour-buttons { display: flex; gap: 8px; align-items: center; }
 .tour-buttons .tour-skip { margin-right: auto; }
 @media (prefers-reduced-motion: reduce) {
-  .tour-spot { transition: none; animation: none; }
+  .tour-spot { transition: none; }
+  .tour-spot::after { animation: none; }
   .tour-card { animation: none; }
 }
 /* Phone: the sign on the home page fills the width, so it starts below the "?" button. */
