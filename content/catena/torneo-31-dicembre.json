@@ -1,0 +1,164 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Sei catene di parole e tre finali con 5 indizi, di livello medio-difficile.",
+  "catene": [
+    {
+      "words": [
+        "CANALE",
+        "MANICA",
+        "ASSO",
+        "BASTONI",
+        "RUOTE",
+        "QUATTRO",
+        "VENTI",
+        "ROSA"
+      ],
+      "links": [
+        "canale della Manica",
+        "asso nella manica",
+        "asso di bastoni",
+        "mettere i bastoni tra le ruote",
+        "quattro ruote",
+        "gridare ai quattro venti",
+        "rosa dei venti"
+      ]
+    },
+    {
+      "words": [
+        "SENSO",
+        "ORARIO",
+        "DISCO",
+        "INCANTATO",
+        "CASTELLO",
+        "LETTO",
+        "FIUME",
+        "PAROLE"
+      ],
+      "links": [
+        "in senso orario",
+        "disco orario",
+        "sembrare un disco incantato",
+        "castello incantato",
+        "letto a castello",
+        "letto del fiume",
+        "un fiume di parole"
+      ]
+    },
+    {
+      "words": [
+        "BATTUTA",
+        "SPIRITO",
+        "SQUADRA",
+        "RIGA",
+        "MEZZO",
+        "VIA",
+        "FUGA",
+        "TOCCATA"
+      ],
+      "links": [
+        "battuta di spirito",
+        "spirito di squadra",
+        "riga e squadra",
+        "la riga in mezzo (nei capelli)",
+        "via di mezzo",
+        "via di fuga",
+        "toccata e fuga"
+      ]
+    },
+    {
+      "words": [
+        "PALLA",
+        "PIEDE",
+        "GUERRA",
+        "NERVI",
+        "SALDI",
+        "STAGIONE",
+        "MEZZA",
+        "LUNA"
+      ],
+      "links": [
+        "palla al piede",
+        "sul piede di guerra",
+        "guerra di nervi",
+        "nervi saldi",
+        "saldi di fine stagione",
+        "mezza stagione",
+        "mezzaluna"
+      ]
+    },
+    {
+      "words": [
+        "ZUPPA",
+        "INGLESE",
+        "CHIAVE",
+        "VOLTA",
+        "CELESTE",
+        "CORPO",
+        "BALLO",
+        "DEBUTTANTI"
+      ],
+      "links": [
+        "zuppa inglese",
+        "chiave inglese",
+        "chiave di volta",
+        "volta celeste",
+        "corpo celeste",
+        "corpo di ballo",
+        "ballo delle debuttanti"
+      ]
+    },
+    {
+      "words": [
+        "BOCCA",
+        "LEONE",
+        "DENTE",
+        "GIUDIZIO",
+        "GIORNO",
+        "ORDINE",
+        "PUBBLICO",
+        "MINISTERO"
+      ],
+      "links": [
+        "bocca di leone",
+        "dente di leone",
+        "dente del giudizio",
+        "giorno del giudizio",
+        "ordine del giorno",
+        "ordine pubblico",
+        "pubblico ministero"
+      ]
+    }
+  ],
+  "finali": [
+    {
+      "answer": "PIANO",
+      "clues": [
+        "LONTANO",
+        "PRIMO",
+        "ASCENSORE",
+        "REGOLATORE",
+        "TASTI"
+      ]
+    },
+    {
+      "answer": "CHIODO",
+      "clues": [
+        "PELLE",
+        "MURO",
+        "GAROFANO",
+        "FISSO",
+        "MARTELLO"
+      ]
+    },
+    {
+      "answer": "PONTE",
+      "clues": [
+        "DENTISTA",
+        "VACANZA",
+        "COMANDO",
+        "STRETTO",
+        "LEVATOIO"
+      ]
+    }
+  ]
+}

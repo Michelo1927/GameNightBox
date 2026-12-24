@@ -1,0 +1,81 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Tre ruote di cultura generale, di livello medio-difficile: arte, storia, miti, scienza, cinema, sport e cucina.",
+  "ruote": [
+    {
+      "items": [
+        { "letter": "A", "type": "inizia", "question": "La principessa di Creta che diede a Teseo il filo per uscire dal labirinto", "answer": "Arianna" },
+        { "letter": "B", "type": "inizia", "question": "Lo scultore di \"Apollo e Dafne\", autore anche del colonnato di piazza San Pietro", "answer": "Bernini" },
+        { "letter": "C", "type": "inizia", "question": "La città del Marocco che dà il titolo al film con Humphrey Bogart e Ingrid Bergman", "answer": "Casablanca" },
+        { "letter": "D", "type": "inizia", "question": "Il naturalista inglese che fece il giro del mondo a bordo del Beagle", "answer": "Darwin" },
+        { "letter": "E", "type": "inizia", "question": "Il paese africano che ha come capitale Asmara", "answer": "Eritrea" },
+        { "letter": "F", "type": "inizia", "question": "Il poeta dei \"Sepolcri\" e di \"A Zacinto\"", "answer": "Foscolo" },
+        { "letter": "G", "type": "inizia", "question": "Il cosmonauta sovietico che nel 1961 fu il primo uomo nello spazio", "answer": "Gagarin" },
+        { "letter": "H", "type": "inizia", "question": "Il chitarrista che a Woodstock suonò l'inno americano in versione distorta", "answer": "Hendrix" },
+        { "letter": "I", "type": "inizia", "question": "Il medico dell'antica Grecia che dà il nome al giuramento dei dottori", "answer": "Ippocrate" },
+        { "letter": "L", "type": "inizia", "question": "Il monaco tedesco delle 95 tesi, che diede inizio alla Riforma protestante", "answer": "Lutero" },
+        { "letter": "M", "type": "inizia", "question": "Il pittore livornese famoso per i ritratti di donne dal collo lunghissimo", "answer": "Modigliani" },
+        { "letter": "N", "type": "inizia", "question": "Il chimico svedese che inventò la dinamite", "answer": "Nobel" },
+        { "letter": "O", "type": "inizia", "question": "Lo scrittore inglese di \"1984\" e \"La fattoria degli animali\"", "answer": "Orwell" },
+        { "letter": "P", "type": "inizia", "question": "Il titano che rubò il fuoco agli dei per donarlo agli uomini", "answer": "Prometeo" },
+        { "letter": "Q", "type": "inizia", "question": "Il numero minimo di votanti perché un referendum abrogativo sia valido", "answer": "Quorum" },
+        { "letter": "R", "type": "inizia", "question": "L'isola greca del Colosso, una delle sette meraviglie del mondo antico", "answer": "Rodi" },
+        { "letter": "S", "type": "inizia", "question": "Il liutaio di Cremona i cui violini oggi valgono milioni di euro", "answer": "Stradivari", "accept": ["Stradivarius"] },
+        { "letter": "T", "type": "inizia", "question": "Il pugile che nel 1997 staccò con un morso un pezzo d'orecchio a Holyfield", "answer": "Tyson" },
+        { "letter": "U", "type": "inizia", "question": "Il quinto gusto, oltre a dolce, salato, acido e amaro", "answer": "Umami" },
+        { "letter": "V", "type": "inizia", "question": "Il navigatore fiorentino da cui prende il nome l'America", "answer": "Vespucci" },
+        { "letter": "Z", "type": "inizia", "question": "L'isola della Tanzania dove nacque Freddie Mercury", "answer": "Zanzibar" }
+      ]
+    },
+    {
+      "items": [
+        { "letter": "A", "type": "inizia", "question": "Il dio egizio con la testa di sciacallo", "answer": "Anubi" },
+        { "letter": "B", "type": "inizia", "question": "L'autore delle cento novelle raccontate da dieci giovani in fuga dalla peste", "answer": "Boccaccio" },
+        { "letter": "C", "type": "inizia", "question": "Lo scrittore spagnolo del \"Don Chisciotte\"", "answer": "Cervantes" },
+        { "letter": "D", "type": "inizia", "question": "La città greca dove la Pizia dava gli oracoli di Apollo", "answer": "Delfi" },
+        { "letter": "E", "type": "inizia", "question": "Il personaggio del mito che risolse l'enigma della Sfinge", "answer": "Edipo" },
+        { "letter": "F", "type": "inizia", "question": "Il regista di \"8½\" e \"Amarcord\"", "answer": "Fellini" },
+        { "letter": "G", "type": "inizia", "question": "Il pittore spagnolo della \"Maja desnuda\" e di \"Saturno che divora i suoi figli\"", "answer": "Goya" },
+        { "letter": "H", "type": "inizia", "question": "Il paese caraibico che divide la sua isola con la Repubblica Dominicana", "answer": "Haiti" },
+        { "letter": "I", "type": "inizia", "question": "L'elemento chimico che si aggiunge al sale da cucina per evitarne la carenza", "answer": "Iodio" },
+        { "letter": "L", "type": "inizia", "question": "Il presidente americano che abolì la schiavitù e fu ucciso a teatro", "answer": "Lincoln" },
+        { "letter": "M", "type": "inizia", "question": "L'unico metallo liquido a temperatura ambiente", "answer": "Mercurio" },
+        { "letter": "N", "type": "inizia", "question": "L'opera di Verdi con il coro \"Va, pensiero\"", "answer": "Nabucco" },
+        { "letter": "O", "type": "inizia", "question": "La figura retorica che accosta due parole di senso opposto, come \"ghiaccio bollente\"", "answer": "Ossimoro" },
+        { "letter": "P", "type": "inizia", "question": "Il tempio di Roma con una grande apertura circolare al centro della cupola", "answer": "Pantheon" },
+        { "letter": "Q", "type": "inizia", "question": "La capitale dell'Ecuador", "answer": "Quito" },
+        { "letter": "R", "type": "inizia", "question": "Il capo giacobino del Terrore, finito anche lui sulla ghigliottina", "answer": "Robespierre" },
+        { "letter": "S", "type": "inizia", "question": "Il gladiatore che guidò la grande rivolta degli schiavi contro Roma", "answer": "Spartaco" },
+        { "letter": "T", "type": "inizia", "question": "L'allenatore del Bayern Monaco famoso per lo sfogo in tedesco contro Strunz", "answer": "Trapattoni" },
+        { "letter": "U", "type": "inizia", "question": "L'isola immaginaria di Tommaso Moro, diventata sinonimo di sogno irrealizzabile", "answer": "Utopia" },
+        { "letter": "V", "type": "inizia", "question": "Lo scienziato di Como che inventò la pila", "answer": "Volta" },
+        { "letter": "Z", "type": "inizia", "question": "La crema di tuorli, zucchero e marsala montata a bagnomaria", "answer": "Zabaione", "accept": ["Zabaglione"] }
+      ]
+    },
+    {
+      "items": [
+        { "letter": "A", "type": "inizia", "question": "Il poeta dell'\"Orlando furioso\"", "answer": "Ariosto" },
+        { "letter": "B", "type": "inizia", "question": "La capitale sudamericana a 2.600 metri di quota, nel paese di García Márquez e Shakira", "answer": "Bogotà" },
+        { "letter": "C", "type": "inizia", "question": "Il cane a tre teste che fa la guardia all'ingresso degli Inferi", "answer": "Cerbero" },
+        { "letter": "D", "type": "inizia", "question": "Lo scultore del \"David\" in bronzo, che dà il nome a una delle Tartarughe Ninja", "answer": "Donatello" },
+        { "letter": "E", "type": "inizia", "question": "Il gas nobile che prende il nome dal Sole", "answer": "Elio" },
+        { "letter": "F", "type": "inizia", "question": "Il matematico pisano della successione 1, 1, 2, 3, 5, 8, 13…", "answer": "Fibonacci" },
+        { "letter": "G", "type": "inizia", "question": "La sorgente che lancia a intervalli getti d'acqua bollente, tipica dell'Islanda", "answer": "Geyser", "accept": ["Geiser"] },
+        { "letter": "H", "type": "inizia", "question": "Il regista di \"Psyco\" e \"La finestra sul cortile\"", "answer": "Hitchcock" },
+        { "letter": "I", "type": "inizia", "question": "La figura retorica dell'esagerazione, come in \"te l'ho detto un milione di volte\"", "answer": "Iperbole" },
+        { "letter": "L", "type": "inizia", "question": "Il paese del Medio Oriente che ha un cedro sulla bandiera", "answer": "Libano" },
+        { "letter": "M", "type": "inizia", "question": "Il portoghese che guidò la prima spedizione attorno al mondo, ma morì prima di concluderla", "answer": "Magellano" },
+        { "letter": "N", "type": "inizia", "question": "La città tedesca dove furono processati i gerarchi nazisti dopo la guerra", "answer": "Norimberga" },
+        { "letter": "O", "type": "inizia", "question": "Il Moro di Venezia che, accecato dalla gelosia, uccide Desdemona", "answer": "Otello" },
+        { "letter": "P", "type": "inizia", "question": "Il compositore di \"Tosca\" e \"Turandot\"", "answer": "Puccini" },
+        { "letter": "Q", "type": "inizia", "question": "Il carro da corsa degli antichi Romani tirato da quattro cavalli", "answer": "Quadriga" },
+        { "letter": "R", "type": "inizia", "question": "La città egiziana che dà il nome alla stele con cui furono decifrati i geroglifici", "answer": "Rosetta" },
+        { "letter": "S", "type": "inizia", "question": "Il re condannato a spingere in eterno un masso su per una montagna", "answer": "Sisifo" },
+        { "letter": "T", "type": "inizia", "question": "La ghiandola a forma di farfalla alla base del collo", "answer": "Tiroide" },
+        { "letter": "U", "type": "inizia", "question": "Il paese che nel 1930 ospitò e vinse il primo Mondiale di calcio", "answer": "Uruguay" },
+        { "letter": "V", "type": "inizia", "question": "Il pittore olandese della \"Ragazza con l'orecchino di perla\"", "answer": "Vermeer" },
+        { "letter": "Z", "type": "inizia", "question": "La spezia che si ricava dagli stimmi di un fiore viola, il croco", "answer": "Zafferano" }
+      ]
+    }
+  ]
+}

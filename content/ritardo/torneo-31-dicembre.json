@@ -1,0 +1,326 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Ottanta domande di cultura generale: rispondete sempre a quella prima!",
+  "domande": [
+    {
+      "question": "Che lingua si parla in Austria?",
+      "answer": "Tedesco"
+    },
+    {
+      "question": "Quale città è chiamata «la Grande Mela»?",
+      "answer": "New York"
+    },
+    {
+      "question": "Chi dipinse «L'urlo»?",
+      "answer": "Munch"
+    },
+    {
+      "question": "Quanti anni dura un lustro?",
+      "answer": "5"
+    },
+    {
+      "question": "Quale albero produce le ghiande?",
+      "answer": "Quercia"
+    },
+    {
+      "question": "Qual è la regione più piccola d'Italia?",
+      "answer": "Valle d'Aosta"
+    },
+    {
+      "question": "Chi interpreta Jack Sparrow al cinema?",
+      "answer": "Johnny Depp"
+    },
+    {
+      "question": "In che città si corre il Palio in Piazza del Campo?",
+      "answer": "Siena"
+    },
+    {
+      "question": "Che animale è Shere Khan nel «Libro della giungla»?",
+      "answer": "Tigre"
+    },
+    {
+      "question": "Quanti gradi ha un angolo retto?",
+      "answer": "90"
+    },
+    {
+      "question": "Qual è l'ingrediente principale del guacamole?",
+      "answer": "Avocado"
+    },
+    {
+      "question": "Quante braccia ha un polpo?",
+      "answer": "8"
+    },
+    {
+      "question": "Quale strumento indica il nord?",
+      "answer": "Bussola"
+    },
+    {
+      "question": "Chi dipinse «Guernica»?",
+      "answer": "Picasso"
+    },
+    {
+      "question": "Qual è l'ottavo mese dell'anno?",
+      "answer": "Agosto"
+    },
+    {
+      "question": "Quanti sono gli Stati degli USA?",
+      "answer": "50"
+    },
+    {
+      "question": "Qual è l'osso più lungo del corpo umano?",
+      "answer": "Femore"
+    },
+    {
+      "question": "Quanto fa il 20% di 500?",
+      "answer": "100"
+    },
+    {
+      "question": "Qual è lo Stato più esteso del mondo?",
+      "answer": "Russia"
+    },
+    {
+      "question": "A quanti anni si diventa maggiorenni in Italia?",
+      "answer": "18"
+    },
+    {
+      "question": "Quale animale è il simbolo del WWF?",
+      "answer": "Panda"
+    },
+    {
+      "question": "Chi portò al successo «Azzurro» nel 1968?",
+      "answer": "Celentano"
+    },
+    {
+      "question": "Qual è la capitale della Danimarca?",
+      "answer": "Copenaghen"
+    },
+    {
+      "question": "Da quale cereale si ricava il sakè?",
+      "answer": "Riso"
+    },
+    {
+      "question": "Chi tradì Gesù per trenta denari?",
+      "answer": "Giuda"
+    },
+    {
+      "question": "Quale Stato ha una foglia d'acero sulla bandiera?",
+      "answer": "Canada"
+    },
+    {
+      "question": "Quale pirata è il nemico di Peter Pan?",
+      "answer": "Capitan Uncino"
+    },
+    {
+      "question": "In quale sport si fa la mischia?",
+      "answer": "Rugby"
+    },
+    {
+      "question": "In quale isola nacque Napoleone?",
+      "answer": "Corsica"
+    },
+    {
+      "question": "Quanti sono i peccati capitali?",
+      "answer": "7"
+    },
+    {
+      "question": "Qual è la capitale dell'Argentina?",
+      "answer": "Buenos Aires"
+    },
+    {
+      "question": "Quale animale allattò Romolo e Remo?",
+      "answer": "Lupa"
+    },
+    {
+      "question": "In che anno cadde il Muro di Berlino?",
+      "answer": "1989"
+    },
+    {
+      "question": "Come si chiama il fidanzato di Barbie?",
+      "answer": "Ken"
+    },
+    {
+      "question": "Quale fiume attraversa Firenze?",
+      "answer": "Arno"
+    },
+    {
+      "question": "Come si chiama il cane di Charlie Brown?",
+      "answer": "Snoopy"
+    },
+    {
+      "question": "In che città si trova l'acquario più grande d'Italia?",
+      "answer": "Genova"
+    },
+    {
+      "question": "Quante lettere ha l'alfabeto italiano?",
+      "answer": "21"
+    },
+    {
+      "question": "Quale stretto separa la Sicilia dalla Calabria?",
+      "answer": "Messina"
+    },
+    {
+      "question": "Quanti minuti durano due ore e mezza?",
+      "answer": "150"
+    },
+    {
+      "question": "Di che materiale era il cavallo di Troia?",
+      "answer": "Legno"
+    },
+    {
+      "question": "Chi costruì l'arca, nella Bibbia?",
+      "answer": "Noè"
+    },
+    {
+      "question": "In che anno fu fatta l'Unità d'Italia?",
+      "answer": "1861"
+    },
+    {
+      "question": "Qual è l'unico mammifero che vola davvero?",
+      "answer": "Pipistrello"
+    },
+    {
+      "question": "Qual è la moneta del Giappone?",
+      "answer": "Yen"
+    },
+    {
+      "question": "Qual è il fiume sacro dell'India?",
+      "answer": "Gange"
+    },
+    {
+      "question": "Quali organi producono l'urina?",
+      "answer": "Reni"
+    },
+    {
+      "question": "Quale roditore costruisce dighe?",
+      "answer": "Castoro"
+    },
+    {
+      "question": "Che colore si ottiene mescolando rosso e blu?",
+      "answer": "Viola"
+    },
+    {
+      "question": "Quali monti separano la Francia dalla Spagna?",
+      "answer": "Pirenei"
+    },
+    {
+      "question": "Quale pianeta è famoso per i suoi anelli?",
+      "answer": "Saturno"
+    },
+    {
+      "question": "Chi è il regista di «E.T.»?",
+      "answer": "Spielberg"
+    },
+    {
+      "question": "Quante carte ha un mazzo francese, senza jolly?",
+      "answer": "52"
+    },
+    {
+      "question": "Chi scrisse la poesia «L'infinito»?",
+      "answer": "Leopardi"
+    },
+    {
+      "question": "Quanti giocatori ha in campo una squadra di pallavolo?",
+      "answer": "6"
+    },
+    {
+      "question": "Chi fu ucciso dal fratello Caino?",
+      "answer": "Abele"
+    },
+    {
+      "question": "Di che metallo è fatta la Torre Eiffel?",
+      "answer": "Ferro"
+    },
+    {
+      "question": "In che anno l'uomo sbarcò sulla Luna?",
+      "answer": "1969"
+    },
+    {
+      "question": "In che città si trova la statua del Cristo Redentore?",
+      "answer": "Rio de Janeiro"
+    },
+    {
+      "question": "Quale insetto trasmette la malaria?",
+      "answer": "Zanzara"
+    },
+    {
+      "question": "Chi ha scritto «Il nome della rosa»?",
+      "answer": "Umberto Eco"
+    },
+    {
+      "question": "Con che cosa l'arbitro ferma il gioco?",
+      "answer": "Fischietto"
+    },
+    {
+      "question": "Quale scienziata scoprì il radio?",
+      "answer": "Marie Curie"
+    },
+    {
+      "question": "Che cosa misura il barometro?",
+      "answer": "Pressione"
+    },
+    {
+      "question": "Chi ha scritto «Se questo è un uomo»?",
+      "answer": "Primo Levi"
+    },
+    {
+      "question": "Quanto fa 12 per 12?",
+      "answer": "144"
+    },
+    {
+      "question": "Quale detective vive in Baker Street?",
+      "answer": "Sherlock Holmes"
+    },
+    {
+      "question": "Qual è la capitale della Polonia?",
+      "answer": "Varsavia"
+    },
+    {
+      "question": "Quale gas rende frizzante l'acqua?",
+      "answer": "Anidride carbonica"
+    },
+    {
+      "question": "Quale supereroe è in realtà Bruce Wayne?",
+      "answer": "Batman"
+    },
+    {
+      "question": "Come si chiama la spada di re Artù?",
+      "answer": "Excalibur"
+    },
+    {
+      "question": "Quale filosofo morì bevendo la cicuta?",
+      "answer": "Socrate"
+    },
+    {
+      "question": "Quale fiume attraversa Verona?",
+      "answer": "Adige"
+    },
+    {
+      "question": "Qual è la stella più vicina alla Terra?",
+      "answer": "Sole"
+    },
+    {
+      "question": "Chi progettò la cupola del Duomo di Firenze?",
+      "answer": "Brunelleschi"
+    },
+    {
+      "question": "Di che colore è la scatola nera degli aerei?",
+      "answer": "Arancione"
+    },
+    {
+      "question": "Chi era la moglie di Ulisse?",
+      "answer": "Penelope"
+    },
+    {
+      "question": "Qual è la radice quadrata di 81?",
+      "answer": "9"
+    },
+    {
+      "question": "Quale sport praticava Alberto Tomba?",
+      "answer": "Sci"
+    },
+    {
+      "question": "Come si chiamava la famosa pecora clonata?",
+      "answer": "Dolly"
+    }
+  ]
+}

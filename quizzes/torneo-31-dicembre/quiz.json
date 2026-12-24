@@ -1,0 +1,223 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Cultura generale mista di livello medio-difficile: personaggi, intrusi, cinema, nomi cambiati e corpo umano.",
+  "categories": [
+    {
+      "name": "In quattro indizi",
+      "questions": [
+        {
+          "points": 100,
+          "question": "1) Sono nato a Londra nel 1889, quattro giorni prima di Adolf Hitler.\n2) Nel 1952 gli Stati Uniti mi chiusero le porte e andai a vivere in Svizzera.\n3) Ho diretto «Il monello» e «Tempi moderni».\n4) Il mio vagabondo ha bombetta, baffetti e bastone.",
+          "answer": "Charlie Chaplin",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta il cognome. Accettare anche «Charlot»."
+        },
+        {
+          "points": 200,
+          "question": "1) Sono nata a Chiaravalle, nelle Marche, nel 1870.\n2) Sono stata tra le prime italiane a laurearsi in medicina.\n3) Nel 1907 ho aperto a Roma la prima Casa dei Bambini.\n4) Ero sulle mille lire e un metodo educativo porta il mio nome.",
+          "answer": "Maria Montessori",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta il cognome."
+        },
+        {
+          "points": 300,
+          "question": "1) A Parigi ho aiutato a creare una lotteria di Stato.\n2) Sono morto in Boemia, dove facevo il bibliotecario in un castello.\n3) Nel 1756 sono evaso dai Piombi di Venezia.\n4) Il mio cognome è diventato sinonimo di seduttore.",
+          "answer": "Giacomo Casanova",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta il cognome. Il castello è quello di Dux, oggi Duchcov, in Repubblica Ceca."
+        },
+        {
+          "points": 400,
+          "question": "1) Sono nata nei Paesi Bassi nel 1876, figlia di un cappellaio.\n2) Ho vissuto a Giava con mio marito, un ufficiale.\n3) A Parigi sono diventata famosa con le mie danze «orientali».\n4) Nel 1917 i francesi mi hanno fucilata come spia dei tedeschi.",
+          "answer": "Mata Hari",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Il vero nome era Margaretha Zelle: accettarlo."
+        },
+        {
+          "points": 500,
+          "question": "1) Sono nato in Germania nel 1822 e sono morto a Napoli nel 1890.\n2) Mi sono arricchito in Russia con il commercio e ho imparato più di dieci lingue.\n3) A Micene ho trovato una maschera d'oro e l'ho attribuita ad Agamennone.\n4) Seguendo l'Iliade ho scavato la città di Troia.",
+          "answer": "Heinrich Schliemann",
+          "rules": "Rispondete appena lo capite: gli indizi vanno dal più difficile al più facile.",
+          "hostNote": "Basta il cognome, anche con la pronuncia imprecisa."
+        }
+      ]
+    },
+    {
+      "name": "Trova l'intruso",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Tre di questi ortaggi, per la botanica, sono frutti. Qual è l'intruso?",
+          "choices": [
+            "Zucchina",
+            "Carciofo",
+            "Melanzana",
+            "Peperone"
+          ],
+          "answer": "Carciofo",
+          "hostNote": "Del carciofo si mangia il fiore ancora chiuso, non il frutto."
+        },
+        {
+          "points": 200,
+          "question": "Tre di questi paesi sono monarchie. Qual è l'intruso?",
+          "choices": [
+            "Danimarca",
+            "Svezia",
+            "Norvegia",
+            "Finlandia"
+          ],
+          "answer": "Finlandia",
+          "hostNote": "È una repubblica con un presidente. Gli altri tre hanno un re."
+        },
+        {
+          "points": 300,
+          "question": "Tre di loro hanno vinto il Nobel per la pace. Chi è l'intruso?",
+          "choices": [
+            "Mahatma Gandhi",
+            "Henry Kissinger",
+            "Yasser Arafat",
+            "Madre Teresa di Calcutta"
+          ],
+          "answer": "Mahatma Gandhi",
+          "hostNote": "Fu candidato più volte ma non lo vinse mai. Kissinger 1973, Madre Teresa 1979, Arafat 1994."
+        },
+        {
+          "points": 400,
+          "question": "Tre di questi marchi sono nati in Italia, anche se dal nome non si direbbe. Qual è l'intruso?",
+          "choices": [
+            "Brooklyn (chewing gum)",
+            "Diesel (jeans)",
+            "K-Way (giacche)",
+            "Replay (jeans)"
+          ],
+          "answer": "K-Way (giacche)",
+          "hostNote": "È nato in Francia nel 1965; solo dal 2004 è di proprietà italiana."
+        },
+        {
+          "points": 500,
+          "question": "Tre di questi scrittori hanno firmato i loro libri con uno pseudonimo. Chi è l'intruso, che usava il suo vero nome?",
+          "choices": [
+            "Italo Svevo",
+            "Cesare Pavese",
+            "Alberto Moravia",
+            "Curzio Malaparte"
+          ],
+          "answer": "Cesare Pavese",
+          "hostNote": "Svevo era Ettore Schmitz, Moravia era Alberto Pincherle, Malaparte era Kurt Erich Suckert."
+        }
+      ]
+    },
+    {
+      "name": "Tre oggetti, un film",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Un pacco mai aperto, un paio di pattini da ghiaccio e un pallone da pallavolo. Qual è il film?",
+          "answer": "Cast Away",
+          "rules": "Serve il titolo del film.",
+          "hostNote": "Con Tom Hanks, 2000. Il pallone è Wilson."
+        },
+        {
+          "points": 200,
+          "question": "Un triciclo, una macchina da scrivere e un labirinto di siepi. Qual è il film?",
+          "answer": "Shining",
+          "rules": "Serve il titolo del film.",
+          "hostNote": "Di Stanley Kubrick, 1980."
+        },
+        {
+          "points": 300,
+          "question": "Una vestaglia, un tappeto rovinato e un cocktail White Russian. Qual è il film?",
+          "answer": "Il grande Lebowski",
+          "rules": "Serve il titolo del film.",
+          "hostNote": "Dei fratelli Coen, 1998. Accettare anche «The Big Lebowski»."
+        },
+        {
+          "points": 400,
+          "question": "Una Bibbia, un martelletto da geologo e un poster di Rita Hayworth. Qual è il film?",
+          "answer": "Le ali della libertà",
+          "rules": "Serve il titolo del film.",
+          "hostNote": "1994, dal racconto di Stephen King. Accettare anche il titolo originale, «The Shawshank Redemption»."
+        },
+        {
+          "points": 500,
+          "question": "Una macchina che scruta le pupille, un gufo artificiale e un unicorno di carta. Qual è il film?",
+          "answer": "Blade Runner",
+          "rules": "Serve il titolo del film.",
+          "hostNote": "Di Ridley Scott, 1982. L'unicorno è l'origami del finale."
+        }
+      ]
+    },
+    {
+      "name": "Prima si chiamava…",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Fino al 1972 si chiamava Ceylon, un nome che si legge ancora sulle confezioni di tè. Oggi che paese è?",
+          "answer": "Sri Lanka"
+        },
+        {
+          "points": 200,
+          "question": "Era la città degli shogun e si chiamava Edo. Nel 1868 ha cambiato nome: oggi che città è?",
+          "answer": "Tokyo"
+        },
+        {
+          "points": 300,
+          "question": "Nel 1964 nacque negli Stati Uniti come Blue Ribbon Sports e rivendeva scarpe da corsa giapponesi. Con quale nome la conosciamo oggi?",
+          "answer": "Nike",
+          "hostNote": "Le prime scarpe con il marchio Nike sono del 1971. Le giapponesi erano le Onitsuka Tiger, oggi Asics: «Asics» è sbagliato."
+        },
+        {
+          "points": 400,
+          "question": "Per tre secoli, fino al 1925, questa capitale europea si è chiamata Cristiania, in onore di un re danese. Qual è?",
+          "answer": "Oslo",
+          "hostNote": "Il re era Cristiano IV, che la ricostruì dopo l'incendio del 1624. La Christiania di Copenaghen è un quartiere: «Copenaghen» è sbagliato."
+        },
+        {
+          "points": 500,
+          "question": "Fino al 1984 questo stato africano si chiamava Alto Volta. Il nome di oggi significa più o meno «terra degli uomini integri». Qual è?",
+          "answer": "Burkina Faso",
+          "hostNote": "Il nome lo cambiò il presidente Thomas Sankara. Basta «Burkina»."
+        }
+      ]
+    },
+    {
+      "name": "Il corpo umano",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Sta dietro lo stomaco e produce l'insulina. Quale organo è?",
+          "answer": "Pancreas"
+        },
+        {
+          "points": 200,
+          "question": "Quale muscolo, contraendosi all'improvviso, provoca il singhiozzo?",
+          "answer": "Diaframma"
+        },
+        {
+          "points": 300,
+          "question": "Quale parte dell'occhio non ha vasi sanguigni e prende l'ossigeno direttamente dall'aria?",
+          "answer": "Cornea",
+          "hostNote": "Il cristallino è sbagliato: anche lui non ha vasi, ma sta all'interno dell'occhio e non è a contatto con l'aria."
+        },
+        {
+          "points": 400,
+          "question": "Quale parte del cervello, fondamentale per formare i ricordi, porta il nome di un animale a cui somiglia?",
+          "answer": "Ippocampo",
+          "hostNote": "Il cavalluccio marino. «Amigdala» è sbagliato: vuol dire mandorla."
+        },
+        {
+          "points": 500,
+          "question": "Come si chiama la mezzaluna più chiara che si vede alla base delle unghie?",
+          "answer": "Lunula",
+          "hostNote": "In latino «piccola luna». «Cuticola» è sbagliato: è la pellicina intorno all'unghia. «Lunetta» o «luna» non bastano."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Miti e leggende",
+    "question": "Nell'Eneide avverte i Troiani: «Temo i Greci anche quando portano doni». Poco dopo due serpenti usciti dal mare lo uccidono insieme ai figli. Chi è?",
+    "answer": "Laocoonte",
+    "hostNote": "Il dono è il cavallo di Troia. Il gruppo scultoreo con la sua morte è ai Musei Vaticani."
+  }
+}

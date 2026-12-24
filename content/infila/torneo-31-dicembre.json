@@ -1,0 +1,294 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Nove sequenze: storia, TV, cinema, sport, calorie, velocità, città, invenzioni e numeri",
+  "sequenze": [
+    {
+      "question": "Quando sono iniziati questi programmi TV?",
+      "first": "Il più vecchio",
+      "last": "Il più recente",
+      "source": "Wikipedia (anno della prima puntata italiana)",
+      "cards": [
+        {
+          "text": "Rischiatutto",
+          "value": "1970"
+        },
+        {
+          "text": "Domenica in",
+          "value": "1976"
+        },
+        {
+          "text": "Quark",
+          "value": "1981"
+        },
+        {
+          "text": "Striscia la notizia",
+          "value": "1988"
+        },
+        {
+          "text": "Un posto al sole",
+          "value": "1996"
+        },
+        {
+          "text": "Grande Fratello",
+          "value": "2000"
+        }
+      ]
+    },
+    {
+      "question": "Quanto pesano queste palle da gara?",
+      "first": "La più leggera",
+      "last": "La più pesante",
+      "source": "Wikipedia: Ball, dai regolamenti ufficiali (valori medi arrotondati)",
+      "cards": [
+        {
+          "text": "Pallina da golf",
+          "value": "circa 46 g"
+        },
+        {
+          "text": "Pallina da tennis",
+          "value": "circa 58 g"
+        },
+        {
+          "text": "Palla da baseball",
+          "value": "circa 145 g"
+        },
+        {
+          "text": "Pallone da pallavolo",
+          "value": "circa 270 g"
+        },
+        {
+          "text": "Pallone da calcio",
+          "value": "circa 430 g"
+        },
+        {
+          "text": "Pallone da basket maschile",
+          "value": "circa 600 g"
+        }
+      ]
+    },
+    {
+      "question": "Quanto sono a nord queste città?",
+      "first": "La più a sud",
+      "last": "La più a nord",
+      "source": "Wikipedia (latitudine del centro, arrotondata)",
+      "cards": [
+        {
+          "text": "Tokyo",
+          "value": "35,7° N"
+        },
+        {
+          "text": "Lisbona",
+          "value": "38,7° N"
+        },
+        {
+          "text": "New York",
+          "value": "40,7° N"
+        },
+        {
+          "text": "Roma",
+          "value": "41,9° N"
+        },
+        {
+          "text": "Toronto",
+          "value": "43,7° N"
+        },
+        {
+          "text": "Milano",
+          "value": "45,5° N"
+        }
+      ]
+    },
+    {
+      "question": "Quando sono successe queste cose?",
+      "first": "La più vecchia",
+      "last": "La più recente",
+      "source": "Wikipedia",
+      "cards": [
+        {
+          "text": "Colombo sbarca in America",
+          "value": "1492"
+        },
+        {
+          "text": "Muore Leonardo da Vinci",
+          "value": "1519"
+        },
+        {
+          "text": "Si combatte la battaglia di Lepanto",
+          "value": "1571"
+        },
+        {
+          "text": "Nasce l'Università di Harvard",
+          "value": "1636"
+        },
+        {
+          "text": "Newton pubblica la legge di gravità",
+          "value": "1687"
+        },
+        {
+          "text": "Si inaugura il Teatro alla Scala",
+          "value": "1778"
+        }
+      ]
+    },
+    {
+      "question": "Quante calorie hanno, a parità di peso?",
+      "first": "Il meno calorico",
+      "last": "Il più calorico",
+      "source": "CREA, Tabelle di composizione degli alimenti (alimentinutrizione.it), kcal per 100 g",
+      "cards": [
+        {
+          "text": "Uovo di gallina intero, crudo",
+          "value": "128 kcal"
+        },
+        {
+          "text": "Pane bianco",
+          "value": "268 kcal"
+        },
+        {
+          "text": "Zucchero",
+          "value": "392 kcal"
+        },
+        {
+          "text": "Crema spalmabile di nocciole e cacao",
+          "value": "537 kcal"
+        },
+        {
+          "text": "Burro",
+          "value": "758 kcal"
+        },
+        {
+          "text": "Olio extravergine d'oliva",
+          "value": "899 kcal"
+        }
+      ]
+    },
+    {
+      "question": "Quanto durano questi film?",
+      "first": "Il più corto",
+      "last": "Il più lungo",
+      "source": "Wikipedia (versione uscita al cinema)",
+      "cards": [
+        {
+          "text": "Il re leone (cartone del 1994)",
+          "value": "88 minuti"
+        },
+        {
+          "text": "Jurassic Park",
+          "value": "127 minuti"
+        },
+        {
+          "text": "Forrest Gump",
+          "value": "142 minuti"
+        },
+        {
+          "text": "Pulp Fiction",
+          "value": "154 minuti"
+        },
+        {
+          "text": "Il padrino",
+          "value": "175 minuti"
+        },
+        {
+          "text": "Schindler's List",
+          "value": "195 minuti"
+        }
+      ]
+    },
+    {
+      "question": "Quanti sono?",
+      "first": "Di meno",
+      "last": "Di più",
+      "source": "Wikipedia",
+      "cards": [
+        {
+          "text": "Carte in un mazzo da briscola",
+          "value": "40"
+        },
+        {
+          "text": "Caselle di una scacchiera",
+          "value": "64"
+        },
+        {
+          "text": "Tasti di un pianoforte moderno",
+          "value": "88"
+        },
+        {
+          "text": "Canti della Divina Commedia",
+          "value": "100"
+        },
+        {
+          "text": "Articoli della Costituzione italiana",
+          "value": "139"
+        },
+        {
+          "text": "Ossa di un adulto",
+          "value": "206"
+        }
+      ]
+    },
+    {
+      "question": "Quando sono nati questi prodotti?",
+      "first": "Il più vecchio",
+      "last": "Il più recente",
+      "source": "Wikipedia (anno di nascita o di lancio)",
+      "cards": [
+        {
+          "text": "Bacio Perugina",
+          "value": "1922"
+        },
+        {
+          "text": "Moka Bialetti",
+          "value": "1933"
+        },
+        {
+          "text": "Vespa",
+          "value": "1946"
+        },
+        {
+          "text": "Barbie",
+          "value": "1959"
+        },
+        {
+          "text": "Nutella",
+          "value": "1964"
+        },
+        {
+          "text": "Game Boy",
+          "value": "1989"
+        }
+      ]
+    },
+    {
+      "question": "A che velocità vanno?",
+      "first": "Il più lento",
+      "last": "Il più veloce",
+      "source": "Wikipedia (arrotondati)",
+      "cards": [
+        {
+          "text": "Usain Bolt al massimo dello sprint",
+          "value": "circa 44 km/h"
+        },
+        {
+          "text": "Un Frecciarossa 1000 alla velocità massima di servizio",
+          "value": "300 km/h"
+        },
+        {
+          "text": "Un aereo di linea in crociera",
+          "value": "circa 900 km/h"
+        },
+        {
+          "text": "Il suono nell'aria",
+          "value": "circa 1.235 km/h"
+        },
+        {
+          "text": "Un punto sull'equatore, per la rotazione della Terra",
+          "value": "circa 1.670 km/h"
+        },
+        {
+          "text": "La Stazione spaziale internazionale",
+          "value": "circa 28.000 km/h"
+        }
+      ]
+    }
+  ]
+}

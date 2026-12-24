@@ -1,0 +1,150 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Ventiquattro successi italiani e internazionali, dagli anni 70 a oggi: si parte dai più famosi, poi si fa più difficile.",
+  "songs": [
+    {
+      "title": "Albachiara",
+      "artist": "Vasco Rossi",
+      "year": 1979,
+      "youtube": "https://www.youtube.com/watch?v=lN5BVFYjraw"
+    },
+    {
+      "title": "Viva la Vida",
+      "artist": "Coldplay",
+      "year": 2008,
+      "youtube": "https://www.youtube.com/watch?v=dvgZkm1xWPE"
+    },
+    {
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "year": 1991,
+      "youtube": "https://www.youtube.com/watch?v=hTWKbfoikeg"
+    },
+    {
+      "title": "Zitti e buoni",
+      "artist": "Måneskin",
+      "year": 2021,
+      "youtube": "https://www.youtube.com/watch?v=QN1odfjtMoo"
+    },
+    {
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "year": 1982,
+      "youtube": "https://www.youtube.com/watch?v=Kr4EQDVETuA"
+    },
+    {
+      "title": "Soldi",
+      "artist": "Mahmood",
+      "year": 2019,
+      "youtube": "https://www.youtube.com/watch?v=22lISUXgSUw"
+    },
+    {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "year": 2019,
+      "youtube": "https://www.youtube.com/watch?v=fHI8X4OXluQ"
+    },
+    {
+      "title": "Hanno ucciso l'uomo ragno",
+      "artist": "883",
+      "year": 1992,
+      "youtube": "https://www.youtube.com/watch?v=rl1PU-skys8"
+    },
+    {
+      "title": "Xdono",
+      "artist": "Tiziano Ferro",
+      "year": 2001,
+      "youtube": "https://www.youtube.com/watch?v=0qcgUnmwIFc"
+    },
+    {
+      "title": "The Final Countdown",
+      "artist": "Europe",
+      "year": 1986,
+      "youtube": "https://www.youtube.com/watch?v=9jK-NcRmVcw"
+    },
+    {
+      "title": "Gloria",
+      "artist": "Umberto Tozzi",
+      "year": 1979,
+      "youtube": "https://www.youtube.com/watch?v=9NK3f9-Y8m4"
+    },
+    {
+      "title": "Can't Get You Out of My Head",
+      "artist": "Kylie Minogue",
+      "year": 2001,
+      "youtube": "https://www.youtube.com/watch?v=c18441Eh_WE"
+    },
+    {
+      "title": "Dedicato a te",
+      "artist": "Le Vibrazioni",
+      "year": 2003,
+      "youtube": "https://www.youtube.com/watch?v=7iaUwlpJ3Fs"
+    },
+    {
+      "title": "Bitter Sweet Symphony",
+      "artist": "The Verve",
+      "year": 1997,
+      "youtube": "https://www.youtube.com/watch?v=JnRw8bXVbPI"
+    },
+    {
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye ft. Kimbra",
+      "year": 2011,
+      "youtube": "https://www.youtube.com/watch?v=8UVNT4wvIGY"
+    },
+    {
+      "title": "Centro di gravità permanente",
+      "artist": "Franco Battiato",
+      "year": 1981,
+      "youtube": "https://www.youtube.com/watch?v=q96AsqqwElk"
+    },
+    {
+      "title": "Hey, Soul Sister",
+      "artist": "Train",
+      "year": 2009,
+      "youtube": "https://www.youtube.com/watch?v=kVpv8-5XWOI"
+    },
+    {
+      "title": "Maledetta primavera",
+      "artist": "Loretta Goggi",
+      "year": 1981,
+      "youtube": "https://www.youtube.com/watch?v=5M3qTVaTICE"
+    },
+    {
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "year": 1981,
+      "youtube": "https://www.youtube.com/watch?v=W_8tykUcUcQ"
+    },
+    {
+      "title": "Mentre tutto scorre",
+      "artist": "Negramaro",
+      "year": 2005,
+      "youtube": "https://www.youtube.com/watch?v=9JJZZzE-SPA"
+    },
+    {
+      "title": "Quello che le donne non dicono",
+      "artist": "Fiorella Mannoia",
+      "year": 1987,
+      "youtube": "https://www.youtube.com/watch?v=hr5JkTU3VUI"
+    },
+    {
+      "title": "Pumped Up Kicks",
+      "artist": "Foster the People",
+      "year": 2010,
+      "youtube": "https://www.youtube.com/watch?v=k_aQYP8rsgE"
+    },
+    {
+      "title": "Bruci la città",
+      "artist": "Irene Grandi",
+      "year": 2007,
+      "youtube": "https://www.youtube.com/watch?v=1LHcmruxLAk"
+    },
+    {
+      "title": "Everybody Wants to Rule the World",
+      "artist": "Tears for Fears",
+      "year": 1985,
+      "youtube": "https://www.youtube.com/watch?v=JdBRw9AOQbY"
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Nove liste: cinema, calcio, fiumi, formaggi, animali, chimica, storia e letteratura",
+  "liste": [
+    {
+      "question": "Le 9 squadre di calcio che hanno vinto almeno 3 scudetti",
+      "source": "Wikipedia e Sky TG24: albo d'oro della Serie A, aggiornato al campionato 2025-26",
+      "answers": [
+        {
+          "text": "Juventus",
+          "also": [
+            "Juve"
+          ],
+          "note": "36 scudetti"
+        },
+        {
+          "text": "Inter",
+          "also": [
+            "Internazionale",
+            "Ambrosiana"
+          ],
+          "note": "21 scudetti"
+        },
+        {
+          "text": "Milan",
+          "also": [
+            "AC Milan"
+          ],
+          "note": "19 scudetti"
+        },
+        {
+          "text": "Genoa",
+          "also": [
+            "Genova"
+          ],
+          "note": "9 scudetti"
+        },
+        {
+          "text": "Torino",
+          "also": [
+            "Toro",
+            "Grande Torino"
+          ],
+          "note": "7 scudetti"
+        },
+        {
+          "text": "Bologna",
+          "note": "7 scudetti"
+        },
+        {
+          "text": "Pro Vercelli",
+          "also": [
+            "Vercelli"
+          ],
+          "note": "7 scudetti"
+        },
+        {
+          "text": "Napoli",
+          "note": "4 scudetti"
+        },
+        {
+          "text": "Roma",
+          "also": [
+            "AS Roma"
+          ],
+          "note": "3 scudetti"
+        }
+      ]
+    },
+    {
+      "question": "I 10 paesi attraversati o bagnati dal Danubio",
+      "source": "Wikipedia: Danubio (dalla sorgente alla foce)",
+      "answers": [
+        {
+          "text": "Germania"
+        },
+        {
+          "text": "Austria"
+        },
+        {
+          "text": "Slovacchia",
+          "also": [
+            "Repubblica Slovacca"
+          ]
+        },
+        {
+          "text": "Ungheria"
+        },
+        {
+          "text": "Croazia"
+        },
+        {
+          "text": "Serbia"
+        },
+        {
+          "text": "Romania"
+        },
+        {
+          "text": "Bulgaria"
+        },
+        {
+          "text": "Moldavia",
+          "also": [
+            "Moldova"
+          ]
+        },
+        {
+          "text": "Ucraina"
+        }
+      ]
+    },
+    {
+      "question": "Gli 8 film italiani con i maggiori incassi di sempre nei cinema italiani",
+      "source": "Dati Cinetel da Wikipedia, al 23 dicembre 2026 (in euro, senza contare l'inflazione)",
+      "answers": [
+        {
+          "text": "Buen Camino",
+          "note": "76,6 milioni di €"
+        },
+        {
+          "text": "Quo vado?",
+          "note": "65,4 milioni di €"
+        },
+        {
+          "text": "Sole a catinelle",
+          "note": "51,9 milioni di €"
+        },
+        {
+          "text": "Tolo Tolo",
+          "note": "46,2 milioni di €"
+        },
+        {
+          "text": "Che bella giornata",
+          "note": "43,5 milioni di €"
+        },
+        {
+          "text": "C'è ancora domani",
+          "also": [
+            "Ancora domani"
+          ],
+          "note": "36,9 milioni di €"
+        },
+        {
+          "text": "La vita è bella",
+          "note": "31,2 milioni di €"
+        },
+        {
+          "text": "Benvenuti al Sud",
+          "note": "29,9 milioni di €"
+        }
+      ]
+    },
+    {
+      "question": "Gli 8 elementi chimici più abbondanti nella crosta terrestre",
+      "source": "CRC Handbook of Chemistry and Physics, da Wikipedia (percentuale in peso)",
+      "answers": [
+        {
+          "text": "Ossigeno",
+          "note": "46,1%"
+        },
+        {
+          "text": "Silicio",
+          "note": "28,2%"
+        },
+        {
+          "text": "Alluminio",
+          "note": "8,2%"
+        },
+        {
+          "text": "Ferro",
+          "note": "5,6%"
+        },
+        {
+          "text": "Calcio",
+          "note": "4,2%"
+        },
+        {
+          "text": "Sodio",
+          "note": "2,4%"
+        },
+        {
+          "text": "Magnesio",
+          "note": "2,3%"
+        },
+        {
+          "text": "Potassio",
+          "note": "2,1%"
+        }
+      ]
+    },
+    {
+      "question": "Gli ultimi 9 Presidenti della Repubblica Italiana, compreso quello in carica",
+      "source": "Wikipedia: Presidenti della Repubblica Italiana (anni di mandato), aggiornato a dicembre 2026",
+      "answers": [
+        {
+          "text": "Mattarella",
+          "also": [
+            "Sergio Mattarella"
+          ],
+          "note": "dal 2015"
+        },
+        {
+          "text": "Napolitano",
+          "also": [
+            "Giorgio Napolitano"
+          ],
+          "note": "2006-2015"
+        },
+        {
+          "text": "Ciampi",
+          "also": [
+            "Carlo Azeglio Ciampi",
+            "Azeglio Ciampi"
+          ],
+          "note": "1999-2006"
+        },
+        {
+          "text": "Scalfaro",
+          "also": [
+            "Oscar Luigi Scalfaro"
+          ],
+          "note": "1992-1999"
+        },
+        {
+          "text": "Cossiga",
+          "also": [
+            "Francesco Cossiga"
+          ],
+          "note": "1985-1992"
+        },
+        {
+          "text": "Pertini",
+          "also": [
+            "Sandro Pertini"
+          ],
+          "note": "1978-1985"
+        },
+        {
+          "text": "Leone",
+          "also": [
+            "Giovanni Leone"
+          ],
+          "note": "1971-1978"
+        },
+        {
+          "text": "Saragat",
+          "also": [
+            "Giuseppe Saragat"
+          ],
+          "note": "1964-1971"
+        },
+        {
+          "text": "Segni",
+          "also": [
+            "Antonio Segni"
+          ],
+          "note": "1962-1964"
+        }
+      ]
+    },
+    {
+      "question": "I 7 film che hanno vinto almeno 9 Oscar (premi onorari esclusi)",
+      "source": "Wikipedia: List of Academy Award-winning films, aggiornato agli Oscar 2026",
+      "answers": [
+        {
+          "text": "Ben-Hur",
+          "note": "11 Oscar"
+        },
+        {
+          "text": "Titanic",
+          "note": "11 Oscar"
+        },
+        {
+          "text": "Il ritorno del re",
+          "also": [
+            "Il Signore degli Anelli",
+            "Il Signore degli Anelli - Il ritorno del re",
+            "Signore degli Anelli 3",
+            "The Return of the King",
+            "The Lord of the Rings"
+          ],
+          "note": "11 Oscar"
+        },
+        {
+          "text": "West Side Story",
+          "note": "10 Oscar"
+        },
+        {
+          "text": "Gigi",
+          "note": "9 Oscar"
+        },
+        {
+          "text": "L'ultimo imperatore",
+          "also": [
+            "The Last Emperor"
+          ],
+          "note": "9 Oscar"
+        },
+        {
+          "text": "Il paziente inglese",
+          "also": [
+            "The English Patient"
+          ],
+          "note": "9 Oscar"
+        }
+      ]
+    },
+    {
+      "question": "I 10 formaggi DOP italiani più prodotti",
+      "source": "CLAL, tonnellate prodotte nel 2025 (arrotondate)",
+      "answers": [
+        {
+          "text": "Grana Padano",
+          "also": [
+            "Grana"
+          ],
+          "note": "236.200 t"
+        },
+        {
+          "text": "Parmigiano Reggiano",
+          "also": [
+            "Parmigiano",
+            "Parmesan",
+            "Reggiano"
+          ],
+          "note": "168.200 t"
+        },
+        {
+          "text": "Gorgonzola",
+          "note": "65.000 t"
+        },
+        {
+          "text": "Mozzarella di bufala",
+          "also": [
+            "Mozzarella di bufala campana",
+            "Bufala",
+            "Bufala campana",
+            "Mozzarella"
+          ],
+          "note": "57.600 t"
+        },
+        {
+          "text": "Pecorino Romano",
+          "also": [
+            "Pecorino",
+            "Romano"
+          ],
+          "note": "39.300 t"
+        },
+        {
+          "text": "Asiago",
+          "note": "21.800 t"
+        },
+        {
+          "text": "Taleggio",
+          "note": "8.700 t"
+        },
+        {
+          "text": "Provolone Valpadana",
+          "also": [
+            "Provolone"
+          ],
+          "note": "6.800 t"
+        },
+        {
+          "text": "Montasio",
+          "note": "5.600 t"
+        },
+        {
+          "text": "Fontina",
+          "note": "3.400 t"
+        }
+      ]
+    },
+    {
+      "question": "Le 8 specie di orso che esistono oggi",
+      "source": "Wikipedia: Ursidae",
+      "answers": [
+        {
+          "text": "Orso bruno",
+          "also": [
+            "Bruno",
+            "Grizzly",
+            "Orso grizzly",
+            "Kodiak",
+            "Orso kodiak",
+            "Orso marsicano"
+          ]
+        },
+        {
+          "text": "Orso polare",
+          "also": [
+            "Polare",
+            "Orso bianco",
+            "Bianco"
+          ]
+        },
+        {
+          "text": "Panda gigante",
+          "also": [
+            "Panda",
+            "Orso panda"
+          ]
+        },
+        {
+          "text": "Orso nero americano",
+          "also": [
+            "Orso nero",
+            "Nero",
+            "Nero americano",
+            "Baribal",
+            "Orso baribal"
+          ]
+        },
+        {
+          "text": "Orso dal collare",
+          "also": [
+            "Dal collare",
+            "Orso tibetano",
+            "Tibetano",
+            "Orso nero asiatico",
+            "Nero asiatico",
+            "Orso asiatico",
+            "Orso della luna",
+            "Orso nero tibetano"
+          ]
+        },
+        {
+          "text": "Orso dagli occhiali",
+          "also": [
+            "Dagli occhiali",
+            "Orso con gli occhiali",
+            "Orso andino",
+            "Andino"
+          ]
+        },
+        {
+          "text": "Orso malese",
+          "also": [
+            "Malese",
+            "Orso del sole"
+          ]
+        },
+        {
+          "text": "Orso labiato",
+          "also": [
+            "Labiato",
+            "Orso giocoliere",
+            "Giocoliere"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "I 6 italiani che hanno vinto il Nobel per la letteratura",
+      "source": "Wikipedia: Vincitori del premio Nobel per la letteratura, aggiornato al 2026",
+      "answers": [
+        {
+          "text": "Carducci",
+          "also": [
+            "Giosuè Carducci"
+          ],
+          "note": "1906"
+        },
+        {
+          "text": "Deledda",
+          "also": [
+            "Grazia Deledda"
+          ],
+          "note": "1926"
+        },
+        {
+          "text": "Pirandello",
+          "also": [
+            "Luigi Pirandello"
+          ],
+          "note": "1934"
+        },
+        {
+          "text": "Quasimodo",
+          "also": [
+            "Salvatore Quasimodo"
+          ],
+          "note": "1959"
+        },
+        {
+          "text": "Montale",
+          "also": [
+            "Eugenio Montale"
+          ],
+          "note": "1975"
+        },
+        {
+          "text": "Dario Fo",
+          "also": [
+            "Fo"
+          ],
+          "note": "1997"
+        }
+      ]
+    }
+  ]
+}

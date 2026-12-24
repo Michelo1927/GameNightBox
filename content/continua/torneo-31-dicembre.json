@@ -1,0 +1,166 @@
+{
+  "title": "Torneo 31 dicembre",
+  "description": "Venti ritornelli che sanno cantare tutti, italiani e internazionali, dagli anni 60 a oggi.",
+  "songs": [
+    {
+      "title": "Someone Like You",
+      "artist": "Adele",
+      "year": 2011,
+      "youtube": "https://www.youtube.com/watch?v=hLQl3WQQoQ0",
+      "start": 57,
+      "stop": 73.3
+    },
+    {
+      "title": "Musica leggerissima",
+      "artist": "Colapesce Dimartino",
+      "year": 2021,
+      "youtube": "https://www.youtube.com/watch?v=PnmXZbIjvmw",
+      "start": 36,
+      "stop": 51.2
+    },
+    {
+      "title": "Azzurro",
+      "artist": "Adriano Celentano",
+      "year": 1968,
+      "youtube": "https://www.youtube.com/watch?v=DeCQpbwNBkY",
+      "start": 16,
+      "stop": 31.9
+    },
+    {
+      "title": "I Want It That Way",
+      "artist": "Backstreet Boys",
+      "year": 1999,
+      "youtube": "https://www.youtube.com/watch?v=z6Wq59qrdB0",
+      "start": 9,
+      "stop": 24.5
+    },
+    {
+      "title": "Poker Face",
+      "artist": "Lady Gaga",
+      "year": 2008,
+      "youtube": "https://www.youtube.com/watch?v=bESGLojNYSo",
+      "start": 40,
+      "stop": 56.2
+    },
+    {
+      "title": "Roma-Bangkok",
+      "artist": "Baby K ft. Giusy Ferreri",
+      "year": 2015,
+      "youtube": "https://www.youtube.com/watch?v=ReX9fLKcNtM",
+      "start": 16,
+      "stop": 32.1
+    },
+    {
+      "title": "50 Special",
+      "artist": "Lùnapop",
+      "year": 1999,
+      "youtube": "https://www.youtube.com/watch?v=n2FFJ_ltaiU",
+      "start": 27,
+      "stop": 43.1
+    },
+    {
+      "title": "Barbie Girl",
+      "artist": "Aqua",
+      "year": 1997,
+      "youtube": "https://www.youtube.com/watch?v=uacX2goZ4A0",
+      "start": 8,
+      "stop": 23.8
+    },
+    {
+      "title": "Flowers",
+      "artist": "Miley Cyrus",
+      "year": 2023,
+      "youtube": "https://www.youtube.com/watch?v=7V3jqsIe8c0",
+      "start": 45,
+      "stop": 61.1
+    },
+    {
+      "title": "Occidentali's Karma",
+      "artist": "Francesco Gabbani",
+      "year": 2017,
+      "youtube": "https://www.youtube.com/watch?v=-OnRxfhbHB4",
+      "start": 42,
+      "stop": 57.9
+    },
+    {
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "year": 1976,
+      "youtube": "https://www.youtube.com/watch?v=xFrGuyw1V8s",
+      "start": 18,
+      "stop": 33.7
+    },
+    {
+      "title": "L'italiano",
+      "artist": "Toto Cutugno",
+      "year": 1983,
+      "youtube": "https://www.youtube.com/watch?v=TYtdYslLY9I",
+      "start": 47,
+      "stop": 63.2
+    },
+    {
+      "title": "Livin' on a Prayer",
+      "artist": "Bon Jovi",
+      "year": 1986,
+      "youtube": "https://www.youtube.com/watch?v=lDK9QqIzhwk",
+      "start": 75,
+      "stop": 90.6
+    },
+    {
+      "title": "Sarà perché ti amo",
+      "artist": "Ricchi e Poveri",
+      "year": 1981,
+      "youtube": "https://www.youtube.com/watch?v=jrI9zLeuizE",
+      "start": 35,
+      "stop": 50.7
+    },
+    {
+      "title": "Tre parole",
+      "artist": "Valeria Rossi",
+      "year": 2001,
+      "youtube": "https://www.youtube.com/watch?v=D3pV7bt44HQ",
+      "start": 18,
+      "stop": 33.7
+    },
+    {
+      "title": "Wake Me Up",
+      "artist": "Avicii",
+      "year": 2013,
+      "youtube": "https://www.youtube.com/watch?v=MP-VNQjfXF0",
+      "start": 22,
+      "stop": 37.7
+    },
+    {
+      "title": "Acqua azzurra, acqua chiara",
+      "artist": "Lucio Battisti",
+      "year": 1969,
+      "youtube": "https://www.youtube.com/watch?v=Q6JW3KKeGKQ",
+      "start": 28,
+      "stop": 44.2
+    },
+    {
+      "title": "I Will Survive",
+      "artist": "Gloria Gaynor",
+      "year": 1978,
+      "youtube": "https://www.youtube.com/watch?v=xNDRrpG1Gc4",
+      "start": 23,
+      "stop": 38.7
+    },
+    {
+      "title": "Una vita in vacanza",
+      "artist": "Lo Stato Sociale",
+      "year": 2018,
+      "youtube": "https://www.youtube.com/watch?v=eUZdR0G20Qs",
+      "start": 40,
+      "stop": 55.8
+    },
+    {
+      "title": "Call Me Maybe",
+      "artist": "Carly Rae Jepsen",
+      "year": 2011,
+      "youtube": "https://www.youtube.com/watch?v=HKVfpP7ZN8Y",
+      "start": 17,
+      "stop": 32.6
+    }
+  ]
+}
